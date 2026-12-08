@@ -1,6 +1,7 @@
 // Pure helpers for FD-6: recents, favorites keys and copy-meal (no browser or server state, unit-testable).
 import type { CatalogItem, DiaryQuantityUnit, FoodLogEntry, MealType } from "@/lib/supabase/types";
 import type { DiaryEntryInput } from "@/lib/validations/schemas";
+import { recordId, type PendingDiaryRecord } from "./diary-merge";
 import { entryToInput, optimisticEntry, type SnapshotLike } from "@/lib/portal/diary-draft";
 
 export type CatalogKind = "food" | "ingredient" | "recipe";
@@ -10,7 +11,7 @@ export interface CatalogRef {
 }
 
 /** The log columns the recents query reads. */
-export type RecentLogRow = Pick<
+export type RecentLogRow = { id?: string } & Pick<
   FoodLogEntry,
   | "log_date"
   | "updated_at"
@@ -23,6 +24,7 @@ export type RecentLogRow = Pick<
 >;
 
 export interface RecentCandidate extends CatalogRef {
+  entryId?: string;
   quantity: number;
   unit: DiaryQuantityUnit;
   /** The log date this amount was last used on. */
@@ -30,6 +32,7 @@ export interface RecentCandidate extends CatalogRef {
 }
 
 export interface RecentItem {
+  entryId?: string;
   item: CatalogItem;
   quantity: number;
   unit: DiaryQuantityUnit;
@@ -67,7 +70,7 @@ export function dedupeRecents(rows: RecentLogRow[], limit = RECENT_CANDIDATE_LIM
     const ref = rowRef(r);
     if (!ref || seen.has(refKey(ref))) continue;
     seen.add(refKey(ref));
-    out.push({ ...ref, quantity: r.quantity, unit: r.quantity_unit, lastDate: r.log_date });
+    out.push({ ...ref, ...(r.id ? { entryId: r.id } : {}), quantity: r.quantity, unit: r.quantity_unit, lastDate: r.log_date });
     if (out.length >= limit) break;
   }
   return out;
@@ -86,7 +89,7 @@ export function attachUsable(
   for (const c of candidates) {
     const item = usable.get(refKey(c));
     if (!item) continue;
-    out.push({ item, quantity: c.quantity, unit: c.unit, lastDate: c.lastDate });
+    out.push({ item, ...(c.entryId ? { entryId: c.entryId } : {}), quantity: c.quantity, unit: c.unit, lastDate: c.lastDate });
     if (out.length >= limit) break;
   }
   return out;
@@ -150,4 +153,33 @@ export function buildLogAgain(
   opts: { logDate: string; mealType: MealType; id: string }
 ): DiaryEntryInput {
   return { ...entryToInput(entry, { meal_type: opts.mealType }), id: opts.id, log_date: opts.logDate };
+}
+
+/** Keep pending changes on top of a recents response until it includes their confirmation. */
+export function mergeRecentChanges(
+  items: RecentItem[], revision: string, owned: PendingDiaryRecord[], changes: PendingDiaryRecord[],
+): RecentItem[] {
+  const loadedOps = new Set(revision.split(","));
+  const catalog = new Map(items.map((r) => [refKey(r.item), r.item]));
+  for (const r of owned) if (r.catalogItem) catalog.set(refKey(r.catalogItem), r.catalogItem);
+  const local: RecentItem[] = [];
+  const replaced = new Set<string>();
+  for (const r of [...changes].reverse()) {
+    if (r.settled && loadedOps.has(r.operationId ?? recordId(r))) continue;
+    replaced.add(recordId(r));
+    if (r.op === "delete") continue;
+    const ref = rowRef(r.entry);
+    const item = ref && catalog.get(refKey(ref));
+    if (item) local.push({ item, entryId: r.entry.id, lastDate: r.entry.log_date,
+      quantity: r.entry.quantity, unit: r.entry.quantity_unit });
+  }
+  const seen = new Set<string>();
+  return [...local, ...items.filter((r) => !r.entryId || !replaced.has(r.entryId))]
+    .sort((a, b) => b.lastDate.localeCompare(a.lastDate))
+    .filter(({ item }) => {
+      const key = refKey(item);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(0, RECENT_RESULT_LIMIT);
 }

@@ -85,6 +85,7 @@ export interface FlushDeps<T extends OwnedItem> {
   /** Reads CURRENT storage (called again after every await; never reuse an old array). */
   read(): T[];
   write(items: T[]): void;
+  remove?(ids: Set<string>): void;
   getUserId(): Promise<string | undefined>;
   send(item: T): Promise<SendOutcome>;
 }
@@ -114,7 +115,8 @@ export async function runFlush<T extends OwnedItem>(deps: FlushDeps<T>): Promise
       done.add(item.id);
     }
   }
-  if (done.size > 0) {
+  if (done.size && deps.remove) deps.remove(done);
+  else if (done.size > 0) {
     const cur = deps.read();
     const next = cur.filter((i) => !done.has(i.id));
     if (next.length !== cur.length) deps.write(next);
