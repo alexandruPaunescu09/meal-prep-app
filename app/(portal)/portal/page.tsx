@@ -7,14 +7,27 @@ import {
   MealReview,
 } from "@/lib/supabase/types";
 import {
-  addDaysLocal,
   compareLocalDate,
   isValidLocalDate,
 } from "@/lib/portal/entry-helpers";
 import { resolvePlanForDate } from "@/lib/portal/plan-resolver";
 import { resolveDayTargets } from "@/lib/portal/day-targets";
 import { portalToday } from "@/lib/portal/today";
+import { getPlanDates } from "@/lib/portal/plan-dates";
 import TodayClient from "./today-client";
+
+async function loadDiaryDay(supabase: Awaited<ReturnType<typeof createServer>>, clientId: string, selectedDate: string) {
+  // Logged foods for the day (own rows only: RLS "Customer manage own").
+  const readStartedAt = Date.now();
+  const { data: logData, error: logError } = await supabase
+    .from("food_log_entries")
+    .select("*")
+    .eq("client_id", clientId)
+    .eq("log_date", selectedDate)
+    .order("created_at", { ascending: true });
+  if (logError) throw logError;
+  return { logEntries: (logData as FoodLogEntry[] | null) ?? [], readStartedAt };
+}
 
 export default async function PortalTodayPage({
   searchParams,
@@ -60,31 +73,9 @@ export default async function PortalTodayPage({
 
   // YYYY-MM-DD dates that actually have meals (a plan covering a week with no
   // entries on a given day shouldn't be marked or offered as a destination).
-  const planDates: string[] = [];
-  if (allPlans.length > 0) {
-    const weekByPlan = new Map(allPlans.map((p) => [p.id, p.week_start]));
-    // Page through the results: the API caps a single response (~1000 rows).
-    const planIds = allPlans.map((p) => p.id);
-    const PAGE = 1000;
-    const daySlots: { meal_plan_id: string; day_of_week: number }[] = [];
-    for (let from = 0; ; from += PAGE) {
-      const { data } = await supabase
-        .from("meal_plan_entries")
-        .select("meal_plan_id, day_of_week")
-        .in("meal_plan_id", planIds)
-        .order("id")
-        .range(from, from + PAGE - 1);
-      daySlots.push(...((data ?? []) as typeof daySlots));
-      if (!data || data.length < PAGE) break;
-    }
-    const seen = new Set<string>();
-    for (const row of daySlots) {
-      const week = weekByPlan.get(row.meal_plan_id);
-      if (!week) continue;
-      seen.add(addDaysLocal(week, row.day_of_week - 1));
-    }
-    planDates.push(...seen);
-  }
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) redirect("/login");
+  const planDates = allPlans.length ? await getPlanDates(profile.client_id, session.access_token) : [];
 
   const resolved = resolvePlanForDate(allPlans, selectedDate);
 
@@ -137,19 +128,13 @@ export default async function PortalTodayPage({
     }
   }
 
-  // Logged foods for the day (own rows only: RLS "Customer manage own").
-  const { data: logData } = await supabase
-    .from("food_log_entries")
-    .select("*")
-    .eq("client_id", profile.client_id)
-    .eq("log_date", selectedDate)
-    .order("created_at", { ascending: true });
-  const logEntries = (logData as FoodLogEntry[] | null) ?? [];
+  const { logEntries, readStartedAt } = await loadDiaryDay(supabase, profile.client_id, selectedDate);
 
   const isFuture = compareLocalDate(selectedDate, todayStr) > 0;
 
   return (
     <TodayClient
+      key={user.id}
       planName={planName}
       hasPlans={allPlans.length > 0}
       contactEmail={process.env.NEXT_PUBLIC_TRAINER_EMAIL ?? null}
@@ -161,6 +146,7 @@ export default async function PortalTodayPage({
       entries={entries}
       statuses={statuses}
       reviews={reviews}
+      readStartedAt={readStartedAt}
       logEntries={logEntries}
     />
   );

@@ -55,6 +55,7 @@ export default function TodayClient({
   statuses,
   reviews,
   logEntries,
+  readStartedAt,
 }: {
   planName: string | null;
   /** The customer has at least one plan (false = "plan is being prepared" notice). */
@@ -70,6 +71,7 @@ export default function TodayClient({
   statuses: MealEntryStatus[];
   reviews: MealReview[];
   logEntries: FoodLogEntry[];
+  readStartedAt: number;
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -130,7 +132,7 @@ export default function TodayClient({
   const { stateOf, saving, applyChanges } = useMealStatus(statuses);
 
   // Server entries plus the customer's own unsynced changes (optimistic / queued offline).
-  const diaryLog = useDiaryLog(logEntries, selectedDate);
+  const diaryLog = useDiaryLog(logEntries, selectedDate, readStartedAt);
   const dayLog = diaryLog.entries;
 
   const sorted = useMemo(() => sortByMealType(entries), [entries]);
@@ -427,6 +429,7 @@ export default function TodayClient({
                     entries={sectionLogs}
                     onSelect={canLog ? (e) => setEditEntryId(e.id) : undefined}
                     isUnsynced={diaryLog.unsynced}
+                    isSaving={diaryLog.isSaving}
                   />
                   {sectionCards.length === 0 && sectionLogs.length === 0 && (
                     <p className="text-sm text-gray-500 px-1">Nothing logged yet.</p>
@@ -475,14 +478,12 @@ export default function TodayClient({
         />
       )}
 
-      {addToMeal && canLog && (
-        <AddFoodSheet
-          initialMeal={addToMeal}
-          logDate={selectedDate}
-          onSave={diaryLog.save}
-          onClose={() => setAddToMeal(null)}
-        />
-      )}
+      <AddFoodSheet
+        initialMeal={canLog ? addToMeal : null}
+        logDate={selectedDate}
+        onSave={diaryLog.save}
+        onClose={() => setAddToMeal(null)}
+      />
 
       {copyToMeal && canLog && (
         <CopyMealSheet

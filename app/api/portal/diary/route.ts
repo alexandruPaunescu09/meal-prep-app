@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status });
   }
   revalidateTag(CACHE_TAGS.foodLog, "max");
-  return NextResponse.json({ entry: data });
+  return NextResponse.json({ entry: data, confirmedAt: Date.now() });
 }
 
 export async function DELETE(req: NextRequest) {
@@ -138,5 +138,5 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "not found" }, { status: 404 });
   }
   revalidateTag(CACHE_TAGS.foodLog, "max");
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, confirmedAt: Date.now() });
 }

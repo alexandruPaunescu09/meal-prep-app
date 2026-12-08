@@ -43,7 +43,7 @@ type Status = "loading" | "ready" | "error" | "offline";
  * The customer's favorites, loaded once per add-food sheet. `toggle` is optimistic: the star flips
  * at once and rolls back with a toast when the request fails. Needs a connection (no offline queue).
  */
-export function useFavorites(online: boolean) {
+export function useFavorites(online: boolean, open: boolean) {
   const toast = useToast();
   const [status, setStatus] = useState<Status>(online ? "loading" : "offline");
   const [items, setItems] = useState<CatalogItem[]>([]);
@@ -51,29 +51,39 @@ export function useFavorites(online: boolean) {
   const [retry, setRetry] = useState(0);
   const busy = useRef(new Set<string>());
 
+  const revision = useRef(0);
+  const lastLoaded = useRef(0);
   useEffect(() => {
-    if (!online) return;
+    if (!online || !open || Date.now() - lastLoaded.current < 30_000) return;
+    const version = revision.current;
     const ctrl = new AbortController();
     (async () => {
-      setStatus("loading");
+      if (!lastLoaded.current) setStatus("loading");
       try {
         const r = await fetch("/api/portal/foods/favorites", { signal: ctrl.signal });
         if (!r.ok) throw new Error(String(r.status));
         const j = (await r.json()) as { results: CatalogItem[]; keys: string[] };
+        if (ctrl.signal.aborted) return;
+        if (revision.current !== version || busy.current.size) {
+          if (!busy.current.size) setRetry((n) => n + 1);
+          return;
+        }
+        lastLoaded.current = Date.now();
         setItems(j.results);
         setKeys(new Set(j.keys));
         setStatus("ready");
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setStatus("error");
+        if (!lastLoaded.current && (e as Error).name !== "AbortError") setStatus("error");
       }
     })();
     return () => ctrl.abort();
-  }, [online, retry]);
+  }, [online, open, retry]);
 
   const toggle = useCallback(
     async (item: CatalogItem) => {
       const key = refKey(item);
       if (busy.current.has(key)) return;
+      revision.current++;
       busy.current.add(key);
       const wasOn = keys.has(key);
       const apply = (on: boolean) => {
@@ -108,7 +118,11 @@ export function useFavorites(online: boolean) {
         apply(wasOn);
         toast.error(wasOn ? "Could not remove the favorite" : "Could not save the favorite");
       } finally {
+        revision.current++;
         busy.current.delete(key);
+        if (!busy.current.size && Date.now() - lastLoaded.current >= 30_000) {
+          setRetry((n) => n + 1);
+        }
       }
     },
     [keys, toast]
