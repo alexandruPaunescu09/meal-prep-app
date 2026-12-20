@@ -1,9 +1,10 @@
 "use client";
 
-import { Star, Check, X as XIcon, Loader2 } from "lucide-react";
+import { Star, Check, X as XIcon, Loader2, Coffee, Salad, UtensilsCrossed, Apple } from "lucide-react";
 import { MealStatus } from "@/lib/supabase/types";
 import { formatNumber } from "@/lib/format";
 import { formatFactor } from "@/components/portal/portion-factor-sheet";
+import { MACRO_TEXT } from "@/lib/portal/macro-colors";
 
 interface MealCardData {
   entryId: string;
@@ -30,6 +31,13 @@ const mealTypeLabels: Record<string, string> = {
   snack: "Snack",
 };
 
+const MEAL_BADGE: Record<string, { cls: string; Icon: typeof Coffee }> = {
+  breakfast: { cls: "bg-amber-50 text-amber-700", Icon: Coffee },
+  lunch: { cls: "bg-emerald-50 text-emerald-700", Icon: Salad },
+  dinner: { cls: "bg-sky-50 text-sky-700", Icon: UtensilsCrossed },
+  snack: { cls: "bg-rose-50 text-rose-700", Icon: Apple },
+};
+
 /**
  * Plan meal inside a diary section. Controlled: the diary owns the (optimistic) status so the
  * day summary updates in the same render. `onToggleEaten` / `onChangeAmount` are only wired when
@@ -54,35 +62,40 @@ export default function MealCard({
   const eaten = status === "eaten";
   const factor = eaten ? (meal.portionFactor ?? 1) : 1;
   const kcal = meal.calories * factor;
+  const badge = MEAL_BADGE[meal.mealType] ?? MEAL_BADGE.snack;
 
   const title =
     meal.recipeName ??
     (meal.ingredientName ? `${meal.ingredientName}${meal.quantity ? ` (${meal.quantity}g)` : ""}` : "—");
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 hover:border-emerald-300 transition-colors">
-      <button
-        type="button"
-        onClick={onTap}
-        className="w-full text-left p-4 rounded-2xl active:bg-gray-50"
-      >
-        <div className="flex items-start justify-between gap-3 mb-2">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs uppercase tracking-wide text-gray-500 font-medium">
+    <div className="bg-white rounded-2xl border border-stone-200 hover:border-emerald-300 transition-colors">
+      <div className="p-3 flex items-center gap-3">
+        <div
+          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${badge.cls}`}
+          aria-hidden="true"
+        >
+          <badge.Icon className="w-5 h-5" />
+        </div>
+
+        <button
+          type="button"
+          onClick={onTap}
+          className="min-w-0 flex-1 text-left rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600"
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs uppercase tracking-wide text-stone-500 font-medium">
               Plan · {mealTypeLabels[meal.mealType] ?? meal.mealType}
-            </p>
-            <h3 className="font-semibold text-gray-900 mt-0.5 line-clamp-2 break-words">{title}</h3>
-          </div>
-          <div className="flex flex-col items-end gap-1">
+            </span>
             {eaten && (
-              <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">
-                <Check className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-medium">
+                <Check className="w-3 h-3" aria-hidden="true" />
                 Eaten{meal.portionFactor != null && meal.portionFactor !== 1 ? ` ${formatFactor(meal.portionFactor)}` : ""}
               </span>
             )}
             {status === "skipped" && (
-              <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-medium">
-                <XIcon className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-stone-200 text-stone-700 font-medium">
+                <XIcon className="w-3 h-3" aria-hidden="true" />
                 Skipped
               </span>
             )}
@@ -91,53 +104,58 @@ export default function MealCard({
                 className="inline-flex items-center gap-0.5 text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-medium"
                 aria-label={`Rated ${meal.rating} out of 5`}
               >
-                <Star className="w-3 h-3 fill-current" />
+                <Star className="w-3 h-3 fill-current" aria-hidden="true" />
                 {meal.rating}
               </span>
             )}
           </div>
-        </div>
+          <h3 className="font-semibold text-sm text-stone-900 mt-0.5 line-clamp-2 break-words">{title}</h3>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-stone-600 mt-1 tabular-nums">
+            <span className="font-semibold text-stone-900">
+              {formatNumber(Math.round(kcal), 0)} kcal{meal.portions !== 1 ? ` (×${meal.portions})` : ""}
+            </span>
+            <span className={MACRO_TEXT.protein}>P {formatNumber(Math.round(meal.protein * factor), 0)}g</span>
+            <span className={MACRO_TEXT.carbs}>C {formatNumber(Math.round(meal.carbs * factor), 0)}g</span>
+            <span className={MACRO_TEXT.fat}>F {formatNumber(Math.round(meal.fat * factor), 0)}g</span>
+          </div>
+        </button>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-gray-600">
-          <span className="font-medium text-gray-900">
-            {formatNumber(Math.round(kcal), 0)} kcal
-            {meal.portions !== 1 && (
-              <span className="font-normal text-gray-500"> (×{meal.portions} portions)</span>
-            )}
-          </span>
-          <span>Protein {formatNumber(Math.round(meal.protein * factor), 0)} g</span>
-          <span>Carbs {formatNumber(Math.round(meal.carbs * factor), 0)} g</span>
-          <span>Fat {formatNumber(Math.round(meal.fat * factor), 0)} g</span>
-        </div>
-      </button>
-
-      {onToggleEaten && (
-        <div className="px-4 pb-3 -mt-1 space-y-1">
+        {onToggleEaten && (
           <button
             type="button"
             onClick={onToggleEaten}
             disabled={saving}
             aria-pressed={eaten}
             aria-label={`Mark ${mealTypeLabels[meal.mealType] ?? meal.mealType} (${meal.recipeName ?? meal.ingredientName ?? "meal"}) as eaten`}
-            className={`w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl border text-sm font-medium disabled:opacity-70 ${
+            className={`w-11 h-11 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors disabled:opacity-70 ${
               eaten
-                ? "bg-emerald-600 text-white border-emerald-600"
-                : "bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50"
+                ? "bg-emerald-700 border-emerald-700 text-white shadow-2xs"
+                : "bg-white border-emerald-300 text-emerald-700 hover:bg-emerald-50"
             }`}
           >
-            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-            {eaten ? "Eaten" : "Mark as eaten"}
+            {saving ? (
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            ) : eaten ? (
+              <Check className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Check className="w-4 h-4 opacity-40" aria-hidden="true" />
+            )}
           </button>
-          {eaten && onChangeAmount && (
-            <button
-              type="button"
-              onClick={onChangeAmount}
-              disabled={saving}
-              className="w-full min-h-[40px] text-sm font-medium text-emerald-700 hover:underline disabled:opacity-70"
-            >
-              Ate a different amount
-            </button>
-          )}
+        )}
+      </div>
+
+      {eaten && onChangeAmount && (
+        <div className="px-3 pb-2.5 -mt-1 flex justify-end">
+          <button
+            type="button"
+            onClick={onChangeAmount}
+            disabled={saving}
+            className="min-h-[32px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-medium disabled:opacity-70"
+          >
+            {meal.portionFactor != null && meal.portionFactor !== 1
+              ? `Portion ${formatFactor(meal.portionFactor)} · Adjust`
+              : "Adjust portion"}
+          </button>
         </div>
       )}
     </div>

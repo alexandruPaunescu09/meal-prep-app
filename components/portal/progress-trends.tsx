@@ -17,7 +17,7 @@ const kcal = (n: number | null | undefined) => formatNumber(n, 0);
 
 function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`bg-white rounded-xl border border-gray-200 p-4 ${className}`}>
+    <section className={`bg-white rounded-2xl border border-stone-200 p-4 ${className}`}>
       <h2 className="text-sm font-semibold text-gray-900 mb-3">{title}</h2>
       {children}
     </section>
@@ -30,7 +30,7 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
   const H = 150;
   const top = 8;
   const bottom = 22;
-  const left = 30;
+  const left = 36;
   const plotH = H - top - bottom;
   const plotW = W - left - 4;
   const max = chartMax(bars.flatMap((b) => [b.kcal, b.target]));
@@ -48,7 +48,7 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
 
   return (
     <div>
-      <div className="h-5 text-xs text-gray-600 mb-1" aria-live="polite">
+      <div className="h-5 text-xs text-gray-600 mb-1 tabular-nums" aria-live="polite">
         {hovered
           ? `${formatShortDate(hovered.date)}: ${kcal(hovered.kcal)} kcal${hovered.target != null ? ` of ${kcal(hovered.target)} target` : ""}`
           : "Tap a bar for details"}
@@ -57,7 +57,7 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
             <line x1={left} x2={W - 4} y1={y(max * f)} y2={y(max * f)} className="stroke-gray-200" strokeWidth={1} />
-            <text x={left - 4} y={y(max * f) + 3} textAnchor="end" className="fill-gray-500" fontSize={9}>
+            <text x={left - 4} y={y(max * f) + 3} textAnchor="end" className="fill-gray-500" fontSize={11}>
               {kcal(max * f)}
             </text>
           </g>
@@ -73,13 +73,13 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
                 width={barW}
                 height={h}
                 rx={Math.min(3, barW / 2)}
-                className={hover === i ? "fill-indigo-700" : "fill-indigo-500"}
+                className={hover === i ? "fill-emerald-800" : "fill-emerald-600"}
               />
               {b.target != null && (
                 <line x1={cx - barW / 2 - 1} x2={cx + barW / 2 + 1} y1={y(b.target)} y2={y(b.target)} className="stroke-gray-800" strokeWidth={2} />
               )}
               {i % labelEvery === 0 && (
-                <text x={cx} y={H - 8} textAnchor="middle" className="fill-gray-500" fontSize={9}>
+                <text x={cx} y={H - 8} textAnchor="middle" className="fill-gray-500" fontSize={11}>
                   {b.date.slice(8, 10)}
                 </text>
               )}
@@ -99,7 +99,7 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
       </svg>
       <div className="flex items-center gap-4 text-xs text-gray-600 mt-1">
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-indigo-500" /> Eaten
+          <span className="w-2.5 h-2.5 rounded-sm bg-emerald-600" /> Eaten
         </span>
         {withTarget > 0 && (
           <span className="flex items-center gap-1.5">
@@ -108,8 +108,8 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
         )}
       </div>
       <details className="mt-2 text-xs text-gray-600">
-        <summary className="cursor-pointer">View as table</summary>
-        <table className="w-full mt-1">
+        <summary className="inline-flex items-center px-2.5 py-1 rounded-md bg-stone-100 hover:bg-stone-200 text-xs font-medium text-stone-700 cursor-pointer">View as table</summary>
+        <table className="w-full mt-1 tabular-nums">
           <tbody>
             {bars.map((b) => (
               <tr key={b.date} className="border-t border-gray-100">
@@ -197,7 +197,7 @@ export default function ProgressTrends({ view }: { view: ProgressView }) {
             type="button"
             aria-pressed={range === n}
             onClick={() => setRange(n)}
-            className={`px-4 min-h-[40px] rounded-md ${range === n ? "bg-gray-900 text-white" : "text-gray-700"}`}
+            className={`px-4 min-h-[40px] rounded-md ${range === n ? "bg-emerald-700 text-white font-medium" : "text-gray-700"}`}
           >
             {n} days
           </button>

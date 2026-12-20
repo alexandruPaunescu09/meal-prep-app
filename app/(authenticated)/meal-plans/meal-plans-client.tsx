@@ -22,6 +22,7 @@ import { Modal } from "@/components/ui/modal";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/components/ui/toast";
 import { IconButton } from "@/components/ui/icon-button";
+import { ToolsMenu } from "@/components/ui/tools-menu";
 import {
   addDays,
   currentWeekStart,
@@ -145,13 +146,6 @@ export default function MealPlansClient({
           {weeks.length > 0 && (
             <>
               <button
-                onClick={() => setShowClone(true)}
-                className="flex items-center gap-2 px-4 py-2 bg-white border text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
-              >
-                <CopyPlus className="w-4 h-4" />
-                New week from last week
-              </button>
-              <button
                 onClick={() => setShowWeekly(true)}
                 className="flex items-center gap-2 px-4 py-2 bg-white border text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
               >
@@ -165,11 +159,16 @@ export default function MealPlansClient({
                 <ChefHat className="w-4 h-4" />
                 Weekly Cooking
               </button>
+              <ToolsMenu
+                items={[
+                  { label: "New week from last week", icon: <CopyPlus className="w-4 h-4" />, onClick: () => setShowClone(true) },
+                ]}
+              />
             </>
           )}
           <button
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
           >
             <Plus className="w-4 h-4" />
             New Plan

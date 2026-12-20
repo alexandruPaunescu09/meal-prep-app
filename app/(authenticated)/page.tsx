@@ -33,12 +33,27 @@ export default async function DashboardPage() {
     { label: "Clients", value: d.counts.clients, href: "/clients", icon: Users, color: "text-amber-700", bg: "bg-amber-50" },
   ];
 
+  const TIERS = {
+    rose: {
+      row: "bg-rose-50/80 border border-rose-200 text-rose-950 hover:bg-rose-100/80",
+      icon: "text-rose-600",
+    },
+    amber: {
+      row: "bg-amber-50/80 border border-amber-200 text-amber-950 hover:bg-amber-100/80",
+      icon: "text-amber-600",
+    },
+    sky: {
+      row: "bg-sky-50/80 border border-sky-200 text-sky-950 hover:bg-sky-100/80",
+      icon: "text-sky-600",
+    },
+  } as const;
+
   const attention = [
-    { label: "unread reviews", n: d.attention.unreadReviews, href: "/reviews", icon: Star },
-    { label: "customer foods to review", n: d.attention.pendingFoods, href: "/ingredients/foods", icon: ScanBarcode },
-    { label: "ingredients need a price", n: d.attention.ingredientsNoPrice, href: "/ingredients?f=noprice", icon: Carrot },
-    { label: "ingredients without nutrition data", n: d.attention.ingredientsNoNutrition, href: "/ingredients", icon: Carrot },
-    { label: "recipes without a container type", n: d.attention.recipesNoContainer, href: "/recipes", icon: Package },
+    { label: "unread reviews", n: d.attention.unreadReviews, href: "/reviews", icon: Star, tier: "sky" as const },
+    { label: "customer foods to review", n: d.attention.pendingFoods, href: "/ingredients/foods", icon: ScanBarcode, tier: "amber" as const },
+    { label: "ingredients need a price", n: d.attention.ingredientsNoPrice, href: "/ingredients?f=noprice", icon: Carrot, tier: "amber" as const },
+    { label: "ingredients without nutrition data", n: d.attention.ingredientsNoNutrition, href: "/ingredients", icon: Carrot, tier: "amber" as const },
+    { label: "recipes without a container type", n: d.attention.recipesNoContainer, href: "/recipes", icon: Package, tier: "sky" as const },
   ].filter((a) => a.n > 0);
 
   const actions = [
@@ -75,7 +90,7 @@ export default async function DashboardPage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="bg-white rounded-xl border p-4 sm:p-5 hover:shadow-sm transition-shadow flex items-center gap-3"
+            className="bg-white rounded-xl border border-stone-200 p-4 sm:p-5 tabular-nums hover:shadow-sm transition-shadow flex items-center gap-3"
           >
             <span className={`w-10 h-10 shrink-0 rounded-lg flex items-center justify-center ${stat.bg} ${stat.color}`}>
               <stat.icon className="w-5 h-5" aria-hidden="true" />
@@ -89,7 +104,7 @@ export default async function DashboardPage() {
       </div>
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="bg-white rounded-xl border p-5" aria-labelledby="attention-h">
+        <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="attention-h">
           <h2 id="attention-h" className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600" aria-hidden="true" />
             Needs attention
@@ -101,27 +116,13 @@ export default async function DashboardPage() {
             </p>
           ) : (
             <ul className="space-y-2">
-              {attention.map((a) => (
-                <li key={a.label}>
-                  <Link
-                    href={a.href}
-                    className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-amber-50 text-sm text-gray-800 hover:bg-amber-100 transition-colors"
-                  >
-                    <a.icon className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
-                    <span className="flex-1">
-                      <strong className="font-semibold">{a.n}</strong> {a.label}
-                    </span>
-                    <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
               {inactive.map((c) => (
                 <li key={c.clientId}>
                   <Link
                     href={`/clients/${c.clientId}`}
-                    className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-amber-50 text-sm text-gray-800 hover:bg-amber-100 transition-colors"
+                    className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-colors ${TIERS.rose.row}`}
                   >
-                    <Users className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
+                    <Users className={`w-4 h-4 shrink-0 ${TIERS.rose.icon}`} aria-hidden="true" />
                     <span className="flex-1">
                       <strong className="font-semibold">{c.name}</strong>{" "}
                       {c.daysSince == null
@@ -134,11 +135,25 @@ export default async function DashboardPage() {
                   </Link>
                 </li>
               ))}
+              {attention.map((a) => (
+                <li key={a.label}>
+                  <Link
+                    href={a.href}
+                    className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-colors ${TIERS[a.tier].row}`}
+                  >
+                    <a.icon className={`w-4 h-4 shrink-0 ${TIERS[a.tier].icon}`} aria-hidden="true" />
+                    <span className="flex-1">
+                      <strong className="font-semibold">{a.n}</strong> {a.label}
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           )}
         </section>
 
-        <section className="bg-white rounded-xl border p-5" aria-labelledby="week-h">
+        <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="week-h">
           <h2 id="week-h" className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
             <CalendarDays className="w-4 h-4 text-purple-600" aria-hidden="true" />
             This week
@@ -196,7 +211,7 @@ export default async function DashboardPage() {
           </ul>
         </section>
 
-        <section className="bg-white rounded-xl border p-5" aria-labelledby="actions-h">
+        <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="actions-h">
           <h2 id="actions-h" className="text-sm font-semibold text-gray-700 mb-3">
             Quick actions
           </h2>
@@ -215,7 +230,7 @@ export default async function DashboardPage() {
         </section>
 
         {showChecklist && (
-          <section className="bg-white rounded-xl border p-5" aria-labelledby="start-h">
+          <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="start-h">
             <h2 id="start-h" className="text-sm font-semibold text-gray-700 mb-3">
               Getting started
             </h2>

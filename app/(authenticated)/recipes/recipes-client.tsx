@@ -320,7 +320,7 @@ export default function RecipesClient({
 
       {/* List */}
       {recipes.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl border">
+        <div className="text-center py-12 bg-white rounded-xl border border-stone-200">
           <p className="text-gray-500">No recipes yet.</p>
           <button
             onClick={() => setShowForm(true)}
@@ -330,7 +330,7 @@ export default function RecipesClient({
           </button>
         </div>
       ) : rows.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl border">
+        <div className="text-center py-12 bg-white rounded-xl border border-stone-200">
           <p className="text-gray-500">No recipes match &ldquo;{query}&rdquo;.</p>
           <button
             onClick={() => setQuery("")}
@@ -348,7 +348,7 @@ export default function RecipesClient({
               return (
                 <div
                   key={recipe.id}
-                  className="bg-white rounded-xl border p-4"
+                  className="bg-white rounded-xl border border-stone-200 p-4"
                   onClick={() =>
                     setExpandedId(expandedId === recipe.id ? null : recipe.id)
                   }
@@ -485,7 +485,7 @@ export default function RecipesClient({
           </div>
 
           {/* Desktop table */}
-          <div className="hidden md:block bg-white rounded-xl border overflow-hidden">
+          <div className="hidden md:block bg-white rounded-xl border border-stone-200 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>

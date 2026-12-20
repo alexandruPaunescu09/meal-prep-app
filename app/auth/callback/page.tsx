@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { AuthSplitShell } from "@/components/auth-split-shell";
 
 /**
  * Auth callback for Supabase email links and OAuth.
@@ -100,27 +101,27 @@ function CallbackInner() {
   }, [params, router]);
 
   return (
-    <div className="min-h-dvh flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-sm bg-white rounded-xl shadow-lg p-8 text-center">
+    <AuthSplitShell>
+      <div className="w-full max-w-sm p-8 bg-white rounded-2xl border border-stone-200 shadow-sm text-center">
         {error ? (
           <>
-            <h1 className="text-lg font-bold text-gray-900 mb-2">Link error</h1>
-            <p className="text-sm text-gray-600 mb-4">{error}</p>
+            <h1 className="text-lg font-bold text-stone-900 mb-2">Link error</h1>
+            <p className="text-sm text-stone-600 mb-4">{error}</p>
             <a
               href="/login"
-              className="inline-block px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700"
+              className="inline-block px-4 py-2 bg-emerald-700 text-white text-sm font-medium rounded-lg hover:bg-emerald-800"
             >
               Back to sign in
             </a>
           </>
         ) : (
           <>
-            <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-sm text-gray-600">Signing you in…</p>
+            <div className="w-8 h-8 border-2 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-sm text-stone-600">Signing you in…</p>
           </>
         )}
       </div>
-    </div>
+    </AuthSplitShell>
   );
 }
 
@@ -128,12 +129,12 @@ export default function AuthCallbackPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh flex items-center justify-center bg-gray-50 px-4">
-          <div className="w-full max-w-sm bg-white rounded-xl shadow-lg p-8 text-center">
-            <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-sm text-gray-600">Signing you in…</p>
+        <AuthSplitShell>
+          <div className="w-full max-w-sm p-8 bg-white rounded-2xl border border-stone-200 shadow-sm text-center">
+            <div className="w-8 h-8 border-2 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-sm text-stone-600">Signing you in…</p>
           </div>
-        </div>
+        </AuthSplitShell>
       }
     >
       <CallbackInner />

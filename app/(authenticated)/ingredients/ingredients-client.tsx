@@ -20,8 +20,8 @@ import {
   ArrowUpDown,
   X,
 } from "lucide-react";
-import Link from "next/link";
 import { IconButton } from "@/components/ui/icon-button";
+import { ToolsMenu } from "@/components/ui/tools-menu";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/components/ui/toast";
 import { formatLei, formatPricePerUnit, humanizeSlug } from "@/lib/format";
@@ -322,33 +322,13 @@ export default function IngredientsClient({
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Link
-            href="/ingredients/import"
-            aria-label="Import receipt"
-            title="Import receipt"
-            className="flex items-center gap-2 px-3 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
-          >
-            <ReceiptText className="w-4 h-4" />
-            <span className="hidden sm:inline">Import receipt</span>
-          </Link>
-          <Link
-            href="/ingredients/foods"
-            aria-label="Customer foods"
-            title="Customer foods"
-            className="flex items-center gap-2 px-3 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
-          >
-            <Users className="w-4 h-4" />
-            <span className="hidden sm:inline">Customer foods</span>
-          </Link>
-          <Link
-            href="/ingredients/categories"
-            aria-label="Categories"
-            title="Categories"
-            className="flex items-center gap-2 px-3 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
-          >
-            <Settings className="w-4 h-4" />
-            <span className="hidden sm:inline">Categories</span>
-          </Link>
+          <ToolsMenu
+            items={[
+              { label: "Import receipt", href: "/ingredients/import", icon: <ReceiptText className="w-4 h-4" /> },
+              { label: "Customer foods", href: "/ingredients/foods", icon: <Users className="w-4 h-4" /> },
+              { label: "Categories", href: "/ingredients/categories", icon: <Settings className="w-4 h-4" /> },
+            ]}
+          />
           <button
             type="button"
             onClick={() => openAdd(true)}
@@ -361,7 +341,7 @@ export default function IngredientsClient({
           <button
             type="button"
             onClick={() => openAdd(false)}
-            className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+            className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
           >
             <Plus className="w-4 h-4" />
             <span>
@@ -474,7 +454,7 @@ export default function IngredientsClient({
 
       {/* Content */}
       {filtered.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-xl border">
+        <div className="text-center py-12 bg-white rounded-xl border border-stone-200">
           {ingredients.length === 0 ? (
             <>
               <p className="text-gray-500">No ingredients yet.</p>
@@ -504,7 +484,7 @@ export default function IngredientsClient({
           {/* Mobile cards */}
           <div className="md:hidden space-y-2">
             {filtered.map((ing) => (
-              <div key={ing.id} className="bg-white rounded-xl border p-4">
+              <div key={ing.id} className="bg-white rounded-xl border border-stone-200 p-4">
                 <div className="flex items-start justify-between">
                   <button
                     type="button"
@@ -618,7 +598,7 @@ export default function IngredientsClient({
           </div>
 
           {/* Desktop table */}
-          <div className="hidden md:block bg-white rounded-xl border overflow-hidden">
+          <div className="hidden md:block bg-white rounded-xl border border-stone-200 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
