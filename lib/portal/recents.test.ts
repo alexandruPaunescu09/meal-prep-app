@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CatalogItem, FoodLogEntry } from "@/lib/supabase/types";
-import { attachUsable, buildLogAgain, buildMealCopies, dedupeRecents, refKey, type RecentLogRow } from "./recents";
+import { attachUsable, buildLogAgain, buildMealCopies, dedupeRecents, mergeRecentChanges, refKey, type RecentLogRow } from "./recents";
 
 const row = (o: Partial<RecentLogRow>): RecentLogRow => ({
   log_date: "2026-10-18",
@@ -144,5 +144,30 @@ describe("buildLogAgain", () => {
     const i = buildLogAgain(e, { logDate: "2026-10-20", mealType: "snack", id: "new" });
     expect(i).toMatchObject({ id: "new", log_date: "2026-10-20", meal_type: "snack", food_id: "f1", quantity: 150 });
     expect(i.id).not.toBe(e.id);
+  });
+});
+
+describe("recents during a diary write", () => {
+  const oats = item("food", "f1");
+  const cached = { item: oats, entryId: "old", quantity: 100, unit: "g" as const, lastDate: "2026-10-18" };
+
+  it("preserves an offline amount through stale reads and accepts the replay-confirmed amount", () => {
+    const queued = { op: "upsert" as const, operationId: "change", settled: false, queued: true,
+      catalogItem: oats, entry: entry({ id: "new", quantity: 145 }) };
+    expect(mergeRecentChanges([cached], "", [queued], [queued])[0].quantity).toBe(145);
+    const confirmed = { ...queued, settled: true, queued: false };
+    const server = { ...cached, entryId: "new", quantity: 146 };
+    expect(mergeRecentChanges([server], "change", [confirmed], [confirmed])).toEqual([server]);
+  });
+
+  it("updates a cached amount for a copy and suppresses a deleted recent until the server supplies its predecessor", () => {
+    const copy = { op: "upsert" as const, operationId: "copy", settled: false,
+      entry: entry({ id: "copy", quantity: 200 }) };
+    expect(mergeRecentChanges([cached], "", [copy], [copy])[0]).toMatchObject({ entryId: "copy", quantity: 200 });
+    const del = { op: "delete" as const, id: "old", operationId: "remove", settled: false };
+    expect(mergeRecentChanges([cached], "", [del], [del])).toEqual([]);
+    const previous = { ...cached, entryId: "earlier", quantity: 90 };
+    const done = { ...del, settled: true };
+    expect(mergeRecentChanges([previous], "remove", [done], [done])).toEqual([previous]);
   });
 });

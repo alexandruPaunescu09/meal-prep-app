@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, WifiOff } from "lucide-react";
 import type { CatalogItem } from "@/lib/supabase/types";
 import { PickList, type RowFavorite } from "@/components/portal/food-search";
 import { formatEntryAmount } from "@/lib/portal/format-amount";
-import type { RecentItem } from "@/lib/portal/recents";
+import { useOwnerId } from "@/lib/portal/owner";
+import { usePendingDiary } from "@/lib/portal/pending-diary";
+import { latestPending, recordId, visiblePending } from "@/lib/portal/diary-merge";
+import { mergeRecentChanges, type RecentItem } from "@/lib/portal/recents";
 
 type Status = "loading" | "ready" | "error" | "offline";
 
@@ -13,30 +16,43 @@ type Status = "loading" | "ready" | "error" | "offline";
  * Recent items (last 30 days, newest first). Loaded once per add-food sheet so the sheet can open
  * on this tab only when there is something to show. Needs a connection.
  */
-export function useRecents(online: boolean) {
+export function useRecents(online: boolean, open: boolean) {
   const [status, setStatus] = useState<Status>(online ? "loading" : "offline");
-  const [items, setItems] = useState<RecentItem[]>([]);
+  const [base, setBase] = useState<{ items: RecentItem[]; revision: string }>({ items: [], revision: "" });
   const [retry, setRetry] = useState(0);
 
+  const lastLoaded = useRef(0);
+  const records = usePendingDiary();
+  const owner = useOwnerId();
+  const owned = useMemo(() => visiblePending(records, owner), [records, owner]);
+  const changes = useMemo(() => latestPending(records, owner), [records, owner]);
+  const revision = changes.filter((r) => r.settled).map((r) => r.operationId ?? recordId(r)).join(",");
   useEffect(() => {
-    if (!online) return;
+    if (!online || !open || (revision === base.revision && Date.now() - lastLoaded.current < 30_000)) return;
     const ctrl = new AbortController();
     (async () => {
-      setStatus("loading");
+      if (!lastLoaded.current) setStatus("loading");
       try {
         const r = await fetch("/api/portal/foods/recent", { signal: ctrl.signal });
         if (!r.ok) throw new Error(String(r.status));
         const j = (await r.json()) as { results: RecentItem[] };
-        setItems(j.results);
+        if (ctrl.signal.aborted) return;
+        lastLoaded.current = Date.now();
+        setBase({ items: j.results, revision });
         setStatus("ready");
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setStatus("error");
+        if (!lastLoaded.current && (e as Error).name !== "AbortError") setStatus("error");
       }
     })();
     return () => ctrl.abort();
-  }, [online, retry]);
+  }, [online, open, retry, revision, base.revision]);
 
-  return { status: online ? status : ("offline" as Status), items, reload: () => setRetry((n) => n + 1) };
+  const visible = mergeRecentChanges(base.items, base.revision, owned, changes);
+  return {
+    status: visible.length ? ("ready" as const) : online ? status : ("offline" as const),
+    items: visible,
+    reload: () => setRetry((n) => n + 1),
+  };
 }
 
 /** Recent tab of the add-food sheet. Picking a row opens the amount picker on the last amount. */

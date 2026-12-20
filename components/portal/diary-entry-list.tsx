@@ -7,10 +7,12 @@ export default function DiaryEntryList({
   entries,
   onSelect,
   isUnsynced,
+  isSaving,
 }: {
   entries: FoodLogEntry[];
   onSelect?: (entry: FoodLogEntry) => void;
   /** True for entries whose write has not reached the server yet. */
+  isSaving?: (id: string) => boolean;
   isUnsynced?: (id: string) => boolean;
 }) {
   if (entries.length === 0) return null;
@@ -25,7 +27,7 @@ export default function DiaryEntryList({
                 {[
                   e.brand,
                   e.source_kind === "quick" ? "Quick add" : formatEntryAmount(e.quantity, e.quantity_unit),
-                  isUnsynced?.(e.id) ? "Waiting to sync" : null,
+                  isSaving?.(e.id) ? "Saving…" : isUnsynced?.(e.id) ? "Waiting to sync" : null,
                 ]
                   .filter(Boolean)
                   .join(" · ")}
@@ -41,6 +43,7 @@ export default function DiaryEntryList({
             {onSelect ? (
               <button
                 type="button"
+                disabled={isSaving?.(e.id)}
                 onClick={() => onSelect(e)}
                 className="w-full flex items-center gap-3 px-4 py-3 min-h-[48px] active:bg-gray-50"
               >

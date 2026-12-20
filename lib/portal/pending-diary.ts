@@ -1,127 +1,154 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { PendingDiaryRecord } from "@/lib/portal/diary-merge";
-import { queuedDiaryIds } from "@/lib/portal/write-queue";
-import { getOwnerId } from "@/lib/portal/owner";
+import type { FoodLogEntry } from "@/lib/supabase/types";
+import { newEntryId } from "./diary-draft";
+import { recordId, type PendingDiaryRecord } from "./diary-merge";
+import { getOwnerId } from "./owner";
 
-// What the customer just did to their diary, kept so the day view reflects it immediately and
-// (for offline writes) after a reload, until the server data catches up. Display only: the
-// actual writes live in the offline queue.
-const KEY = "portal:diary-pending:v1";
+const LEGACY = "portal:diary-pending:v1";
+const PREFIX = "portal:diary-operation:";
 const EMPTY: PendingDiaryRecord[] = [];
-
-/** Entry ids whose direct save/delete request is currently running. */
-const inflight = new Set<string>();
-export function beginInflight(id: string) {
-  inflight.add(id);
-}
-export function endInflight(id: string) {
-  inflight.delete(id);
-}
-
 const listeners = new Set<() => void>();
-let cache: PendingDiaryRecord[] | null = null;
+// A fresh view may release a durable confirmation. Older views in this tab
+// still need its result when rendering their own server snapshots.
+const memory = new Map<string, PendingDiaryRecord>();
+let snapshot: PendingDiaryRecord[] | undefined;
 
-function recordId(r: PendingDiaryRecord): string {
-  return r.op === "delete" ? r.id : r.entry.id;
-}
-
-function read(): PendingDiaryRecord[] {
-  if (cache) return cache;
-  if (typeof window === "undefined") return EMPTY;
+function legacy(): PendingDiaryRecord[] {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    cache = Array.isArray(v) ? (v as PendingDiaryRecord[]) : [];
+    const value = JSON.parse(localStorage.getItem(LEGACY) ?? "[]");
+    return Array.isArray(value) ? value : [];
   } catch {
-    cache = [];
+    return [];
   }
-  return cache;
 }
 
-function write(next: PendingDiaryRecord[]) {
-  cache = next;
+export function pendingDiarySnapshot() {
+  if (snapshot) return snapshot;
+  const records = new Map(memory);
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch (e) {
-    console.warn("pending-diary: could not persist", e);
-  }
-  listeners.forEach((l) => l());
-}
-
-function subscribe(l: () => void): () => void {
-  listeners.add(l);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) {
-      cache = null;
-      l();
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(PREFIX)) records.set(key.slice(PREFIX.length), JSON.parse(localStorage.getItem(key)!));
     }
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(l);
-    window.removeEventListener("storage", onStorage);
-  };
+  } catch { /* memory still works when storage is disabled */ }
+  snapshot = [...legacy(), ...[...records.values()].sort((a, b) =>
+    (a.sequence ?? 0) - (b.sequence ?? 0) || (a.operationId ?? "").localeCompare(b.operationId ?? "")
+  )];
+  return snapshot;
 }
 
-/** Pending diary records, in write order. Re-renders when they change. */
-export function usePendingDiary(): PendingDiaryRecord[] {
-  return useSyncExternalStore(subscribe, read, () => EMPTY);
+function notify() {
+  snapshot = undefined;
+  listeners.forEach((listener) => listener());
 }
 
-/** Forgets every pending record (sign-out): clears storage and the in-memory cache. */
-export function clearPending() {
-  cache = [];
+function store(record: PendingDiaryRecord) {
+  const id = record.operationId!;
+  memory.set(id, record);
+  try { localStorage.setItem(PREFIX + id, JSON.stringify(record)); } catch { /* memory only */ }
+  notify();
+}
+
+function operation(id: string) {
   try {
-    localStorage.removeItem(KEY);
-  } catch {
-    /* ignore */
+    const raw = localStorage.getItem(PREFIX + id);
+    if (raw) return JSON.parse(raw) as PendingDiaryRecord;
+  } catch { /* memory only */ }
+  return memory.get(id);
+}
+
+function onStorage(event: StorageEvent) {
+  if (event.key === LEGACY || event.key === null) {
+    if (!event.newValue) memory.clear();
+    notify();
+  } else if (event.key.startsWith(PREFIX)) {
+    const id = event.key.slice(PREFIX.length);
+    const record = JSON.parse(event.newValue ?? event.oldValue ?? "null") as PendingDiaryRecord | null;
+    if (record && (event.newValue || record.settled)) memory.set(id, record);
+    else memory.delete(id);
+    notify();
   }
-  listeners.forEach((l) => l());
 }
 
-/** Records a write; replaces an older record for the same entry. */
-export function putPending(r: PendingDiaryRecord) {
-  const owner = getOwnerId();
-  write([...read().filter((p) => recordId(p) !== recordId(r)), owner ? { ...r, owner } : r]);
+if (typeof window !== "undefined") window.addEventListener("storage", onStorage);
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
 }
 
-/** Forgets a record (the write failed for good and was rolled back). */
-export function removePending(id: string) {
-  const cur = read();
-  const next = cur.filter((p) => recordId(p) !== id);
-  if (next.length !== cur.length) write(next);
+export function usePendingDiary() {
+  return useSyncExternalStore(subscribe, pendingDiarySnapshot, () => EMPTY);
 }
 
-/** The write for `id` reached the server; the record can go once fresh data renders. */
-export function settlePending(id: string) {
-  const cur = read();
-  if (!cur.some((p) => recordId(p) === id && !p.settled)) return;
-  write(cur.map((p) => (recordId(p) === id ? { ...p, settled: true } : p)));
+export function clearPending() {
+  try {
+    const keys = Object.keys(localStorage).filter((k) => k.startsWith(PREFIX));
+    for (const key of keys) localStorage.removeItem(key);
+    // Also notify other tabs that their retained confirmations must be cleared.
+    localStorage.setItem(LEGACY, "[]");
+    localStorage.removeItem(LEGACY);
+  } catch { /* memory only */ }
+  memory.clear();
+  notify();
 }
 
-/** Settles every record whose write is no longer queued (a flush finished, maybe in another tab). */
-export function settleFlushed() {
-  const queued = queuedDiaryIds();
-  for (const id of inflight) queued.add(id); // a direct save still on its way is not "flushed"
-  const cur = read();
-  if (!cur.some((p) => !p.settled && !queued.has(recordId(p)))) return;
-  write(cur.map((p) => (p.settled || queued.has(recordId(p)) ? p : { ...p, settled: true })));
+export function putPending(record: PendingDiaryRecord) {
+  const operationId = newEntryId();
+  const clock = Math.round((performance.timeOrigin + performance.now()) * 1000);
+  const sequence = pendingDiarySnapshot().reduce((n, r) => Math.max(n, (r.sequence ?? 0) + 1), clock);
+  store({ ...record, owner: getOwnerId(), operationId, sequence });
+  return { id: operationId, sequence };
 }
 
-/** Drops settled records; call when fresh server data has been rendered. */
-export function pruneSettled() {
-  const cur = read();
-  if (!cur.some((p) => p.settled)) return;
-  write(cur.filter((p) => !p.settled));
+export function discardPending(id: string) {
+  memory.delete(id);
+  try { localStorage.removeItem(PREFIX + id); } catch { /* memory only */ }
+  notify();
 }
 
-/** The write for `id` was stored in the offline queue instead of being sent. */
+export function settlePending(id: string, confirmedAt: number, entry?: FoodLogEntry) {
+  const record = operation(id);
+  if (!record || record.settled) return;
+  const settled = { ...record, confirmedAt, settled: true, queued: false };
+  store(settled.op === "upsert" && entry ? { ...settled, entry } : settled);
+}
+
 export function markQueued(id: string) {
-  write(read().map((p) => (recordId(p) === id ? { ...p, queued: true } : p)));
+  const record = operation(id);
+  if (record && !record.settled) store({ ...record, queued: true });
 }
 
-/** True while the entry's write sits in the offline queue, waiting to reach the server. */
-export function isUnsynced(records: PendingDiaryRecord[], id: string): boolean {
-  return records.some((p) => recordId(p) === id && !p.settled && p.queued === true);
+// Called only after this tab receives an authoritative day read. Keep its
+// confirmation in memory for back navigation and other older mounted views.
+export function pruneSettled(date: string, readStartedAt: number, owner?: string) {
+  for (const r of pendingDiarySnapshot()) {
+    if (!r.operationId || !r.settled || (r.owner && r.owner !== owner)) continue;
+    if ((r.op === "delete" ? r.date : r.entry.log_date) !== date || (r.confirmedAt ?? 0) >= readStartedAt) continue;
+    memory.set(r.operationId, r);
+    try { localStorage.removeItem(PREFIX + r.operationId); } catch { /* memory only */ }
+  }
+}
+
+export function finishLegacyQueueItem(id: string, owner?: string, confirmedAt?: number, entry?: FoodLogEntry) {
+  const current = legacy();
+  const next = current.filter((r) => recordId(r) !== id || (r.owner && r.owner !== owner));
+  if (next.length !== current.length) {
+    const record = current.find((r) => recordId(r) === id && (!r.owner || r.owner === owner));
+    if (record && confirmedAt !== undefined) {
+      // A replay from the v1 queue has no operation ID. Retain its exact
+      // confirmation for older readers, ordered before any v2 mutation.
+      const settled = { ...record, owner, operationId: "legacy:" + (owner ?? "") + ":" + id,
+        sequence: 0, queued: false, settled: true, confirmedAt };
+      store(settled.op === "upsert" && entry ? { ...settled, entry } : settled);
+    }
+    localStorage.setItem(LEGACY, JSON.stringify(next));
+    notify();
+  }
+}
+
+export function isUnsynced(records: PendingDiaryRecord[], id: string) {
+  return records.some((p) => recordId(p) === id && !p.settled && p.queued);
 }

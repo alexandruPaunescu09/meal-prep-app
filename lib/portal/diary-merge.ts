@@ -1,9 +1,12 @@
-import type { FoodLogEntry } from "@/lib/supabase/types";
+import type { CatalogItem, FoodLogEntry } from "@/lib/supabase/types";
 
 /** A diary write the customer made that the server's data may not reflect yet. */
-export type PendingDiaryRecord =
-  | { op: "upsert"; entry: FoodLogEntry; settled: boolean; queued?: boolean; owner?: string }
-  | { op: "delete"; id: string; settled: boolean; queued?: boolean; owner?: string };
+type Operation = { operationId?: string; sequence?: number; catalogItem?: CatalogItem };
+export type PendingDiaryRecord = Operation & (
+  | { op: "upsert"; entry: FoodLogEntry; settled: boolean; confirmedAt?: number; queued?: boolean; owner?: string }
+  | { op: "delete"; id: string; date?: string; settled: boolean; confirmedAt?: number; queued?: boolean; owner?: string });
+
+export const recordId = (r: PendingDiaryRecord) => r.op === "delete" ? r.id : r.entry.id;
 
 /**
  * Records the given user may see: their own, plus legacy ones written before owner tracking
@@ -11,6 +14,15 @@ export type PendingDiaryRecord =
  */
 export function visiblePending(pending: PendingDiaryRecord[], owner: string | undefined): PendingDiaryRecord[] {
   return pending.filter((p) => !p.owner || p.owner === owner);
+}
+
+export function latestPending(records: PendingDiaryRecord[], owner?: string) {
+  const latest = new Map<string, PendingDiaryRecord>();
+  for (const r of visiblePending(records, owner)) {
+    latest.delete(recordId(r));
+    latest.set(recordId(r), r);
+  }
+  return [...latest.values()];
 }
 
 /**
@@ -21,9 +33,12 @@ export function mergeLogEntries(
   server: FoodLogEntry[],
   pending: PendingDiaryRecord[],
   date: string,
-  owner?: string
+  owner?: string,
+  readStartedAt = 0
 ): FoodLogEntry[] {
-  pending = visiblePending(pending, owner);
+  pending = latestPending(pending, owner).filter((r) =>
+    !r.settled || (r.confirmedAt ?? 0) >= readStartedAt
+  );
   if (pending.length === 0) return server;
   const deleted = new Set<string>();
   const upserts = new Map<string, FoodLogEntry>();
