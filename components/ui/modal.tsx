@@ -213,7 +213,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 ${z} flex justify-center bg-black/50 ui-fade-in ${
+      className={`fixed inset-0 ${z} flex justify-center bg-black/45 backdrop-blur-[2px] ui-fade-in ${
         sheet ? "items-end md:items-center md:p-4" : "items-center p-4"
       }`}
       onMouseDown={(e) => {
@@ -237,7 +237,13 @@ export function Modal({
             : "max-h-[90vh] rounded-xl ui-pop-in"
         }`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-gray-200 px-5 py-4">
+        {sheet && (
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-2.5 -mb-1 h-1 w-10 shrink-0 rounded-full bg-stone-300 md:hidden"
+          />
+        )}
+        <div className="flex items-start justify-between gap-3 border-b border-stone-200 px-5 py-4">
           <div className="min-w-0">
             <h2 id={titleId} className="text-lg font-semibold text-gray-900">
               {title}
@@ -269,7 +275,7 @@ export function Modal({
         {footer && (
           <div
             ref={footerRef}
-            className={`sticky bottom-0 flex flex-wrap items-center justify-end gap-2 rounded-b-xl border-t border-gray-200 bg-white px-5 py-3 ${
+            className={`sticky bottom-0 flex flex-wrap items-center justify-end gap-2 rounded-b-xl border-t border-stone-200 bg-white px-5 py-3 ${
               sheet ? "pb-[max(0.75rem,env(safe-area-inset-bottom))]" : ""
             }`}
           >

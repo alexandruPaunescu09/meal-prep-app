@@ -58,7 +58,7 @@ export default async function PortalLayout({
 
   // Bottom padding clears the fixed tab bar plus the iOS home-indicator inset.
   return (
-    <div className="min-h-dvh bg-gray-50">
+    <div className="min-h-dvh bg-[#faf9f6]">
       <AuthWatcher />
       <TopBar greeting={greeting} isAdmin={access.isAdmin} />
       <TopNav isAdmin={access.isAdmin} />

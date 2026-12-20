@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf9f6;
+  --foreground: #1c1917;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-surface-canvas: #faf9f6;
+  --color-surface-card: #ffffff;
+  --color-border-warm: #e7e5e4;
+  --color-brand: #047857;
+  --color-brand-soft: #ecfdf5;
+  --color-macro-protein: #e11d48;
+  --color-macro-carbs: #f59e0b;
+  --color-macro-fat: #0ea5e9;
+  --color-macro-energy: #047857;
 }
 
 /* Light-only app: the canvas (html) must never turn dark, otherwise overscroll
  * and pinch-zoom expose it. Matches the portal wrapper (gray-50). */
 html {
-  background: #f9fafb;
+  background: #faf9f6;
   color-scheme: light;
 }
 
@@ -27,7 +36,7 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Browser autofill (Chrome/Safari) paints text in its own faded color and
@@ -83,6 +92,11 @@ textarea:-webkit-autofill:active {
   .ui-sheet-up { animation: ui-pop-in 150ms ease-out; }
 }
 
+/* Radial progress arcs (calorie ring). */
+.ring-arc {
+  transition: stroke-dashoffset 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Respect the OS "reduce motion" setting: no animation, no transitions,
  * no smooth scrolling (covers tap-pulse, animate-pulse/spin, ui-* above). */
 @media (prefers-reduced-motion: reduce) {
@@ -98,5 +112,8 @@ textarea:-webkit-autofill:active {
   .animate-tap-pulse,
   .animate-pulse {
     animation: none !important;
+  }
+  .ring-arc {
+    transition: none !important;
   }
 }

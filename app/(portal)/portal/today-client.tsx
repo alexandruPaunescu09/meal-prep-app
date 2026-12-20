@@ -35,6 +35,15 @@ import { formatShortDate, todayInTz } from "@/lib/format";
 
 const FULL_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
+/** Meal section that fits the current local time (used by the quick-add button). */
+export function defaultMealForNow(now: Date = new Date()): MealType {
+  const h = now.getHours();
+  if (h < 11) return "breakfast";
+  if (h < 15) return "lunch";
+  if (h < 21) return "dinner";
+  return "snack";
+}
+
 function daysApart(a: string, b: string): number {
   const da = parseLocalDate(a);
   const db = parseLocalDate(b);
@@ -129,6 +138,30 @@ export default function TodayClient({
     if (todayInTz(tz) !== todayDate) router.refresh();
   }, [todayDate, router]);
 
+  const canLog = !isFuture;
+
+  // Quick-add `+` in the bottom bar: open the add sheet on the meal that fits the time of day.
+  // On a day that cannot be logged (future), go to today's diary instead.
+  useEffect(() => {
+    const onQuickAdd = () => {
+      if (canLog) setAddToMeal(defaultMealForNow());
+      else router.push("/portal?add=1");
+    };
+    window.addEventListener("portal:quick-add", onQuickAdd);
+    return () => window.removeEventListener("portal:quick-add", onQuickAdd);
+  }, [canLog, router]);
+
+  // Arrived via `/portal?add=1` (quick-add from another tab): open the sheet, then drop the param.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("add") !== "1" || !canLog) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time open from a deep link
+    setAddToMeal(defaultMealForNow());
+    params.delete("add");
+    const qs = params.toString();
+    router.replace(qs ? `/portal?${qs}` : "/portal", { scroll: false });
+  }, [canLog, router]);
+
   const { stateOf, saving, applyChanges } = useMealStatus(statuses);
 
   // Server entries plus the customer's own unsynced changes (optimistic / queued offline).
@@ -199,7 +232,6 @@ export default function TodayClient({
     });
   }, [sorted, stateOf, reviews]);
 
-  const canLog = !isFuture;
   const pendingCards = cards.filter((c) => c.status === null);
   const loggedCount = cards.length - pendingCards.length;
 
@@ -372,14 +404,16 @@ export default function TodayClient({
             />
 
             {canLog && pendingCards.length > 0 && (
-              <button
-                type="button"
-                onClick={() => void markRemainingEaten()}
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-emerald-300 bg-white text-emerald-700 text-sm font-medium hover:bg-emerald-50"
-              >
-                <CheckCheck className="w-4 h-4" />
-                Mark remaining as eaten ({pendingCards.length})
-              </button>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => void markRemainingEaten()}
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-100"
+                >
+                  <CheckCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  Mark remaining eaten ({pendingCards.length})
+                </button>
+              </div>
             )}
 
             {cards.length === 0 && (

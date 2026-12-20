@@ -1,5 +1,5 @@
 /* Meal Prep Portal — service worker */
-const CACHE_VERSION = "mp-portal-v5";
+const CACHE_VERSION = "mp-portal-v6";
 const APP_SHELL = ["/portal", "/portal/plans", "/portal/progress", "/portal/profile", "/manifest.webmanifest"];
 
 // Offline page for a day that was never cached. The cached /portal shell shows
@@ -7,9 +7,9 @@ const APP_SHELL = ["/portal", "/portal/plans", "/portal/progress", "/portal/prof
 const OFFLINE_DAY_HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Offline</title></head>
-<body style="font-family:system-ui,sans-serif;background:#f9fafb;color:#111827;margin:0;padding:24px;">
+<body style="font-family:system-ui,sans-serif;background:#faf9f6;color:#1c1917;margin:0;padding:24px;">
 <h1 style="font-size:20px;margin:0 0 8px;">This day isn't saved offline</h1>
-<p style="color:#4b5563;margin:0 0 16px;">Reconnect to load it, or go back to your latest saved day.</p>
+<p style="color:#57534e;margin:0 0 16px;">Reconnect to load it, or go back to your latest saved day.</p>
 <a href="/portal" style="color:#047857;font-weight:600;">Back to Today</a>
 </body></html>`;
 

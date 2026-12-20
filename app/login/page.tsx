@@ -4,7 +4,8 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { CookingPot, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
+import { AuthSplitShell } from "@/components/auth-split-shell";
 import { safeReturnPath } from "@/lib/auth/return-path";
 
 function friendlyError(err: { message: string; status?: number; code?: string }) {
@@ -74,14 +75,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-dvh flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-sm p-8 bg-white rounded-xl shadow-lg">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center">
-            <CookingPot className="w-5 h-5 text-white" aria-hidden="true" />
-          </div>
-          <h1 className="text-xl font-bold text-gray-900">Meal Prep</h1>
-        </div>
+    <AuthSplitShell>
+      <div className="w-full max-w-sm p-8 bg-white rounded-2xl border border-stone-200 shadow-sm">
+        <h1 className="text-xl font-bold text-gray-900 mb-1">Welcome back</h1>
+        <p className="text-sm text-gray-500 mb-6">Sign in to your Meal Prep account.</p>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
@@ -167,6 +164,6 @@ export default function LoginPage() {
           </p>
         </form>
       </div>
-    </div>
+    </AuthSplitShell>
   );
 }

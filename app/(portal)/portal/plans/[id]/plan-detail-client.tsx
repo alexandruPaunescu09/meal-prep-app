@@ -6,6 +6,7 @@ import { ArrowRight, ChevronLeft } from "lucide-react";
 import { MealEntryStatus, MealPlan, MealReview, PortalEntry } from "@/lib/supabase/types";
 import MealCard, { MealCardData } from "@/components/portal/meal-card";
 import MealDetailSheet from "@/components/portal/meal-detail-sheet";
+import PortionFactorSheet from "@/components/portal/portion-factor-sheet";
 import { sortByMealType, compareLocalDate } from "@/lib/portal/entry-helpers";
 import { planEntryNutrition } from "@/lib/calculations/diary";
 import { useMealStatus } from "@/lib/portal/use-meal-status";
@@ -32,6 +33,7 @@ export default function PlanDetailClient({
 }) {
   const [dow, setDow] = useState(initialDow);
   const [openEntryId, setOpenEntryId] = useState<string | null>(null);
+  const [factorEntryId, setFactorEntryId] = useState<string | null>(null);
   const { stateOf, saving, applyChanges } = useMealStatus(statuses);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -93,6 +95,8 @@ export default function PlanDetailClient({
     ? compareLocalDate(openDate, todayDate) > 0
     : false;
 
+  const factorCard = factorEntryId ? cards.find((c) => c.entryId === factorEntryId) ?? null : null;
+
   const selectedDate = dayDates[dow - 1];
   // Logging is allowed for today and past days only (local-date comparison).
   const canLog = compareLocalDate(selectedDate, todayDate) <= 0;
@@ -143,10 +147,10 @@ export default function PlanDetailClient({
                 onKeyDown={(e) => onTabKeyDown(e, idx)}
                 className={`flex flex-col items-center justify-center min-w-[56px] min-h-[52px] px-3 rounded-2xl border text-xs font-medium ${
                   active
-                    ? "bg-emerald-600 text-white border-emerald-600"
+                    ? "bg-emerald-700 text-white border-emerald-700"
                     : isToday
-                    ? "bg-white text-gray-900 border-emerald-400 hover:bg-gray-50"
-                    : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
+                    ? "bg-white text-gray-900 border-emerald-400 hover:bg-stone-50"
+                    : "bg-white text-gray-700 border-stone-200 hover:bg-stone-50"
                 }`}
               >
                 <span>{label}</span>
@@ -171,7 +175,7 @@ export default function PlanDetailClient({
         className="space-y-3"
       >
         {cards.length === 0 ? (
-          <div className="bg-white rounded-2xl border p-6 text-center text-sm text-gray-500">
+          <div className="bg-white rounded-2xl border border-stone-200 p-6 text-center text-sm text-stone-500">
             No meals scheduled for {WEEKDAYS_SHORT[dow - 1]}.
           </div>
         ) : (
@@ -188,6 +192,7 @@ export default function PlanDetailClient({
                       ])
                   : undefined
               }
+              onChangeAmount={canLog ? () => setFactorEntryId(c.entryId) : undefined}
               onTap={() => setOpenEntryId(c.entryId)}
             />
           ))
@@ -213,6 +218,19 @@ export default function PlanDetailClient({
           isFuture={openIsFuture}
           date={openDate ?? undefined}
           onClose={() => setOpenEntryId(null)}
+        />
+      )}
+
+      {factorCard && (
+        <PortionFactorSheet
+          mealTitle={factorCard.recipeName ?? factorCard.ingredientName ?? "Meal"}
+          plannedKcal={factorCard.calories}
+          current={factorCard.portionFactor}
+          onClose={() => setFactorEntryId(null)}
+          onSave={(factor) => {
+            setFactorEntryId(null);
+            void applyChanges([{ entryId: factorCard.entryId, status: "eaten", factor }]);
+          }}
         />
       )}
     </div>

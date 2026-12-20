@@ -21,6 +21,8 @@ import {
   Loader2,
   Menu,
   X,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -44,10 +46,26 @@ const navigation: NavItem[] = [
       { name: "Customer foods", href: "/ingredients/foods", badgeKey: "foods" },
     ],
   },
-  { name: "Recipes", href: "/recipes", icon: CookingPot },
+  {
+    name: "Recipes",
+    href: "/recipes",
+    icon: CookingPot,
+    children: [{ name: "Import recipe", href: "/recipes/import" }],
+  },
   { name: "Meal Plans", href: "/meal-plans", icon: CalendarDays },
-  { name: "Prep", href: "/prep", icon: ClipboardList },
-  { name: "Reviews", href: "/reviews", icon: Star, badgeKey: "reviews" },
+  {
+    name: "Prep",
+    href: "/prep",
+    icon: ClipboardList,
+    children: [{ name: "Prep rules", href: "/prep/rules" }],
+  },
+  {
+    name: "Reviews",
+    href: "/reviews",
+    icon: Star,
+    badgeKey: "reviews",
+    children: [{ name: "Review tags", href: "/reviews/tags" }],
+  },
   { name: "Clients", href: "/clients", icon: Users },
   { name: "Containers", href: "/containers", icon: Package },
 ];
@@ -73,6 +91,7 @@ export default function AppShell({
   const toast = useToast();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
@@ -86,6 +105,29 @@ export default function AppShell({
     }
     router.push("/login");
     router.refresh();
+  }
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("admin:sidebar-collapsed") === "1") {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setCollapsed(true);
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  function toggleCollapsed() {
+    setCollapsed((c) => {
+      const next = !c;
+      try {
+        localStorage.setItem("admin:sidebar-collapsed", next ? "1" : "0");
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
   }
 
   // Escape closes the drawer; focus moves in on open and back on close.
@@ -124,20 +166,22 @@ export default function AppShell({
       {/* Sidebar */}
       <aside
         aria-label="Main navigation"
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-gray-900 text-white flex flex-col transition-transform lg:translate-x-0 ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 ${
+          collapsed ? "lg:w-16" : "lg:w-60"
+        } shrink-0 bg-[#14221d] text-white flex flex-col transition-transform lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="h-16 flex items-center gap-3 px-6 border-b border-gray-800">
-          <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+        <div className={`h-16 flex items-center gap-3 px-6 ${collapsed ? "lg:px-0 lg:justify-center" : ""} border-b border-white/10`}>
+          <div className="w-8 h-8 shrink-0 bg-emerald-500 rounded-lg flex items-center justify-center">
             <CookingPot className="w-4 h-4 text-white" />
           </div>
-          <span className="font-bold text-lg">Meal Prep</span>
+          <span className={`font-bold text-lg ${collapsed ? "lg:hidden" : ""}`}>Meal Prep</span>
           <button
             ref={closeRef}
             type="button"
             aria-label="Close navigation menu"
-            className="ml-auto lg:hidden p-1 rounded hover:bg-gray-800"
+            className="ml-auto lg:hidden p-1 rounded hover:bg-white/10"
             onClick={() => setSidebarOpen(false)}
           >
             <X className="w-5 h-5" />
@@ -152,33 +196,57 @@ export default function AppShell({
               item.badgeKey === "reviews" && unreadReviews > 0
                 ? unreadReviews
                 : null;
+            const childBadge =
+              pendingFoods > 0 &&
+              item.children?.some((c) => c.badgeKey === "foods");
+            const showChildren = Boolean(item.children) && (active || childActive);
             return (
               <div key={item.name}>
                 <Link
                   href={item.href}
+                  title={item.name}
+                  aria-label={collapsed ? item.name : undefined}
                   aria-current={active && !childActive ? "page" : undefined}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    collapsed ? "lg:justify-center lg:px-0" : ""
+                  } ${
                     active && !childActive
-                      ? "bg-emerald-600 text-white"
+                      ? "bg-emerald-700 text-white"
                       : active
                         ? "text-white"
-                        : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                        : "text-gray-300 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <item.icon className="w-5 h-5" />
-                  <span className="flex-1">{item.name}</span>
+                  <item.icon className="w-5 h-5 shrink-0" />
+                  <span className={`flex-1 ${collapsed ? "lg:hidden" : ""}`}>
+                    {item.name}
+                  </span>
                   {badge != null && (
                     <span
-                      className="text-xs font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center"
+                      className={`text-xs font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${
+                        collapsed
+                          ? "lg:absolute lg:top-0.5 lg:right-1.5 lg:min-w-[1rem] lg:px-1 lg:py-0 lg:text-[10px]"
+                          : ""
+                      }`}
                       aria-label={`${badge} unread`}
                     >
                       {badge}
                     </span>
                   )}
+                  {childBadge && !badge && collapsed && (
+                    <span
+                      className="hidden lg:block absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-emerald-400"
+                      aria-label={`${pendingFoods} to review`}
+                    />
+                  )}
                 </Link>
-                {item.children && (
-                  <div className="mt-1 ml-5 pl-3 border-l border-gray-700 space-y-1">
+                {showChildren && item.children && (
+                  <div
+                    className={`mt-1 ml-5 pl-3 border-l border-white/10 space-y-1 ${
+                      collapsed ? "lg:hidden" : ""
+                    }`}
+                  >
                     {item.children.map((child) => {
                       const cActive = isActive(child.href);
                       return (
@@ -189,8 +257,8 @@ export default function AppShell({
                           onClick={() => setSidebarOpen(false)}
                           className={`block px-3 py-1.5 rounded-lg text-sm transition-colors ${
                             cActive
-                              ? "bg-emerald-600 text-white font-medium"
-                              : "text-gray-400 hover:bg-gray-800 hover:text-white"
+                              ? "bg-emerald-700 text-white font-medium"
+                              : "text-gray-400 hover:bg-white/10 hover:text-white"
                           }`}
                         >
                           <span className="flex items-center justify-between gap-2">
@@ -214,11 +282,13 @@ export default function AppShell({
           })}
         </nav>
 
-        <div className="px-3 py-4 border-t border-gray-800">
-          <MyDiaryLink linked={diaryLinked} onNavigate={() => setSidebarOpen(false)} />
+        <div className="px-3 py-4 border-t border-white/10">
+          <MyDiaryLink linked={diaryLinked} collapsed={collapsed} onNavigate={() => setSidebarOpen(false)} />
           {userEmail && (
             <p
-              className="px-3 pb-2 text-xs text-gray-400 truncate"
+              className={`px-3 pb-2 text-xs text-gray-400 truncate ${
+                collapsed ? "lg:hidden" : ""
+              }`}
               title={userEmail}
             >
               Signed in as {userEmail}
@@ -226,16 +296,38 @@ export default function AppShell({
           )}
           <button
             type="button"
+            onClick={toggleCollapsed}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className={`hidden lg:flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:bg-white/10 hover:text-white w-full transition-colors ${
+              collapsed ? "lg:justify-center lg:px-0" : ""
+            }`}
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="w-5 h-5 shrink-0" />
+            ) : (
+              <PanelLeftClose className="w-5 h-5 shrink-0" />
+            )}
+            {!collapsed && "Collapse"}
+          </button>
+          <button
+            type="button"
             onClick={handleLogout}
             disabled={signingOut}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-white w-full transition-colors disabled:opacity-60"
+            title="Sign out"
+            aria-label={collapsed ? "Sign out" : undefined}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:bg-white/10 hover:text-white w-full transition-colors disabled:opacity-60 ${
+              collapsed ? "lg:justify-center lg:px-0" : ""
+            }`}
           >
             {signingOut ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
+              <Loader2 className="w-5 h-5 animate-spin shrink-0" />
             ) : (
-              <LogOut className="w-5 h-5" />
+              <LogOut className="w-5 h-5 shrink-0" />
             )}
-            {signingOut ? "Signing out..." : "Sign out"}
+            <span className={collapsed ? "lg:hidden" : ""}>
+              {signingOut ? "Signing out..." : "Sign out"}
+            </span>
           </button>
         </div>
       </aside>
@@ -260,8 +352,8 @@ export default function AppShell({
           <span className="ml-2 font-semibold text-gray-900">Meal Prep</span>
         </header>
 
-        <div className="flex-1 overflow-auto p-4 lg:p-6 bg-gray-50">
-          {children}
+        <div className="flex-1 overflow-auto p-4 lg:p-6 bg-[#faf9f6]">
+          <div className="max-w-[1600px] mx-auto w-full">{children}</div>
         </div>
       </main>
     </div>

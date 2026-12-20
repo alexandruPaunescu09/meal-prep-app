@@ -20,9 +20,9 @@ const n0 = (v: number | null | undefined) => (v == null ? "—" : formatNumber(M
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="bg-white rounded-xl border p-4">
+    <div className="bg-white rounded-xl border border-stone-200 p-4">
       <p className="text-xs font-medium text-gray-500">{label}</p>
-      <p className="mt-1 text-xl font-bold text-gray-900">{value}</p>
+      <p className="mt-1 text-xl font-bold text-gray-900 tabular-nums">{value}</p>
       {sub && <p className="mt-0.5 text-xs text-gray-500">{sub}</p>}
     </div>
   );
@@ -119,7 +119,7 @@ export default function ClientDiaryClient({
       </div>
 
       {!isPortal && !view.hasAnyActivity && (
-        <div className="mt-6 text-center py-12 bg-white rounded-xl border">
+        <div className="mt-6 text-center py-12 bg-white rounded-xl border border-stone-200">
           <p className="text-gray-700 font-medium">
             {client.portal_status === "invited" ? "Invitation sent, no portal account yet." : "This client has no portal account."}
           </p>
@@ -131,7 +131,7 @@ export default function ClientDiaryClient({
         <>
           <section className="mt-6" aria-label={`Summary, last ${windowDays} days`}>
             {s.activeDays === 0 ? (
-              <p className="bg-white rounded-xl border p-4 text-sm text-gray-600">
+              <p className="bg-white rounded-xl border border-stone-200 p-4 text-sm text-gray-600">
                 No eaten meals or logged foods in the last {windowDays} days.
               </p>
             ) : (
@@ -165,11 +165,11 @@ export default function ClientDiaryClient({
               Top off-plan foods
             </h2>
             {w.topFoods.length === 0 ? (
-              <p className="bg-white rounded-xl border p-4 text-sm text-gray-600">
+              <p className="bg-white rounded-xl border border-stone-200 p-4 text-sm text-gray-600">
                 Nothing logged outside the plan in the last {windowDays} days.
               </p>
             ) : (
-              <div className="bg-white rounded-xl border overflow-hidden">
+              <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
                 <table className="w-full text-sm">
                   <thead className="bg-gray-50 text-xs text-gray-500">
                     <tr>
@@ -202,7 +202,7 @@ export default function ClientDiaryClient({
             <h2 id="days-h" className="text-sm font-semibold text-gray-700 mb-2">
               Day by day
             </h2>
-            <div className="hidden md:block bg-white rounded-xl border overflow-hidden">
+            <div className="hidden md:block bg-white rounded-xl border border-stone-200 overflow-hidden">
               <table className="w-full text-sm">
                 <thead className="bg-gray-50 text-xs text-gray-500">
                   <tr>
@@ -254,12 +254,12 @@ export default function ClientDiaryClient({
                   <button
                     type="button"
                     onClick={() => setDay(d.date)}
-                    className="w-full text-left bg-white rounded-xl border p-3 min-h-[44px]"
+                    className="w-full text-left bg-white rounded-xl border border-stone-200 p-3 min-h-[44px]"
                   >
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="font-medium text-gray-900">{formatShortDate(d.date)}</span>
                       <span className="text-sm">
-                        <span className="font-semibold">{n0(d.diary.eaten.calories)}</span>
+                        <span className="font-semibold tabular-nums">{n0(d.diary.eaten.calories)}</span>
                         <span className="text-gray-500"> / {n0(d.targets.calories)} kcal</span>
                       </span>
                     </span>
@@ -283,7 +283,7 @@ export default function ClientDiaryClient({
           <Scale className="w-4 h-4" aria-hidden="true" />
           Weight trend
         </h2>
-        <div className="bg-white rounded-xl border p-4">
+        <div className="bg-white rounded-xl border border-stone-200 p-4">
           {weights.length === 0 ? (
             <p className="text-sm text-gray-600">No weight logged yet.</p>
           ) : (

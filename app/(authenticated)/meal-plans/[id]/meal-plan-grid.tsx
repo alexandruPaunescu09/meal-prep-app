@@ -18,6 +18,7 @@ import {
 } from "@/lib/supabase/types";
 import { calculateWeek, resolveTargets } from "@/lib/calculations/meal-plan";
 import { formatKg } from "@/lib/weight";
+import { MACRO_BG, MACRO_TEXT } from "@/lib/portal/macro-colors";
 import ShoppingListPanel from "@/components/shopping-list-panel";
 import { invalidateMealPlan, invalidateMealPlans } from "@/lib/actions/revalidate";
 import {
@@ -123,6 +124,16 @@ function calorieBadge(calories: number, target: number | null) {
         : "bg-emerald-50 text-emerald-700";
   const text = tone === "green" ? "On target" : `${delta >= 0 ? "+" : ""}${delta} kcal`;
   return { cls, text, tone, title: `${Math.round(pct)}% of ${Math.round(target)} kcal target. ${TARGET_LEGEND}` };
+}
+
+/** Calorie-weighted macro split (4/4/9 kcal per g) as percentages. */
+function macroPcts(t: { protein: number; carbs: number; fat: number }) {
+  const p = t.protein * 4;
+  const c = t.carbs * 4;
+  const f = t.fat * 9;
+  const sum = p + c + f;
+  if (sum <= 0) return { p: 0, c: 0, f: 0 };
+  return { p: (p / sum) * 100, c: (c / sum) * 100, f: (f / sum) * 100 };
 }
 
 const MQ = "(min-width: 768px)";
@@ -600,14 +611,14 @@ export default function MealPlanGrid({
         <div className="flex flex-wrap items-center justify-end gap-2">
           <button
             onClick={() => setShowShoppingList(true)}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-amber-50 text-amber-700 rounded-lg hover:bg-amber-100 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-stone-300 text-stone-700 rounded-lg hover:bg-stone-50 transition-colors"
           >
             <ShoppingCart className="w-3.5 h-3.5" />
             Shopping List
           </button>
           <button
             onClick={() => setShowExport(true)}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-emerald-50 text-emerald-700 rounded-lg hover:bg-emerald-100 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 transition-colors"
           >
             <FileText className="w-3.5 h-3.5" />
             Export PDF
@@ -624,6 +635,99 @@ export default function MealPlanGrid({
         </div>
       </div>
 
+      {/* Sticky telemetry strip */}
+      <div className="sticky top-0 z-20 -mx-4 px-4 py-2.5 mb-4 bg-[#faf9f6]/95 backdrop-blur-sm border-b border-stone-200/80">
+        {(targets.calories == null || missingWeight) && (
+          <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              {targets.calories == null
+                ? "No nutrition targets set for this plan."
+                : "Client has no weight set, so protein/fat/carb targets can't be resolved."}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowSettings(true)}
+              className="font-medium underline"
+            >
+              Set targets
+            </button>
+            {missingWeight && plan.client && (
+              <Link href={`/clients#client-${plan.client.id}`} className="font-medium underline">
+                Add client weight
+              </Link>
+            )}
+          </div>
+        )}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 tabular-nums">
+          <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
+            <p className="text-[11px] text-stone-500">Weekly Cost</p>
+            <p
+              className="text-base font-bold text-stone-900"
+              title={weekTotals.unpricedCount > 0 ? `No price yet: ${weekTotals.unpricedNames.join(", ")}` : undefined}
+            >
+              {formatCost(weekTotals.totalCost, weekTotals.unpricedCount)}
+            </p>
+            <p className="text-[11px] text-stone-500">
+              {weekTotals.unpricedCount > 0 ? `${weekTotals.unpricedCount} unpriced` : "All priced"}
+            </p>
+          </div>
+          <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
+            <p className="text-[11px] text-stone-500">Selling Price ({plan.markup_multiplier}×)</p>
+            <p
+              className="text-base font-bold text-emerald-700"
+              title={weekTotals.unpricedCount > 0 ? `No price yet: ${weekTotals.unpricedNames.join(", ")}` : undefined}
+            >
+              {formatCost(weekTotals.sellingPrice, weekTotals.unpricedCount)}
+            </p>
+            {weekTotals.unpricedCount === 0 && (
+              <span className="inline-block rounded-full bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-[11px] font-medium">
+                +{formatCost(weekTotals.sellingPrice - weekTotals.totalCost, 0)}
+              </span>
+            )}
+          </div>
+          <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
+            <p className="text-[11px] text-stone-500">Avg Daily Energy</p>
+            <p className="text-base font-bold text-stone-900">
+              {Math.round(weekTotals.averageDaily.calories)}
+              <span className="text-xs font-normal text-stone-500">
+                {targets.calories != null ? ` / ${Math.round(targets.calories)} kcal` : " kcal"}
+              </span>
+            </p>
+            {(() => {
+              const b = calorieBadge(weekTotals.averageDaily.calories, targets.calories);
+              return b ? (
+                <span title={b.title} className={`inline-block rounded px-1.5 py-0.5 text-[11px] ${b.cls}`}>
+                  {b.text}
+                </span>
+              ) : null;
+            })()}
+          </div>
+          <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
+            <p className="text-[11px] text-stone-500">
+              Avg Macros ({targets.weightBasis ? `${formatKg(targets.weightBasis.kg)} kg` : "daily"})
+            </p>
+            <div className="h-2 rounded-full overflow-hidden flex bg-stone-100 my-1.5" aria-hidden="true">
+              <div className={MACRO_BG.protein} style={{ width: `${macroPcts(weekTotals.averageDaily).p}%` }} />
+              <div className={MACRO_BG.carbs} style={{ width: `${macroPcts(weekTotals.averageDaily).c}%` }} />
+              <div className={MACRO_BG.fat} style={{ width: `${macroPcts(weekTotals.averageDaily).f}%` }} />
+            </div>
+            <p className="text-[11px]">
+              <span className={MACRO_TEXT.protein}>P {weekTotals.averageDaily.protein.toFixed(0)}g</span>
+              {" · "}
+              <span className={MACRO_TEXT.carbs}>C {weekTotals.averageDaily.carbs.toFixed(0)}g</span>
+              {" · "}
+              <span className={MACRO_TEXT.fat}>F {weekTotals.averageDaily.fat.toFixed(0)}g</span>
+              {" · "}
+              <span className="text-stone-600">Fi {weekTotals.averageDaily.fiber.toFixed(0)}g</span>
+            </p>
+            {targets.carbsOverAllocated && (
+              <p className="text-[11px] text-amber-700">protein + fat exceed calories</p>
+            )}
+          </div>
+        </div>
+      </div>
+
       {/* Mobile stacked day view */}
       <div className="md:hidden space-y-3 mb-6">
         {WEEKDAYS_SHORT.map((dayLabel, dayIdx) => {
@@ -636,7 +740,7 @@ export default function MealPlanGrid({
             <div
               key={dayLabel}
               id={`day-card-${day}`}
-              className={`bg-white rounded-xl border overflow-hidden scroll-mt-16 ${
+              className={`bg-white rounded-xl border border-stone-200 overflow-hidden scroll-mt-16 ${
                 isToday ? "ring-2 ring-emerald-500" : ""
               }`}
             >
@@ -702,7 +806,11 @@ export default function MealPlanGrid({
                                 if (savingEntry === entry.id) return;
                                 setEditingEntry(entry.id);
                               }}
-                              className={`flex items-center justify-between gap-2 bg-emerald-50 rounded px-2 py-1 transition-opacity ${
+                              className={`flex items-center justify-between gap-2 transition-opacity ${
+                                entry.recipe
+                                  ? "bg-white border border-stone-200 border-l-[3px] border-l-emerald-600 rounded-md px-1.5 py-1.5 shadow-2xs"
+                                  : "bg-stone-100/90 border border-dashed border-stone-300 rounded-lg px-2 py-1"
+                              } ${
                                 removingEntry === entry.id || savingEntry === entry.id
                                   ? "opacity-50 pointer-events-none"
                                   : ""
@@ -760,7 +868,7 @@ export default function MealPlanGrid({
 
       {/* Desktop Weekly Grid */}
       <DndContext id={dndId} sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-      <div className="hidden md:block bg-white rounded-xl border overflow-hidden mb-2">
+      <div className="hidden md:block bg-white rounded-xl border border-stone-200 overflow-hidden mb-2">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1040px] table-fixed text-sm">
             <thead>
@@ -777,6 +885,18 @@ export default function MealPlanGrid({
                     {todayDay === idx + 1 && (
                       <span className="ml-1 text-[10px] font-normal">(today)</span>
                     )}
+                    {(() => {
+                      const dt = weekTotals.days[idx + 1];
+                      const b = dt.calories > 0 ? calorieBadge(dt.calories, targets.calories) : null;
+                      return b ? (
+                        <span
+                          title={b.title}
+                          className={`ml-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-medium ${b.cls}`}
+                        >
+                          {b.text}
+                        </span>
+                      ) : null;
+                    })()}
                   </th>
                 ))}
               </tr>
@@ -846,7 +966,7 @@ export default function MealPlanGrid({
                   return (
                     <td
                       key={day}
-                      className="px-2 py-2 text-center border-r last:border-r-0"
+                      className="px-2 py-2 text-center border-r last:border-r-0 tabular-nums"
                     >
                       {hasEntries ? (
                         <div className="text-[11px] space-y-0.5">
@@ -866,8 +986,20 @@ export default function MealPlanGrid({
                               {badge.text}
                             </span>
                           )}
-                          <p className="text-gray-500">
-                            P:{dayTotals.protein.toFixed(0)} C:{dayTotals.carbs.toFixed(0)} F:{dayTotals.fat.toFixed(0)} Fi:{dayTotals.fiber.toFixed(0)}
+                          <div
+                            className="h-1.5 rounded-full overflow-hidden flex bg-stone-200 my-1"
+                            aria-hidden="true"
+                          >
+                            <div className={MACRO_BG.protein} style={{ width: `${macroPcts(dayTotals).p}%` }} />
+                            <div className={MACRO_BG.carbs} style={{ width: `${macroPcts(dayTotals).c}%` }} />
+                            <div className={MACRO_BG.fat} style={{ width: `${macroPcts(dayTotals).f}%` }} />
+                          </div>
+                          <p>
+                            <span className={MACRO_TEXT.protein}>P {dayTotals.protein.toFixed(0)}</span>
+                            {" · "}
+                            <span className={MACRO_TEXT.carbs}>C {dayTotals.carbs.toFixed(0)}</span>
+                            {" · "}
+                            <span className={MACRO_TEXT.fat}>F {dayTotals.fat.toFixed(0)}</span>
                           </p>
                           <p className="text-emerald-700 font-medium">
                             {formatCost(dayTotals.cost, dayTotals.unpricedNames.length)}
@@ -932,37 +1064,17 @@ export default function MealPlanGrid({
       </div>
 
       {/* Weekly summary */}
-      <div className="bg-white rounded-xl border p-4">
-        <h3 className="text-sm font-semibold text-gray-700 mb-3">
-          Weekly Summary
-        </h3>
+      <details className="bg-white rounded-xl border border-stone-200 p-4 group/summary">
+        <summary className="cursor-pointer text-sm font-semibold text-gray-700 select-none">
+          Detailed target breakdown
+        </summary>
+        <h3 className="sr-only">Weekly Summary</h3>
+        <div className="mt-3" />
         {targets.weightBasis && (
           <p className="mb-3 text-xs text-gray-500">
             Macros on {formatKg(targets.weightBasis.kg)} kg{" "}
             {targets.weightBasis.source === "target" ? "goal" : "current"} weight
           </p>
-        )}
-        {(targets.calories == null || missingWeight) && (
-          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-            <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>
-              {targets.calories == null
-                ? "No nutrition targets set for this plan."
-                : "Client has no weight set, so protein/fat/carb targets can't be resolved."}
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowSettings(true)}
-              className="font-medium underline"
-            >
-              Set targets
-            </button>
-            {missingWeight && plan.client && (
-              <Link href={`/clients#client-${plan.client.id}`} className="font-medium underline">
-                Add client weight
-              </Link>
-            )}
-          </div>
         )}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
           <div>
@@ -1023,7 +1135,7 @@ export default function MealPlanGrid({
           />
         </div>
         <p className="mt-3 text-[11px] text-gray-500">{TARGET_LEGEND} Fiber is in range at 10–14 g per 1000 kcal.</p>
-      </div>
+      </details>
 
       {/* Slot picker modal */}
       {slotPicker && (
@@ -1484,7 +1596,11 @@ function DraggableEntry({
   return (
     <div
       ref={setNodeRef}
-      className={`flex items-center justify-between bg-emerald-50 rounded px-1.5 py-1 group transition-opacity ${
+      className={`flex items-center justify-between group transition-opacity ${
+        entry.recipe
+          ? "bg-white border border-stone-200 border-l-[3px] border-l-emerald-600 rounded-md px-1.5 py-1.5 shadow-2xs"
+          : "bg-stone-100/90 border border-dashed border-stone-300 rounded-lg px-2 py-1"
+      } ${
         removingEntry === entry.id || isSaving ? "opacity-50 pointer-events-none" : ""
       } ${isDragging ? "opacity-30" : ""}`}
     >
@@ -1581,7 +1697,7 @@ function TargetCell({
     return (
       <div>
         <p className="text-xs text-gray-500">{label}</p>
-        <p className="text-lg font-bold text-gray-900">
+        <p className="text-lg font-bold text-gray-900 tabular-nums">
           {fmt(actual)}{unit}
         </p>
         <p className="text-[11px] text-gray-500 mt-0.5">
@@ -1603,7 +1719,7 @@ function TargetCell({
   return (
     <div>
       <p className="text-xs text-gray-500">{label}</p>
-      <p className="text-lg font-bold text-gray-900">
+      <p className="text-lg font-bold text-gray-900 tabular-nums">
         {fmt(actual)}{unit}
         <span className="text-xs font-normal text-gray-500">
           {" "}/ {fmt(target)}{unit}
@@ -1639,7 +1755,7 @@ function RangeTargetCell({
     return (
       <div>
         <p className="text-xs text-gray-500">{label}</p>
-        <p className="text-lg font-bold text-gray-900">
+        <p className="text-lg font-bold text-gray-900 tabular-nums">
           {fmt(actual)}{unit}
         </p>
         <p className="text-[11px] text-gray-500 mt-0.5">no target set</p>
@@ -1665,7 +1781,7 @@ function RangeTargetCell({
   return (
     <div>
       <p className="text-xs text-gray-500">{label}</p>
-      <p className="text-lg font-bold text-gray-900">
+      <p className="text-lg font-bold text-gray-900 tabular-nums">
         {fmt(actual)}{unit}
         <span className="text-xs font-normal text-gray-500">
           {" "}/ {fmt(range.min)}–{fmt(range.max)}{unit}

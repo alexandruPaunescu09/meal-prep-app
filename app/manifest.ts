@@ -9,9 +9,9 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
+    background_color: "#faf9f6",
     // Keep in sync with viewport.themeColor in app/layout.tsx.
-    theme_color: "#059669",
+    theme_color: "#047857",
     // Android share sheet -> recipe import (GET, so the params land in the URL). Customers who share
     // here are sent to a friendly portal page by proxy.ts.
     share_target: {

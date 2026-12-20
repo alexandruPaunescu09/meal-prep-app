@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { invalidateClients, invalidateProfiles } from "@/lib/actions/revalidate";
 
 const ITEM_CLASS =
-  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white w-full transition-colors";
+  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white w-full transition-colors mb-1";
 
 /**
  * Admin sidebar item "My diary". Linked: opens the customer portal for the admin's own client
@@ -18,9 +18,12 @@ const ITEM_CLASS =
  */
 export default function MyDiaryLink({
   linked,
+  collapsed = false,
   onNavigate,
 }: {
   linked: boolean;
+  /** Desktop icon rail: icon only (the mobile drawer is always full width). */
+  collapsed?: boolean;
   onNavigate?: () => void;
 }) {
   const router = useRouter();
@@ -75,20 +78,38 @@ export default function MyDiaryLink({
     }
   }
 
+  const itemClass = `${ITEM_CLASS} ${collapsed ? "lg:justify-center lg:px-0" : ""}`;
+  const itemContent = (
+    <>
+      <BookOpen className="w-5 h-5 shrink-0" aria-hidden="true" />
+      <span className={collapsed ? "lg:hidden" : ""}>My diary</span>
+    </>
+  );
+
   if (linked) {
     return (
-      <Link href="/portal" onClick={onNavigate} className={`${ITEM_CLASS} mb-1`}>
-        <BookOpen className="w-5 h-5" aria-hidden="true" />
-        My diary
+      <Link
+        href="/portal"
+        onClick={onNavigate}
+        title="My diary"
+        aria-label="My diary"
+        className={itemClass}
+      >
+        {itemContent}
       </Link>
     );
   }
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={`${ITEM_CLASS} mb-1`}>
-        <BookOpen className="w-5 h-5" aria-hidden="true" />
-        My diary
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        title="My diary"
+        aria-label="My diary"
+        className={itemClass}
+      >
+        {itemContent}
       </button>
       <Modal
         open={open}
