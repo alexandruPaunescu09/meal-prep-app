@@ -4,12 +4,16 @@ import {
   RecipeIngredient,
   MealPlanEntry,
 } from "@/lib/supabase/types";
+import { splitLines } from "@/lib/recipes/seasonings";
+import { addDays } from "@/lib/format";
 
 export interface CookingPlanRecipeIngredient {
   ingredientId: string;
   name: string;
   unit: string;
   quantity: number;
+  /** "to taste" line: quantity is 0 and the UI shows "to taste". */
+  toTaste: boolean;
 }
 
 export interface CookingPlanClientRow {
@@ -24,7 +28,10 @@ export interface CookingPlanRecipe {
   totalPortions: number;
   basePortions: number;
   totalFinalWeightG: number | null;
+  /** Main lines only. */
   ingredients: CookingPlanRecipeIngredient[];
+  /** Seasoning lines (weighed ones scaled to the batch, to-taste ones kept as "to taste"). */
+  seasonings: CookingPlanRecipeIngredient[];
   clientBreakdown: CookingPlanClientRow[];
   /** Recipe steps, once per recipe (not per plan). Empty when none. */
   steps: string[];
@@ -122,15 +129,27 @@ export function generateCookingPlan(entries: FullEntry[]): {
           ? (acc.finalWeight / acc.basePortions) * acc.totalPortions
           : null;
 
-      const ingredients: CookingPlanRecipeIngredient[] = acc.recipeIngredients
+      const lines = acc.recipeIngredients
         .filter((ri) => ri.ingredient)
         .map((ri) => ({
+          role: ri.role ?? ("main" as const),
           ingredientId: ri.ingredient!.id,
           name: ri.ingredient!.name,
           unit: ri.ingredient!.unit,
-          quantity: ri.quantity * scale,
+          quantity: ri.to_taste ? 0 : ri.quantity * scale,
+          toTaste: !!ri.to_taste,
         }))
         .sort((a, b) => a.name.localeCompare(b.name));
+      const { main, seasonings: seasoningLines } = splitLines(lines);
+      const strip = (l: (typeof lines)[number]): CookingPlanRecipeIngredient => ({
+        ingredientId: l.ingredientId,
+        name: l.name,
+        unit: l.unit,
+        quantity: l.quantity,
+        toTaste: l.toTaste,
+      });
+      const ingredients = main.map(strip);
+      const seasonings = seasoningLines.map(strip);
 
       const clientBreakdown: CookingPlanClientRow[] = Array.from(
         acc.clientPortions.entries()
@@ -152,6 +171,7 @@ export function generateCookingPlan(entries: FullEntry[]): {
         basePortions: acc.basePortions,
         totalFinalWeightG,
         ingredients,
+        seasonings,
         clientBreakdown,
         steps: acc.steps,
       };
@@ -163,4 +183,57 @@ export function generateCookingPlan(entries: FullEntry[]): {
   );
 
   return { recipes, directIngredients };
+}
+
+/**
+ * Cook batches: entries are cooked together per day pair, the day before the pair starts.
+ * Sunday meal-plan entries are not part of the weekly cooking plan (meals are served Monday-Saturday;
+ * customers can still log food on Sundays in the diary, unchanged).
+ */
+export const COOK_BATCHES = [
+  { firstDay: 1, days: [1, 2] },
+  { firstDay: 3, days: [3, 4] },
+  { firstDay: 5, days: [5, 6] },
+] as const;
+
+/** First weekday (1 = Monday) of the batch a day belongs to: odd days start a batch (7 matches no batch). */
+export function batchFirstDay(dayOfWeek: number): number {
+  return dayOfWeek % 2 === 1 ? dayOfWeek : dayOfWeek - 1;
+}
+
+/** Cook date ('YYYY-MM-DD'): the day before the batch's first day (Monday-Tuesday: the Sunday before the week). */
+export function cookDateFor(weekStart: string, firstDay: number): string {
+  return addDays(weekStart, firstDay - 2);
+}
+
+export interface CookingBatch {
+  firstDay: number;
+  /** Weekdays covered (1 = Monday). */
+  days: number[];
+  firstDate: string;
+  lastDate: string;
+  cookDate: string;
+  recipes: CookingPlanRecipe[];
+  directIngredients: CookingPlanDirectIngredient[];
+}
+
+/** One cooking plan per non-empty cook batch, in week order. Sunday meal-plan entries are ignored (not part of the weekly cooking plan). */
+export function generateCookingBatches(
+  entries: FullEntry[],
+  weekStart: string
+): CookingBatch[] {
+  const batches: CookingBatch[] = [];
+  for (const { firstDay, days } of COOK_BATCHES) {
+    const inBatch = entries.filter((e) => batchFirstDay(e.day_of_week) === firstDay);
+    if (inBatch.length === 0) continue;
+    batches.push({
+      firstDay,
+      days: [...days],
+      firstDate: addDays(weekStart, days[0] - 1),
+      lastDate: addDays(weekStart, days[days.length - 1] - 1),
+      cookDate: cookDateFor(weekStart, firstDay),
+      ...generateCookingPlan(inBatch),
+    });
+  }
+  return batches;
 }

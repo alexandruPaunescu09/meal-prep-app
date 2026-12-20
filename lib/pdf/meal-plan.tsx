@@ -10,6 +10,7 @@ import { NUTRITION_DISCLAIMER } from "@/lib/nutrition/disclaimer";
 import { calculateWeek, resolveTargets } from "@/lib/calculations/meal-plan";
 import { calculateRecipe } from "@/lib/calculations/recipe";
 import { nutritionGrams } from "@/lib/calculations/piece-weight";
+import { seasonedWithText, splitLines } from "@/lib/recipes/seasonings";
 import { percentSplit } from "@/lib/portal/progress-stats";
 import {
   addDays,
@@ -65,6 +66,8 @@ export interface PDFMealEntry {
   quantityLabel: string;
   customerDescription?: string | null;
   ingredients?: { name: string; quantityLabel: string }[];
+  /** "Seasoned with: a, b" (names only), null without seasonings. */
+  seasonedWith?: string | null;
   nutrition: PDFNutrition;
 }
 
@@ -131,10 +134,12 @@ function buildEntry(entry: PDFEntryInput): PDFMealEntry {
       quantityLabel:
         entry.portions === 1 ? "1 portion" : `x${formatDecimal(entry.portions)} portions`,
       customerDescription: recipe.customer_description?.trim() || null,
-      ingredients: items.map((ri) => ({
+      // Seasonings are listed by name only, but still count towards nutrition above.
+      ingredients: splitLines(items).main.map((ri) => ({
         name: ri.ingredient!.name,
         quantityLabel: `${formatQuantity((ri.quantity * entry.portions) / recipePortions)} ${ri.ingredient!.unit ?? "g"}`,
       })),
+      seasonedWith: seasonedWithText(items),
       nutrition: pickNutrition(calc.perPortion, entry.portions),
     };
   }
@@ -482,6 +487,9 @@ function EntryRow({ entry, mealType, showSlot }: {
               `Ingredients: ${entry.ingredients.map((i) => `${i.name} ${i.quantityLabel}`).join(", ")}`
             )}
           </Text>
+        ) : null}
+        {entry.seasonedWith ? (
+          <Text style={styles.ingredientLine}>{pdfSafeText(entry.seasonedWith)}</Text>
         ) : null}
         <View style={styles.pillRow}>
           {pills.map((pill) => (

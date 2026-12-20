@@ -50,6 +50,16 @@ const eggs = {
   micronutrients: {},
 };
 
+const paprika = {
+  ...chicken,
+  id: "i3",
+  name: "Boia dulce",
+  package_price: 4.5,
+  price_per_unit: 0.045,
+};
+
+const salt = { ...chicken, id: "i4", name: "Sare de mare", calories: 0, protein: 0, fat: 0, sat_fat: 0, salt: 100 };
+
 export const mockEntries = [
   {
     id: "e1",
@@ -64,7 +74,11 @@ export const mockEntries = [
       customer_description: "Fresh grilled bowl",
       notes: "SECRET_ADMIN_NOTE",
       instructions: ["SECRET_STEP_1"],
-      recipe_ingredients: [{ ingredient: chicken, quantity: 300 }],
+      recipe_ingredients: [
+        { ingredient: chicken, quantity: 300, role: "main", to_taste: false },
+        { ingredient: salt, quantity: 0, role: "seasoning", to_taste: true },
+        { ingredient: paprika, quantity: 4, role: "seasoning", to_taste: false },
+      ],
     },
   },
   {

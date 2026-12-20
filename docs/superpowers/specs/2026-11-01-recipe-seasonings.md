@@ -1,7 +1,7 @@
 # EPIC: Recipe seasonings — a "Seasonings" section on recipes
 
 **Date:** 2026-11-01
-**Status:** Spec only. Nothing built. All six stories (SE-0…SE-5) are open.
+**Status:** all six stories (SE-0…SE-5) merged in PRs #43–#48; spec #42 squash-merged. Both production migrations verified.
 
 ## Problem
 
@@ -126,7 +126,7 @@ This epic adds a Seasonings section per recipe. The admin lists spices, herbs, s
 
 - Recipes list: both expanded blocks (`recipes-client.tsx:404-407` and `561-564`) show "Ingredients (n)" then "Seasonings (m)" with "to taste" where it applies. Clone copies role and to_taste (SE-0 payload).
 - Cooking plan: `CookingPlanRecipe` gets `seasonings: CookingPlanRecipeIngredient[]` (with `toTaste: boolean`); `ingredients` becomes main only. Quantities scale to the batch as today; to-taste stay "to taste". `weekly-cooking-modal.tsx` renders a "Seasonings" sub-list per recipe, also in the print output.
-- Scale: `ScaleLineInput` gets `role` and `toTaste`. To-taste lines are excluded from the scale (not counted, not changed, never trip "a non-zero quantity never becomes 0"). Seasoning lines scale with the rest, but `roundScaled` uses a finer step for seasonings under 10 g/ml: nearest 0.5, minimum 0.5; at or above 10 the existing rule applies. The modal shows seasoning rows under their own sub-heading.
+- Scale (as built, SE-2): the finer rounding (nearest 0.5 under 10 g/ml, minimum 0.5) applies to ANY non-`buc` line under 10, not only seasonings, because callers do not pass a role yet; `ScaleLineInput` gets only an optional `role` (display grouping), and to-taste lines are recognised by quantity 0. Original design: `ScaleLineInput` gets `role` and `toTaste`. To-taste lines are excluded from the scale (not counted, not changed, never trip "a non-zero quantity never becomes 0"). Seasoning lines scale with the rest, but `roundScaled` uses a finer step for seasonings under 10 g/ml: nearest 0.5, minimum 0.5; at or above 10 the existing rule applies. The modal shows seasoning rows under their own sub-heading.
 - Prep: `getIngredientsFromEntry` skips `to_taste` lines. A weighed seasoning (garlic 12 g) still gets prep rules (peeling and chopping are real prep).
 
 ### Recipe import (SE-5)
@@ -142,7 +142,10 @@ This epic adds a Seasonings section per recipe. The admin lists spices, herbs, s
 
 ## Open questions (with recommended defaults)
 
-1. **Default amount for a seasoning added with a chip.** Recommend: salt, pepper, dried herbs and spices default to "To taste" ON; oil, garlic, lemon, vinegar and sauces default to a weighed amount (oil 10 g, others 5 g) because they carry calories. Rule: `isCalorieDense` OR `unit = 'ml'` -> weighed, else to taste.
+Defaults accepted by the user on 2026-11-01.
+
+1. **Default amount for a seasoning added with a chip.** One explicit rule, by category and unit (not by calories alone): an ingredient filed under `spices_herbs` defaults to "To taste" ON (quantity stored 0); every other ingredient defaults to a weighed amount: unit `buc` -> 1 piece, `isCalorieDense` (more than 300 kcal per 100 g/ml) -> 10 in its unit, otherwise 5 in its unit. Expected results: salt, pepper, dried herbs and spices (Spices & Herbs) -> to taste; oil -> 10 ml; garlic, ginger, lemon/lime juice, vinegar and sauces -> 5 in their unit (g or ml), so their cost and nutrition count; a `buc` item such as a whole lemon or a garlic bulb -> 1. Assumption: salt and pepper are filed under Spices & Herbs in the ingredient categories. Nothing is decided by `unit = 'ml'`, so low-calorie garlic and lemon are never silently sent to "to taste".
+   *SE-1 as built:* the Seasonings section has its own "Add Seasoning" picker that always adds as seasoning (replacing the Ingredients/Seasonings segmented choice); the chip default above is `chipDefault` in `lib/recipes/seasonings.ts`.
 2. **Garlic and lemons bought every week in the Pantry group.** They are perishable and really are bought. Recommend: keep the all-uses-are-seasoning rule exactly as agreed, but let the admin keep an ingredient out of Pantry by making one use a main line. If this feels wrong in practice, a later per-ingredient "always show in buy list" toggle is a small follow-up (not built now).
 3. **Oil "for frying" with no amount.** Recommend: import marks it to-taste with the non-blocking calorie warning, and the admin is expected to enter an amount. Not blocking, because the source often gives none.
 4. **Role precedence on import** when the catalog says `is_seasoning` and the model says main (or the opposite). Recommend: seasoning wins if EITHER says so; the admin moves it with one tap.
@@ -166,12 +169,12 @@ Sizes: S ≈ ½ day, M ≈ 1–2 days. Each story ships its own types, tests, a 
 
 | ID | Story | Size | Depends on | Status |
 |---|---|---|---|---|
-| SE-0 | Schema, save path, types, shared helper | M | — | Open |
-| SE-1 | Recipe form section + "Usually a seasoning" + chips + to taste + oil warning | M | SE-0 | Open |
-| SE-2 | Admin displays: recipes list, cooking plan, scale, prep | M | SE-0 | Open |
-| SE-3 | Shopping list "Pantry check" | M | SE-0 | Open |
-| SE-4 | Customer meal sheet + PDF + What's new | S | SE-0 | Open |
-| SE-5 | Recipe import mapping and review | M | SE-0, SE-1 | Open |
+| SE-0 | Schema, save path, types, shared helper | M | — | Merged (PR #43) |
+| SE-1 | Recipe form section + "Usually a seasoning" + chips + to taste + oil warning | M | SE-0 | Merged (PR #47) |
+| SE-2 | Admin displays: recipes list, cooking plan, scale, prep | M | SE-0 | Merged (PR #46) |
+| SE-3 | Shopping list "Pantry check" | M | SE-0 | Merged (PR #45) |
+| SE-4 | Customer meal sheet + PDF + What's new | S | SE-0 | Merged (PR #44) |
+| SE-5 | Recipe import mapping and review | M | SE-0, SE-1 | Merged (PR #48) |
 
 ### Order and parallel work
 
@@ -225,3 +228,25 @@ As the admin, I want to add seasonings in their own list, so that I can write "t
 - Live check with Haiku 5.5 on the gustos and lauralaurentiu fixtures ("sare și piper după gust").
 
 **Acceptance:** importing the lauralaurentiu page yields salt and pepper as included to-taste seasonings; saving keeps them; the recipe cost and kcal match the main lines plus any weighed seasoning.
+
+## Integration verification — 2026-11-03
+
+Merged in dependency order: #42 (squash), #43, #47, #46, #45, #44, #48.
+
+| PR | Merge commit |
+|---|---|
+| #42 | `2cd8a1e7b2644f78f6c5be48ee4cadc66bad9519` |
+| #43 | `1f3eaa83cc4b3ef0e608706a38da10aecc5d4fcc` |
+| #47 | `a7f0e091b6015804475379ab9816cccbe68d28d0` |
+| #46 | `044188713416f13bcbf2739af688020854f14779` |
+| #45 | `155ac9f3699c450a6e887784caedfb9591b3751c` |
+| #44 | `1d7aa735dd476eb48898aff7bb130ae42c254717` |
+| #48 | `89f2bc9b7940a761bbb69bc6cea901222f9f37d0` |
+
+All PR heads passed lint/types/unit tests and fresh migration replay/pgTAP/build before merging. The combined source passed 619 unit tests, TypeScript and a production build locally (dummy configuration); lint had no errors and 8 warnings. Final main source matched this combined source, and `.claude` had no delta from pre-integration main. Both review findings were fixed with regression coverage: explicit seasoning-chip defaults and preserving explicit import amounts beside “to taste” wording.
+
+Production migration gates:
+- [Schema migration run 41534018730](https://github.com/alexandruPaunescu09/meal-prep-app/actions/runs/41534018730) succeeded after #43, before UI merges. The actual database push applied `20261101000000_recipe_seasonings.sql`.
+- [Category migration run 41534198739](https://github.com/alexandruPaunescu09/meal-prep-app/actions/runs/41534198739) succeeded after #47. The migration list showed `20261101000100` recorded remotely; dry-run and actual database push both reported the remote database up to date.
+
+The dirty original checkout and user files were preserved. Final post-merge CI/deployment status is reported separately after completion.

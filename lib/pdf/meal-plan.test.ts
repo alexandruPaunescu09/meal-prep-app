@@ -47,7 +47,16 @@ describe("buildMealPlanPDFData", () => {
     expect(entry.kind).toBe("recipe");
     expect(entry.quantityLabel).toBe("1 portion");
     expect(entry.ingredients).toEqual([{ name: "Piept de pui", quantityLabel: "150 g" }]);
-    expect(entry.nutrition.calories).toBeCloseTo(180, 5);
+    // 150 g chicken (180 kcal) + 2 g weighed paprika (2.4 kcal).
+    expect(entry.nutrition.calories).toBeCloseTo(182.4, 5);
+  });
+
+  it("lists seasonings by name only, never as ingredients or 0 g lines", () => {
+    const entry = data.days[0].meals[1].entries[0];
+    expect(entry.seasonedWith).toBe("Seasoned with: Boia dulce, Sare de mare");
+    const listed = entry.ingredients!.map((i) => `${i.name} ${i.quantityLabel}`);
+    expect(listed.join()).not.toMatch(/Boia|Sare|^0 /);
+    expect(data.days[1].meals[0].entries[0].seasonedWith).toBeUndefined();
   });
 
   it("fills the week summary and targets", () => {
@@ -56,7 +65,7 @@ describe("buildMealPlanPDFData", () => {
     expect(data.days).toHaveLength(7);
     expect(data.days[0].dateLabel).toBe("Mon 19 Oct");
     expect(data.activeDaysCount).toBe(2);
-    expect(data.averageDaily.calories).toBeCloseTo((180 + 157.3) / 2, 5);
+    expect(data.averageDaily.calories).toBeCloseTo((182.4 + 157.3) / 2, 5);
     // Per-kg macros use the goal weight (65 kg), not the current 70 kg.
     expect(data.targets.protein).toBe(130);
     expect(data.targets.fat).toBe(65);
@@ -67,6 +76,7 @@ describe("buildMealPlanPDFData", () => {
     for (const secret of [
       "27.99",
       "12.49",
+      "0.045",
       "cost",
       "lei",
       "unpriced",

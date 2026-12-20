@@ -1,11 +1,12 @@
 "use client";
 
-import { CookingPot } from "lucide-react";
+import Link from "next/link";
+import { CookingPot, LayoutDashboard } from "lucide-react";
 import { useEffect } from "react";
 import { attachQueueFlusher } from "@/lib/portal/write-queue";
 import SyncStatus from "./sync-status";
 
-export default function TopBar({ greeting }: { greeting: string }) {
+export default function TopBar({ greeting, isAdmin = false }: { greeting: string; isAdmin?: boolean }) {
   useEffect(() => {
     if (typeof window !== "undefined" && "serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch((e) => {
@@ -25,6 +26,15 @@ export default function TopBar({ greeting }: { greeting: string }) {
           <p className="text-sm font-medium text-stone-900 truncate">{greeting}</p>
         </div>
         <SyncStatus />
+        {isAdmin && (
+          <Link
+            href="/"
+            className="md:hidden inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-lg bg-stone-100 text-xs font-medium text-stone-700"
+          >
+            <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
+            Coach view
+          </Link>
+        )}
       </div>
     </header>
   );
