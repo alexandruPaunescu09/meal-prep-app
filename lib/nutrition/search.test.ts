@@ -12,9 +12,9 @@ function hit(code: string, name: string, extra: Record<string, unknown> = {}) {
   return {
     code,
     product_name: name,
-    brands: ["Helga"],
-    countries_tags: ["en:romania"],
-    categories_tags: ["en:dairies", "en:milks"],
+    brands: ["xx:Helga"],
+    countries: ["en:romania"],
+    categories: ["en:dairies", "en:milks"],
     last_modified_t: NOW_SEC,
     nutriments: {
       "energy-kcal_100g": 60,
@@ -60,19 +60,22 @@ describe("sanitizeSearchQuery", () => {
 });
 
 describe("hitToProduct", () => {
-  it("maps a Search-a-licious hit (brands array, kJ-only energy)", () => {
+  it("maps a Search-a-licious hit (prefixed brands array, renamed tag fields, kJ-only energy)", () => {
     const p = hitToProduct({
       code: "5998200455490",
-      brands: ["Helga", "Other"],
+      brands: ["xx:Helga", "Other"],
       product_name_ro: "Helga Lapte UHT 3,5%",
-      categories_tags: ["en:milks"],
-      countries_tags: ["en:romania"],
+      categories: ["en:milks"],
+      countries: ["en:romania"],
+      nutrition_data_per: "100ml",
       nutriments: { "energy-kj_100g": 260, proteins_100g: 3, carbohydrates_100g: 4.7, fat_100g: 3.5 },
     });
     expect(p.brands).toBe("Helga, Other");
     expect(p.nutriments?.["energy-kcal_100g"]).toBeCloseTo(62.1, 1);
     expect(p.searchIndex).toBe(true);
     expect(p.categories_tags).toEqual(["en:milks"]);
+    expect(p.countries_tags).toEqual(["en:romania"]);
+    expect(p.nutrition_data_per).toBe("100ml");
   });
 });
 
@@ -85,14 +88,18 @@ describe("searchOffUncached", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const u = new URL(urls(fetchMock)[0]);
     expect(u.host).toBe("search.openfoodfacts.org");
-    expect(u.searchParams.get("q")).toBe('lapte x y countries_tags:"en:romania"');
+    expect(u.searchParams.get("q")).toBe('lapte x y countries:"en:romania"');
+    // The index renamed these; asking for the old names silently returns nothing.
+    const fields = u.searchParams.get("fields")!.split(",");
+    expect(fields).toEqual(expect.arrayContaining(["countries", "categories", "nutrition_data_per"]));
+    expect(fields).not.toContain("countries_tags");
     expect((fetchMock.mock.calls[0][1] as RequestInit).headers).toMatchObject({ "User-Agent": expect.any(String) });
   });
 
   it("falls back to a global query when Romania gives < 3, merging and de-duplicating by barcode", async () => {
     fetchMock
       .mockResolvedValueOnce(json({ hits: [hit("1", "Lapte A")] }))
-      .mockResolvedValueOnce(json({ hits: [hit("1", "Lapte A"), hit("9", "Milk Z", { countries_tags: ["en:france"] })] }));
+      .mockResolvedValueOnce(json({ hits: [hit("1", "Lapte A"), hit("9", "Milk Z", { countries: ["en:france"] })] }));
     const out = await searchOffUncached("lapte");
     expect(out.results.map((r) => r.barcode)).toEqual(["1", "9"]);
     expect(out.complete).toBe(true);
@@ -118,9 +125,31 @@ describe("searchOffUncached", () => {
     expect(out.results).toHaveLength(1);
   });
 
-  it("throws when the Romania query fails", async () => {
+  it("keeps drinks labelled per 100 ml and drops per-serving values", async () => {
+    fetchMock.mockResolvedValue(
+      json({ hits: [hit("1", "Lapte", { nutrition_data_per: "100ml" }), hit("2", "Biscuiti", { nutrition_data_per: "serving" })] })
+    );
+    expect((await searchOffUncached("lapte")).results.map((r) => r.barcode)).toEqual(["1"]);
+  });
+
+  it("still searches without the country filter when the service refuses it", async () => {
+    // What happened when the index dropped `countries_tags`: every filtered query became a 400.
+    fetchMock
+      .mockResolvedValueOnce(json({ errors: [{ title: "QueryCheckError" }] }, 400))
+      .mockResolvedValueOnce(json({ hits: [hit("1", "Lapte A")] }));
+    const out = await searchOffUncached("lapte");
+    expect(out.results.map((r) => r.barcode)).toEqual(["1"]);
+    expect(out.complete).toBe(false);
+  });
+
+  it("throws when the service refuses both queries, and does not try the second one during an outage", async () => {
     fetchMock.mockResolvedValue(json({}, 400));
     await expect(searchOffUncached("lapte")).rejects.toThrow();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    fetchMock.mockClear();
+    fetchMock.mockResolvedValue(json({}, 503));
+    await expect(searchOffUncached("lapte")).rejects.toThrow();
+    expect(urls(fetchMock).every((u) => new URL(u).searchParams.get("q")!.includes("countries:"))).toBe(true);
   });
 });
 
@@ -211,7 +240,7 @@ describe("cache", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
   it("does not cache a failed OFF search", async () => {
-    fetchMock.mockResolvedValueOnce(json({}, 400));
+    fetchMock.mockResolvedValue(json({}, 400));
     await expect(searchOpenFoodFacts("lapte")).rejects.toThrow();
     fetchMock.mockResolvedValue(json({ hits: [hit("1", "A"), hit("2", "B"), hit("3", "C")] }));
     const out = await searchOpenFoodFacts("lapte");

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireCustomer } from "@/lib/portal/require-customer";
 import { createServiceClient } from "@/lib/data/service-client";
+import { OffUnavailableError } from "@/lib/nutrition/open-food-facts";
 import { BARCODE_RE, DAILY_NEW_FOOD_LIMIT, resolveBarcode, type BarcodeFailure } from "@/lib/portal/foods";
 
 const MESSAGES: Record<BarcodeFailure, string> = {
@@ -39,11 +40,14 @@ export async function GET(req: NextRequest) {
     }
     return json({ item: result.item, source: result.source, created: result.created });
   } catch (e) {
-    // Includes Open Food Facts being down or rate limiting us: the client offers Retry, not "not found".
     console.error("foods/barcode failed", e);
-    return json(
-      { error: "lookup_failed", message: "Couldn't look up this barcode. Check your connection and try again." },
-      502
-    );
+    // Open Food Facts is down or limiting us: not "not found", and not the customer's connection.
+    if (e instanceof OffUnavailableError) {
+      return json(
+        { error: "database_busy", message: "The product database is busy. Try again in a minute, or photograph the label." },
+        503
+      );
+    }
+    return json({ error: "lookup_failed", message: "Something went wrong on our side. Please try again." }, 502);
   }
 }

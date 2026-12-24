@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServer } from "@/lib/supabase/server";
-import { lookupBarcode } from "@/lib/nutrition/open-food-facts";
+import { OffUnavailableError, lookupBarcode } from "@/lib/nutrition/open-food-facts";
 
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code")?.trim() ?? "";
@@ -33,6 +33,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ product });
   } catch (error) {
     console.error("Barcode lookup error:", error);
+    if (error instanceof OffUnavailableError) {
+      return NextResponse.json({ error: "database_busy" }, { status: 503 });
+    }
     return NextResponse.json(
       { error: "Failed to look up barcode" },
       { status: 500 }

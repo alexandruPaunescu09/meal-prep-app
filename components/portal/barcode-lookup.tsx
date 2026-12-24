@@ -25,7 +25,8 @@ function subscribeOnline(cb: () => void) {
 /**
  * Scan tab of the add-food sheet: opens the camera scanner (manual entry fallback), looks the code up
  * and hands the catalog item to `onPick` so the normal amount picker logs it. When nothing usable is
- * found it offers the label-photo path (`LabelPhotoFlow`, FD-5), carrying the scanned barcode.
+ * found, or the product database is busy, it offers the label-photo path (`LabelPhotoFlow`, FD-5), carrying the
+ * scanned barcode.
  */
 export default function BarcodeLookup({ onPick }: { onPick: (item: CatalogItem) => void }) {
   const online = useSyncExternalStore(
@@ -91,7 +92,9 @@ export default function BarcodeLookup({ onPick }: { onPick: (item: CatalogItem) 
     }
   }
 
-  const noProduct = phase.kind === "failed" && (phase.reason === "not_found" || phase.reason === "incomplete_data");
+  const canRetry = phase.kind === "failed" && (phase.reason === "lookup_failed" || phase.reason === "database_busy");
+  const offerLabel =
+    phase.kind === "failed" && ["not_found", "incomplete_data", "database_busy"].includes(phase.reason);
 
   if (labelFlow) {
     return (
@@ -143,16 +146,16 @@ export default function BarcodeLookup({ onPick }: { onPick: (item: CatalogItem) 
         <div role="alert" className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-3">
           <p className="text-sm text-gray-800" data-testid="barcode-error">
             {phase.message}
-            {phase.reason !== "rate_limited" && phase.reason !== "lookup_failed" && (
+            {phase.reason !== "rate_limited" && !canRetry && (
               <span className="text-gray-500"> ({phase.code})</span>
             )}
           </p>
-          {phase.reason === "lookup_failed" && (
+          {canRetry && (
             <button type="button" onClick={() => void lookup(phase.code)} className="text-sm font-medium underline">
               Try again
             </button>
           )}
-          {noProduct && (
+          {offerLabel && (
             <button
               type="button"
               onClick={() => setLabelFlow({ barcode: phase.code })}
@@ -165,7 +168,7 @@ export default function BarcodeLookup({ onPick }: { onPick: (item: CatalogItem) 
         </div>
       )}
 
-      {phase.kind !== "loading" && !noProduct && (
+      {phase.kind !== "loading" && !offerLabel && (
         <button
           type="button"
           onClick={() => setLabelFlow({ barcode: null })}
