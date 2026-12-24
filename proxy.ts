@@ -7,6 +7,8 @@ const PUBLIC_PREFIXES = [
   "/login",
   "/auth/callback",
   "/api/intake",
+  // Checks the owner's access token itself: Rost calls it from outside this site, without cookies.
+  "/api/rost",
   "/intake",
   "/manifest.webmanifest",
   "/sw.js",
