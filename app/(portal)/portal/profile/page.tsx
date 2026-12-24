@@ -7,6 +7,7 @@ import { portalAccess } from "@/lib/auth/portal-access";
 import { formatKg } from "@/lib/weight";
 import SignOutButton from "./sign-out-button";
 import { WhatsNewRow } from "@/components/portal/whats-new-sheet";
+import { RostConnectRow } from "@/components/portal/rost-connect";
 
 export default async function PortalProfilePage() {
   const supabase = await createServer();
@@ -101,6 +102,7 @@ export default async function PortalProfilePage() {
           <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
         </Link>
         <WhatsNewRow />
+        {isAdmin && <RostConnectRow />}
         {isAdmin && (
           <Link
             href="/"
