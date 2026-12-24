@@ -1,5 +1,5 @@
 import { NutritionSearchResult, NutritionData } from "@/lib/supabase/types";
-import { computeNCS, OFFProductFull } from "./confidence";
+import { computeNCS, isPer100, OFFProductFull } from "./confidence";
 import { classifyByCategories } from "./classification";
 import { SourceError, fetchWithRetry } from "./http";
 import { SourceOutcome, createTtlCache, withSourceCache } from "./search-cache";
@@ -158,11 +158,12 @@ function mapProduct(p: OFFProductFull, nameFallback?: string): NutritionSearchRe
 
 // ---- Search (Search-a-licious) -------------------------------------------------------------------
 // The legacy cgi/search.pl endpoint answered ~80% of requests with a fast 503, so search uses OFF's
-// Search-a-licious API. It does NOT return nutrition_data_per, ingredients_text or image_nutrition_url
-// (asking for them via `fields` is ignored); categories_tags and the *_100g nutriments are returned.
+// Search-a-licious API. Its field names differ from the product API: `countries` and `categories` instead of
+// `*_tags` (renamed in late 2026: a filter on an unknown field is a 400, an unknown name in `fields` is
+// silently ignored), and brands carry a language prefix ("xx:Zuzu").
 
 const OFF_SEARCH_URL = "https://search.openfoodfacts.org/search";
-const ROMANIA_TERM = 'countries_tags:"en:romania"';
+const ROMANIA_TERM = 'countries:"en:romania"';
 const MIN_RO_RESULTS = 3;
 const SEARCH_PAGE_SIZE = 15;
 
@@ -174,11 +175,12 @@ const OFF_SEARCH_FIELDS = [
   "generic_name",
   "brands",
   "nutriments",
+  "nutrition_data_per",
   "lang",
-  "countries_tags",
+  "countries",
   "completeness",
   "last_modified_t",
-  "categories_tags",
+  "categories",
 ].join(",");
 
 /**
@@ -201,11 +203,18 @@ interface SearchHit {
   generic_name?: string;
   brands?: string[] | string;
   nutriments?: Record<string, number>;
+  nutrition_data_per?: string;
   lang?: string;
-  countries_tags?: string[];
+  countries?: string[];
   completeness?: number;
   last_modified_t?: number;
-  categories_tags?: string[];
+  categories?: string[];
+  product_quantity?: number | string;
+  product_quantity_unit?: string;
+  quantity?: string;
+  serving_size?: string;
+  serving_quantity?: number | string;
+  serving_quantity_unit?: string;
 }
 
 /** Hit -> the OFFProductFull shape mapProduct / computeNCS already understand. */
@@ -215,29 +224,28 @@ export function hitToProduct(h: SearchHit): OFFProductWithQuantity {
   if (nutriments["energy-kcal_100g"] === undefined && Number.isFinite(nutriments["energy-kj_100g"])) {
     nutriments["energy-kcal_100g"] = Math.round((nutriments["energy-kj_100g"] / 4.184) * 10) / 10;
   }
-  const brands = Array.isArray(h.brands) ? h.brands.join(", ") : h.brands;
+  const { brands, countries, categories, ...same } = h;
   return {
-    product_name: h.product_name,
-    product_name_ro: h.product_name_ro,
-    product_name_en: h.product_name_en,
-    generic_name: h.generic_name,
-    brands: brands || undefined,
-    code: h.code,
-    lang: h.lang,
+    ...same,
+    brands: [brands ?? []].flat().map((b) => b.replace(/^[a-z]{2}:/, "")).join(", ") || undefined,
     nutriments,
-    countries_tags: h.countries_tags,
-    completeness: h.completeness,
-    last_modified_t: h.last_modified_t,
-    categories_tags: h.categories_tags,
+    countries_tags: countries,
+    categories_tags: categories,
     searchIndex: true,
   };
 }
 
 function keepProduct(p: OFFProductFull): boolean {
   if (!productName(p) || !p.nutriments) return false;
-  if (p.nutrition_data_per && p.nutrition_data_per !== "100g") return false;
+  if (!isPer100(p.nutrition_data_per)) return false;
   if (countMissingCore(p.nutriments) > 2) return false;
   return true;
+}
+
+class QueryError extends SourceError {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
 }
 
 async function fetchHits(q: string): Promise<NutritionSearchResult[]> {
@@ -245,7 +253,7 @@ async function fetchHits(q: string): Promise<NutritionSearchResult[]> {
     `${OFF_SEARCH_URL}?q=${encodeURIComponent(q)}` +
     `&page_size=${SEARCH_PAGE_SIZE}&fields=${OFF_SEARCH_FIELDS}`;
   const res = await fetchWithRetry(url, { headers: { "User-Agent": OFF_USER_AGENT } });
-  if (!res.ok) throw new SourceError(`Open Food Facts search answered ${res.status}`);
+  if (!res.ok) throw new QueryError(`Open Food Facts search answered ${res.status}`, res.status);
   const data = await res.json();
   const hits: SearchHit[] = Array.isArray(data?.hits) ? data.hits : [];
   return hits.map(hitToProduct).filter(keepProduct).map((p) => mapProduct(p));
@@ -261,14 +269,22 @@ function mergeByBarcode(
 
 /**
  * Romania first; when that yields fewer than 3 usable products, one more query without the country
- * term is merged in (de-duplicated by barcode). Throws SourceError when the Romania query fails. A
- * failing fallback returns the Romania results flagged `complete: false` (shown, never cached).
+ * term is merged in (de-duplicated by barcode). A failing fallback returns the Romania results flagged
+ * `complete: false` (shown, never cached). So does a refused Romania filter (400: the index renamed the field),
+ * with the global results. Throws SourceError when nothing could be searched.
  */
 export async function searchOffUncached(query: string): Promise<SourceOutcome<NutritionSearchResult>> {
   const clean = sanitizeSearchQuery(query);
   if (!clean) return { results: [], complete: true };
 
-  const ro = await fetchHits(`${clean} ${ROMANIA_TERM}`);
+  let ro: NutritionSearchResult[];
+  try {
+    ro = await fetchHits(`${clean} ${ROMANIA_TERM}`);
+  } catch (e) {
+    if (!(e instanceof QueryError) || e.status !== 400) throw e;
+    console.error("OFF search refused the Romania filter; searching without it:", e.message);
+    return { results: await fetchHits(clean), complete: false };
+  }
   if (ro.length >= MIN_RO_RESULTS) return { results: ro, complete: true };
 
   try {
@@ -343,10 +359,14 @@ export function parseServing(
 
 const LIQUID_CATEGORY = /^en:(beverages?|drinks?|waters?|juices?|sodas?|milks?|plant-based-milks?|dairy-drinks?|beers?|wines?|spirits|liqueurs?|energy-drinks?|teas?-based-beverages?)$/;
 
+/** Only foods that are never sold or labelled by volume: no sauces, oils, ice cream, soups or generic groups. */
+const SOLID_CATEGORY = /^en:(breads|flours|breakfast-cereals|pastas|rices|biscuits-and-cakes|chocolates|confectioneries|salty-snacks|nuts|seeds|legumes|jams|honeys|cheeses|meats|meats-and-their-products|fishes-and-their-products)$/;
+
 /**
- * The unit the per-100 values refer to. Explicit package / serving units win; otherwise liquid
- * categories mean ml. With no evidence we return null instead of assuming grams (a drink stored
- * as grams would log the wrong amount), and the caller treats the product as incomplete.
+ * The unit the per-100 values refer to, when the label basis itself does not say ("100ml"). Explicit package /
+ * serving units win; otherwise liquid categories mean ml and always-solid ones g. With no evidence we return null
+ * instead of assuming grams (a drink stored as grams would log the wrong amount), and the caller treats the
+ * product as incomplete.
  */
 export function inferUnit(
   packageUnit: "g" | "ml" | null | undefined,
@@ -356,42 +376,73 @@ export function inferUnit(
   if (packageUnit) return packageUnit;
   if (servingUnit) return servingUnit;
   if ((categories ?? []).some((c) => LIQUID_CATEGORY.test(c))) return "ml";
+  if ((categories ?? []).some((c) => SOLID_CATEGORY.test(c))) return "g";
   return null;
 }
 
 /** Thrown when Open Food Facts could not answer (rate limit, outage), as opposed to "no such product". */
 export class OffUnavailableError extends Error {}
 
-export async function lookupBarcode(code: string): Promise<BarcodeLookup | null> {
-  const res = await fetch(
-    `${OFF_PRODUCT_URL}/${encodeURIComponent(code)}?fields=${OFF_BARCODE_FIELDS}`,
-    {
-      signal: AbortSignal.timeout(5000),
-      headers: { "User-Agent": OFF_USER_AGENT },
-    }
-  );
+async function fetchOff(url: string, timeoutMs: number): Promise<Response> {
+  try {
+    return await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers: { "User-Agent": OFF_USER_AGENT } });
+  } catch (e) {
+    throw new OffUnavailableError(`Open Food Facts did not answer: ${e instanceof Error ? e.message : e}`);
+  }
+}
+
+/** The product service, always up to date. Null = no such product. */
+async function fetchProduct(code: string): Promise<OFFProductWithQuantity | null> {
+  const res = await fetchOff(`${OFF_PRODUCT_URL}/${encodeURIComponent(code)}?fields=${OFF_BARCODE_FIELDS}`, 5000);
   if (res.status === 404) return null;
   if (!res.ok) throw new OffUnavailableError(`Open Food Facts answered ${res.status}`);
-
   const data = await res.json();
-  if (data.status !== 1 || !data.product) return null;
+  return data.status === 1 && data.product ? data.product : null;
+}
 
-  const p: OFFProductWithQuantity = data.product;
+/**
+ * The same product from the search index, for when the product service refuses: it allows 15 requests a minute per
+ * IP address, and on Vercel we may share ours with other apps. The index can be days behind, so no hit means
+ * "could not check", never "no such product".
+ */
+async function fetchProductFromIndex(code: string): Promise<OFFProductWithQuantity> {
+  const gtin = code.length === 12 ? `0${code}` : code;
+  const fields = `${OFF_SEARCH_FIELDS},product_quantity,product_quantity_unit,quantity,serving_size,serving_quantity,serving_quantity_unit`;
+  const res = await fetchOff(`${OFF_SEARCH_URL}?q=${encodeURIComponent(`code:"${gtin}"`)}&page_size=1&fields=${fields}`, 4000);
+  if (!res.ok) throw new OffUnavailableError(`Open Food Facts search answered ${res.status}`);
+  const hits: SearchHit[] = (await res.json())?.hits ?? [];
+  const hit = hits.find((h) => h.code === gtin);
+  if (!hit) throw new OffUnavailableError("Open Food Facts search does not list this barcode");
+  return hitToProduct(hit);
+}
+
+/** Null = no such product. Throws `OffUnavailableError` when neither service could answer. */
+export async function lookupBarcode(code: string): Promise<BarcodeLookup | null> {
+  let p: OFFProductWithQuantity | null;
+  try {
+    p = await fetchProduct(code);
+  } catch (e) {
+    if (!(e instanceof OffUnavailableError)) throw e;
+    console.warn(`${e.message}; asking its search index`);
+    p = await fetchProductFromIndex(code);
+  }
+  if (!p) return null;
+
   const result = mapProduct({ ...p, code });
   result.brand = p.brands?.split(",")[0]?.trim() || null;
 
-  const nutriments = p.nutriments ?? {};
-  const perServingOnly =
-    (!!p.nutrition_data_per && p.nutrition_data_per !== "100g") ||
-    nutriments["energy-kcal_100g"] === undefined;
+  const perServingOnly = !isPer100(p.nutrition_data_per) || p.nutriments?.["energy-kcal_100g"] === undefined;
 
   const packageSize = parsePackageSize(p);
   const serving = parseServing(p);
+  // Only "100ml" is evidence: OFF also files many older drinks as "100g".
+  const unit = p.nutrition_data_per === "100ml" ? "ml" : inferUnit(packageSize?.unit, serving?.unit, p.categories_tags);
+  const servingFits = serving && (!serving.unit || !unit || serving.unit === unit);
   return {
     result,
     packageSize,
-    serving: serving ? { size: serving.size, label: serving.label } : null,
-    unit: inferUnit(packageSize?.unit, serving?.unit, p.categories_tags),
+    serving: servingFits ? { size: serving.size, label: serving.label } : null,
+    unit,
     perServingOnly,
   };
 }

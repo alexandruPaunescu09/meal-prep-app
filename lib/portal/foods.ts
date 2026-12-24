@@ -133,7 +133,7 @@ export function mapOffToFood(lookup: BarcodeLookup, code: string, clientId: stri
     micronutrients,
     serving_size: lookup.serving?.size ?? null,
     serving_label: lookup.serving?.label ?? null,
-    package_size: lookup.packageSize?.quantity ?? null,
+    package_size: lookup.packageSize?.unit === lookup.unit ? lookup.packageSize.quantity : null,
     source: "off",
     status: "active",
     created_by_client_id: clientId,

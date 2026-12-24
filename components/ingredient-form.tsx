@@ -328,6 +328,14 @@ export default function IngredientForm({
         setBarcodeNotice({ kind: "not_found" });
         return;
       }
+      if (res.status === 503) {
+        setV((prev) => ({ ...prev, barcode: code }));
+        setBarcodeNotice({
+          kind: "error",
+          message: "Open Food Facts is busy. Scan again in a minute, or enter the values from the label.",
+        });
+        return;
+      }
       if (!res.ok) throw new Error("lookup failed");
       const data: {
         existing?: { id: string; name: string };

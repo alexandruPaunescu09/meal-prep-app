@@ -17,6 +17,9 @@ export interface OFFProductFull {
   searchIndex?: boolean;
 }
 
+/** OFF files label values "per" 100g, 100ml (drinks) or serving. The first two are per-100 values; absent means 100. */
+export const isPer100 = (per: string | undefined): boolean => !per || per === "100g" || per === "100ml";
+
 const CORE_NUTRIENTS = [
   "energy-kcal_100g",
   "fat_100g",
@@ -176,8 +179,7 @@ function ncsContextAccuracy(product: OFFProductFull): number {
   const countries = product.countries_tags ?? [];
   if (countries.includes("en:romania")) score += 0.4;
 
-  const per = product.nutrition_data_per;
-  if (!per || per === "100g") score += 0.3;
+  if (isPer100(product.nutrition_data_per)) score += 0.3;
 
   const categories = product.categories_tags ?? [];
   const classification = classifyByCategories(categories);

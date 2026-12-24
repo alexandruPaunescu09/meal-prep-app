@@ -103,6 +103,11 @@ describe("mapOffToFood", () => {
     const f = mapOffToFood(lookup({}, { unit: "ml", serving: null, packageSize: null }), "5941234567890", CLIENT);
     expect(f).toMatchObject({ unit: "ml", serving_size: null, serving_label: null, package_size: null });
   });
+
+  it("does not store a package size in another unit than the food", () => {
+    const f = mapOffToFood(lookup({}, { unit: "ml", packageSize: { quantity: 390, unit: "g" } }), "5941234567890", CLIENT);
+    expect(f).toMatchObject({ unit: "ml", package_size: null });
+  });
 });
 
 describe("parseServing", () => {
