@@ -30,7 +30,7 @@ export default function StarRating({
           >
             <Star
               style={{ width: size, height: size }}
-              className={filled ? "fill-amber-400 text-amber-400" : "text-gray-300"}
+              className={filled ? "fill-amber-400 text-amber-400" : "text-stone-300"}
             />
           </button>
         );

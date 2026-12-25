@@ -139,33 +139,33 @@ export default function ReviewsClient({
       {/* Summary */}
       <div className="grid grid-cols-3 gap-2">
         <div className="bg-white border rounded-xl p-3">
-          <p className="text-[11px] uppercase tracking-wide text-gray-500">Reviews</p>
-          <p className="text-xl font-bold text-gray-900">{stats.total}</p>
+          <p className="text-xs uppercase tracking-wide text-stone-500">Reviews</p>
+          <p className="text-xl font-bold text-stone-900">{stats.total}</p>
         </div>
         <div className="bg-white border rounded-xl p-3">
-          <p className="text-[11px] uppercase tracking-wide text-gray-500">Average</p>
+          <p className="text-xs uppercase tracking-wide text-stone-500">Average</p>
           <p className="text-xl font-bold text-amber-600 flex items-center gap-1">
             {stats.average ?? "–"}
             {stats.average && <Star className="w-4 h-4 fill-current" aria-hidden="true" />}
           </p>
         </div>
         <div className="bg-white border rounded-xl p-3">
-          <p className="text-[11px] uppercase tracking-wide text-gray-500">New</p>
+          <p className="text-xs uppercase tracking-wide text-stone-500">New</p>
           <p className="text-xl font-bold text-emerald-700">{stats.fresh}</p>
         </div>
       </div>
 
       {/* Filter bar */}
       <div className="flex items-center gap-2 flex-wrap bg-white border rounded-xl p-3">
-        <Filter className="w-4 h-4 text-gray-400" aria-hidden="true" />
+        <Filter className="w-4 h-4 text-stone-500" aria-hidden="true" />
         <button
           type="button"
           aria-pressed={unread}
           onClick={() => patchFilters({ unread: !unread })}
           className={`text-xs px-2.5 py-1 rounded-full border ${
             unread
-              ? "bg-emerald-600 border-emerald-600 text-white"
-              : "bg-white border-gray-200 text-gray-700"
+              ? "bg-emerald-700 border-emerald-700 text-white"
+              : "bg-white border-stone-200 text-stone-700"
           }`}
         >
           Unread
@@ -174,7 +174,7 @@ export default function ReviewsClient({
           aria-label="Filter by client"
           value={filterClient}
           onChange={(e) => patchFilters({ client: e.target.value })}
-          className="text-xs px-2.5 py-1 rounded-full border bg-white text-gray-700 border-gray-200"
+          className="text-xs px-2.5 py-1 rounded-full border bg-white text-stone-700 border-stone-200"
         >
           <option value="">All clients</option>
           {clients.map((c) => (
@@ -185,7 +185,7 @@ export default function ReviewsClient({
           aria-label="Filter by minimum rating"
           value={minRating}
           onChange={(e) => patchFilters({ minRating: parseInt(e.target.value, 10) })}
-          className="text-xs px-2.5 py-1 rounded-full border bg-white text-gray-700 border-gray-200"
+          className="text-xs px-2.5 py-1 rounded-full border bg-white text-stone-700 border-stone-200"
         >
           <option value="0">Any rating</option>
           <option value="1">≥ 1★</option>
@@ -200,8 +200,8 @@ export default function ReviewsClient({
           onClick={() => patchFilters({ photo: !photo })}
           className={`text-xs px-2.5 py-1 rounded-full border flex items-center gap-1 ${
             photo
-              ? "bg-emerald-600 border-emerald-600 text-white"
-              : "bg-white border-gray-200 text-gray-700"
+              ? "bg-emerald-700 border-emerald-700 text-white"
+              : "bg-white border-stone-200 text-stone-700"
           }`}
         >
           <Camera className="w-3 h-3" aria-hidden="true" />
@@ -211,7 +211,7 @@ export default function ReviewsClient({
           aria-label="Sort reviews"
           value={sort}
           onChange={(e) => patchFilters({ sort: e.target.value as ReviewFilters["sort"] })}
-          className="text-xs px-2.5 py-1 rounded-full border bg-white text-gray-700 border-gray-200"
+          className="text-xs px-2.5 py-1 rounded-full border bg-white text-stone-700 border-stone-200"
         >
           {REVIEW_SORT_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
@@ -226,7 +226,7 @@ export default function ReviewsClient({
             Clear
           </button>
         )}
-        <span className="ml-auto text-xs text-gray-500" aria-live="polite">
+        <span className="ml-auto text-xs text-stone-500" aria-live="polite">
           {filtered.length} shown
         </span>
       </div>
@@ -247,7 +247,7 @@ export default function ReviewsClient({
       )}
 
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-xl border p-8 text-center text-sm text-gray-500">
+        <div className="bg-white rounded-xl border p-8 text-center text-sm text-stone-500">
           {reviews.length === 0
             ? "No reviews yet."
             : "No reviews match the current filters."}
@@ -278,22 +278,22 @@ export default function ReviewsClient({
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-medium text-gray-900 text-sm">
+                        <p className="font-medium text-stone-900 text-sm">
                           {r.client?.name ?? "Unknown"}
                         </p>
-                        <span className="text-gray-300" aria-hidden="true">·</span>
-                        <p className="text-sm text-gray-700">{r.recipe?.name ?? "Deleted recipe"}</p>
+                        <span className="text-stone-300" aria-hidden="true">·</span>
+                        <p className="text-sm text-stone-700">{r.recipe?.name ?? "Deleted recipe"}</p>
                         {isUnread && (
-                          <span className="text-[10px] uppercase tracking-wide font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">
+                          <span className="text-xs uppercase tracking-wide font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">
                             New
                           </span>
                         )}
                         {r.photo_path && (
-                          <Camera className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
+                          <Camera className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
                         )}
                       </div>
                       {r.comment && (
-                        <p className="text-sm text-gray-600 mt-1 line-clamp-2">{r.comment}</p>
+                        <p className="text-sm text-stone-600 mt-1 line-clamp-2">{r.comment}</p>
                       )}
                       {reviewTags.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-1.5">
@@ -301,14 +301,14 @@ export default function ReviewsClient({
                             <ReviewTagChip key={t.id} tag={t} />
                           ))}
                           {hiddenTags > 0 && (
-                            <span className="text-[11px] px-1.5 py-0.5 text-gray-500">
+                            <span className="text-xs px-1.5 py-0.5 text-stone-500">
                               +{hiddenTags} more
                             </span>
                           )}
                         </div>
                       )}
                     </div>
-                    <span className="text-xs text-gray-400 flex-shrink-0">
+                    <span className="text-xs text-stone-500 flex-shrink-0">
                       {formatDate(r.created_at)}
                     </span>
                   </div>

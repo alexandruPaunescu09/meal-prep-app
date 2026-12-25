@@ -45,23 +45,6 @@ const SIZE: Record<NonNullable<ModalProps["size"]>, string> = {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-// Module-level stack of open modals: only the last one reacts to Escape/Tab.
-const stack: string[] = [];
-let scrollLocks = 0;
-let prevRootOverflow = "";
-
-function lockScroll() {
-  if (scrollLocks++ === 0) {
-    prevRootOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-  }
-}
-function unlockScroll() {
-  if (--scrollLocks === 0) {
-    document.documentElement.style.overflow = prevRootOverflow;
-  }
-}
-
 const subscribeNoop = () => () => {};
 
 function visible(el: HTMLElement) {
@@ -87,12 +70,12 @@ export function Modal({
   const id = useId();
   const titleId = `${id}-title`;
   const descId = `${id}-desc`;
-  const panelRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const confirmApi = useContext(ConfirmContext);
 
-  // Keep latest props in refs so the effects below only depend on `open`.
+  // Keep latest props in refs so dialog event handlers stay stable.
   const onCloseRef = useRef(onClose);
   const dirtyRef = useRef(dirty);
   const backdropRef = useRef(closeOnBackdrop);
@@ -107,6 +90,7 @@ export function Modal({
   });
 
   const asking = useRef(false);
+  const closingIntentionally = useRef(false);
   const requestClose = useCallback(async () => {
     if (asking.current) return;
     if (dirtyRef.current && confirmRef.current) {
@@ -121,19 +105,29 @@ export function Modal({
       asking.current = false;
       if (!ok) return;
     }
+    closingIntentionally.current = true;
+    const dialog = dialogRef.current;
+    if (dialog?.open) dialog.close();
     onCloseRef.current();
   }, []);
 
   useEffect(() => {
     if (!open || !mounted) return;
-    const opener = document.activeElement as HTMLElement | null;
-    stack.push(id);
-    lockScroll();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
 
-    // Initial focus (after paint so refs/children exist).
+    closingIntentionally.current = false;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    // Focus the requested control (e.g. Cancel on destructive confirms) or the first body control.
     const focusInitial = () => {
       const explicit = initialFocusRefRef.current?.current;
-      if (explicit) return explicit.focus();
+      if (explicit) {
+        explicit.focus();
+        return;
+      }
       const pick = (root: HTMLElement | null) =>
         root
           ? Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).find(visible)
@@ -141,149 +135,119 @@ export function Modal({
       (
         pick(bodyRef.current) ||
         pick(footerRef.current) ||
-        pick(panelRef.current) ||
-        panelRef.current
-      )?.focus();
+        dialog
+      ).focus();
     };
-    // A modal open on page load (e.g. ?new=1) can lose that first focus to
-    // hydration/route settling, so verify shortly after and retry once.
-    // Focus right away (refs are attached by now) and again after paint: rAF
-    // alone can be deferred indefinitely in a throttled/background page.
     focusInitial();
     const raf = requestAnimationFrame(focusInitial);
     const retry = setTimeout(() => {
-      const panel = panelRef.current;
-      if (panel && !panel.contains(document.activeElement)) focusInitial();
+      if (dialog.open && !dialog.contains(document.activeElement)) focusInitial();
     }, 250);
-
-    // Escape runs in the bubble phase so handlers inside the modal (React's root
-    // listener, e.g. an open combobox) get first chance; they consume it with
-    // preventDefault() and the modal then leaves it alone.
-    const onEscape = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (stack[stack.length - 1] !== id) return; // not top-most
-      e.preventDefault();
-      void requestClose();
-    };
-    // Tab trap stays in the capture phase.
-    const onKey = (e: KeyboardEvent) => {
-      if (stack[stack.length - 1] !== id) return; // not top-most
-      if (e.key !== "Tab") return;
-      const panel = panelRef.current;
-      if (!panel) return;
-      const items = Array.from(
-        panel.querySelectorAll<HTMLElement>(FOCUSABLE)
-      ).filter(visible);
-      if (items.length === 0) {
-        e.preventDefault();
-        panel.focus();
-        return;
-      }
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || !panel.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !panel.contains(active))) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey, true);
-    document.addEventListener("keydown", onEscape);
 
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(retry);
-      document.removeEventListener("keydown", onKey, true);
-      document.removeEventListener("keydown", onEscape);
-      const i = stack.indexOf(id);
-      if (i >= 0) stack.splice(i, 1);
-      unlockScroll();
-      // Restore focus to whatever opened us (if still in the document).
-      if (opener && document.contains(opener)) opener.focus();
+      if (dialog.open) dialog.close();
     };
-  }, [open, mounted, id, requestClose]);
+  }, [open, mounted]);
 
   if (!open || !mounted) return null;
 
   const sheet = variant === "sheet";
   const z = layer === "confirm" ? "z-[60]" : "z-50";
+  // Keep Escape routed through onCancel for dirty/non-dirty dialogs, and disable
+  // direct UA light-dismiss on dirty modals so our backdrop handler prompts first.
+  const closedBy = dirty ? "none" : closeOnBackdrop ? "any" : "closerequest";
 
   return createPortal(
-    <div
-      className={`fixed inset-0 ${z} flex justify-center bg-black/45 backdrop-blur-[2px] ui-fade-in ${
-        sheet ? "items-end md:items-center md:p-4" : "items-center p-4"
-      }`}
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget && backdropRef.current) {
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      aria-describedby={description ? descId : undefined}
+      {...({ closedby: closedBy } as React.DialogHTMLAttributes<HTMLDialogElement>)}
+      onCancel={(e) => {
+        e.preventDefault();
+        void requestClose();
+      }}
+      onClose={() => {
+        if (!closingIntentionally.current) {
+          onCloseRef.current();
+        }
+      }}
+      onKeyDown={(e) => {
+        if (dirty && e.key === "Escape" && !e.defaultPrevented) {
+          e.preventDefault();
+          e.stopPropagation();
           void requestClose();
         }
       }}
+      onMouseDown={(e) => {
+        if (!backdropRef.current || e.target !== e.currentTarget) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const outside =
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom;
+        if (outside) {
+          e.preventDefault();
+          void requestClose();
+        }
+      }}
+      className={`ui-modal ${z} flex-col border-0 bg-white p-0 shadow-xl outline-none w-full ${
+        SIZE[size]
+      } ${
+        sheet
+          ? "mt-auto mb-0 mx-auto max-w-full max-h-[90dvh] rounded-t-2xl md:my-auto md:max-h-[90vh] md:rounded-xl ui-sheet-up"
+          : "m-auto max-h-[90vh] w-[calc(100%-2rem)] rounded-xl ui-pop-in"
+      }`}
     >
+      {sheet && (
+        <div
+          aria-hidden="true"
+          className="mx-auto mt-2.5 -mb-1 h-1 w-10 shrink-0 rounded-full bg-stone-300 md:hidden"
+        />
+      )}
+      <div className="flex items-start justify-between gap-3 border-b border-stone-200 px-5 py-4">
+        <div className="min-w-0">
+          <h2 id={titleId} className="text-lg font-semibold text-stone-900">
+            {title}
+          </h2>
+          {description && (
+            <p id={descId} className="mt-0.5 text-sm text-stone-500">
+              {description}
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          aria-label="Close"
+          title="Close"
+          onClick={() => void requestClose()}
+          className="-mr-2 -mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 hover:text-stone-700 focus-visible:outline-2 focus-visible:outline-emerald-700 md:h-8 md:w-8"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
       <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={description ? descId : undefined}
-        tabIndex={-1}
-        className={`flex w-full flex-col bg-white shadow-xl outline-none ${
-          SIZE[size]
-        } ${
-          sheet
-            ? "max-h-[90dvh] rounded-t-2xl md:max-h-[90vh] md:rounded-xl ui-sheet-up"
-            : "max-h-[90vh] rounded-xl ui-pop-in"
+        ref={bodyRef}
+        className={`flex-1 overflow-y-auto overscroll-contain px-5 py-4 ${
+          footer ? "" : sheet ? "pb-[max(1rem,env(safe-area-inset-bottom))]" : ""
         }`}
       >
-        {sheet && (
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-2.5 -mb-1 h-1 w-10 shrink-0 rounded-full bg-stone-300 md:hidden"
-          />
-        )}
-        <div className="flex items-start justify-between gap-3 border-b border-stone-200 px-5 py-4">
-          <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-semibold text-gray-900">
-              {title}
-            </h2>
-            {description && (
-              <p id={descId} className="mt-0.5 text-sm text-gray-500">
-                {description}
-              </p>
-            )}
-          </div>
-          <button
-            type="button"
-            aria-label="Close"
-            title="Close"
-            onClick={() => void requestClose()}
-            className="-mr-2 -mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-emerald-600 md:h-8 md:w-8"
-          >
-            <X size={18} aria-hidden="true" />
-          </button>
-        </div>
+        {children}
+      </div>
+      {footer && (
         <div
-          ref={bodyRef}
-          className={`flex-1 overflow-y-auto overscroll-contain px-5 py-4 ${
-            footer ? "" : sheet ? "pb-[max(1rem,env(safe-area-inset-bottom))]" : ""
+          ref={footerRef}
+          className={`sticky bottom-0 flex flex-wrap items-center justify-end gap-2 rounded-b-xl border-t border-stone-200 bg-white px-5 py-3 ${
+            sheet ? "pb-[max(0.75rem,env(safe-area-inset-bottom))]" : ""
           }`}
         >
-          {children}
+          {footer}
         </div>
-        {footer && (
-          <div
-            ref={footerRef}
-            className={`sticky bottom-0 flex flex-wrap items-center justify-end gap-2 rounded-b-xl border-t border-stone-200 bg-white px-5 py-3 ${
-              sheet ? "pb-[max(0.75rem,env(safe-area-inset-bottom))]" : ""
-            }`}
-          >
-            {footer}
-          </div>
-        )}
-      </div>
-    </div>,
+      )}
+    </dialog>,
     document.body
   );
 }

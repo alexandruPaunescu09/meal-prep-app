@@ -21,13 +21,13 @@ import {
   type SnapshotLike,
 } from "@/lib/portal/diary-draft";
 
-/** Tabs of the add-food sheet, in display order (the grid sizes itself from this list). */
+/** Tabs of the add-food sheet, in display order. */
 const TABS = [
-  { id: "recent", label: "Recent" },
-  { id: "favorites", label: "Favorites" },
-  { id: "search", label: "Search" },
-  { id: "scan", label: "Scan" },
-  { id: "quick", label: "Quick add" },
+  { id: "recent", label: "Recent", ariaLabel: "Recent" },
+  { id: "favorites", label: "Favs", ariaLabel: "Favorites" },
+  { id: "search", label: "Search", ariaLabel: "Search" },
+  { id: "scan", label: "Scan", ariaLabel: "Scan barcode" },
+  { id: "quick", label: "Quick", ariaLabel: "Quick add" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -118,8 +118,7 @@ function FoodPicker({ initialMeal, logDate, onSave, onClose, online, recents, fa
             <div
               role="tablist"
               aria-label="Add food"
-              style={{ gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))` }}
-              className="grid gap-1 p-1 bg-gray-100 rounded-lg"
+              className="flex gap-1 overflow-x-auto whitespace-nowrap p-1 bg-stone-100 rounded-lg"
             >
               {TABS.map((t) => (
                 <button
@@ -127,11 +126,14 @@ function FoodPicker({ initialMeal, logDate, onSave, onClose, online, recents, fa
                   type="button"
                   role="tab"
                   id={`add-tab-${t.id}`}
+                  aria-label={t.ariaLabel}
                   aria-selected={tab === t.id}
                   aria-controls={`add-panel-${t.id}`}
                   onClick={() => setChosenTab(t.id)}
-                  className={`min-h-[40px] rounded-md text-xs sm:text-sm font-medium px-0.5 ${
-                    tab === t.id ? "bg-white text-gray-900 shadow-sm" : "text-gray-600"
+                  className={`flex-1 min-w-[3.5rem] min-h-[40px] rounded-md text-xs sm:text-sm font-medium px-2.5 transition-colors ${
+                    tab === t.id
+                      ? "bg-white text-stone-900 shadow-sm"
+                      : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
                   {t.label}

@@ -99,12 +99,12 @@ export default function IngredientPicker({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => (open ? closePicker(false) : openPicker())}
-        className="w-full flex items-center justify-between gap-2 px-2 py-1.5 border border-gray-300 rounded-lg text-sm text-left bg-white hover:bg-gray-50"
+        className="w-full flex items-center justify-between gap-2 px-2 py-1.5 border border-stone-300 rounded-lg text-sm text-left bg-white hover:bg-stone-50"
       >
-        <span className={`truncate ${selected ? "text-gray-900" : "text-gray-400"}`}>
+        <span className={`truncate ${selected ? "text-stone-900" : "text-stone-500"}`}>
           {selected ? `${selected.name}${selected.brand ? ` (${selected.brand})` : ""}` : "Select ingredient…"}
         </span>
-        <ChevronDown className="w-4 h-4 text-gray-400 shrink-0" />
+        <ChevronDown className="w-4 h-4 text-stone-500 shrink-0" />
       </button>
       {open && (
         <div
@@ -132,8 +132,8 @@ export default function IngredientPicker({
                   tabIndex={-1}
                   onClick={() => choose(null)}
                   onMouseEnter={() => setActive(0)}
-                  className={`w-full text-left px-3 py-1.5 text-sm text-gray-500 hover:bg-gray-50 ${
-                    active === 0 ? "bg-gray-100" : ""
+                  className={`w-full text-left px-3 py-1.5 text-sm text-stone-500 hover:bg-stone-50 ${
+                    active === 0 ? "bg-stone-100" : ""
                   }`}
                 >
                   Clear selection
@@ -154,16 +154,16 @@ export default function IngredientPicker({
                     }`}
                   >
                     {i.name}
-                    {i.brand && <span className="text-gray-400"> ({i.brand})</span>}
-                    <span className="text-gray-400 text-xs"> · {i.unit}</span>
+                    {i.brand && <span className="text-stone-500"> ({i.brand})</span>}
+                    <span className="text-stone-500 text-xs"> · {i.unit}</span>
                   </button>
                 </li>
               );
             })}
-            {list.length === 0 && <li className="px-3 py-2 text-sm text-gray-400">No matches</li>}
+            {list.length === 0 && <li className="px-3 py-2 text-sm text-stone-500">No matches</li>}
           </ul>
           {total > PICKER_LIMIT && (
-            <p className="px-3 py-1.5 text-xs text-gray-500 border-t">
+            <p className="px-3 py-1.5 text-xs text-stone-500 border-t">
               Showing {PICKER_LIMIT} of {total} — refine search
             </p>
           )}

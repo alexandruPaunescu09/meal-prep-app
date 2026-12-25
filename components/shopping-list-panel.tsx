@@ -22,7 +22,7 @@ type FullEntry = MealPlanEntry & {
 };
 
 const BTN =
-  "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors";
+  "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 text-stone-700 rounded-lg hover:bg-stone-200 transition-colors";
 
 /**
  * Shopping list with "have it" check-offs (persisted per week), Copy, Print,
@@ -171,7 +171,7 @@ export default function ShoppingListPanel({
 
   return (
     <div>
-      <p className="text-xs text-gray-500 bg-gray-50 border rounded-lg px-3 py-2 mb-3">
+      <p className="text-xs text-stone-500 bg-stone-50 border rounded-lg px-3 py-2 mb-3">
         Tick <strong>Have it</strong> for items already in stock. They are left
         out of Copy, Print and the &ldquo;still to buy&rdquo; total, and the
         ticks are shared by every plan in this week.
@@ -218,20 +218,20 @@ export default function ShoppingListPanel({
 
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-5 h-5 text-gray-400 animate-spin" />
+          <Loader2 className="w-5 h-5 text-stone-500 animate-spin" />
         </div>
       ) : !hasAnything ? (
-        <p className="text-sm text-gray-400 text-center py-8">{emptyMessage}</p>
+        <p className="text-sm text-stone-500 text-center py-8">{emptyMessage}</p>
       ) : (
         <div className="space-y-5">
           {groups.length > 0 && visibleGroups.length === 0 && (
-            <p className="text-sm text-gray-400 text-center py-4">
+            <p className="text-sm text-stone-500 text-center py-4">
               Everything is checked. Nothing left to buy.
             </p>
           )}
           {visibleGroups.map((group) => (
             <div key={group.category}>
-              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+              <h3 className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-2">
                 {group.label}
               </h3>
               <div className="space-y-1">
@@ -240,25 +240,25 @@ export default function ShoppingListPanel({
                   return (
                     <label
                       key={item.ingredientId}
-                      className={`flex items-center gap-2 py-2 px-3 bg-gray-50 rounded-lg cursor-pointer ${checked ? "opacity-50" : ""}`}
+                      className={`flex items-center gap-2 py-2 px-3 bg-stone-50 rounded-lg cursor-pointer ${checked ? "opacity-50" : ""}`}
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleItem(item.ingredientId)}
                         aria-label={`Have it: ${item.name}`}
-                        className="w-4 h-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 shrink-0"
+                        className="w-4 h-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 shrink-0"
                       />
                       <span
-                        className={`text-sm font-medium text-gray-900 flex-1 ${checked ? "line-through" : ""}`}
+                        className={`text-sm font-medium text-stone-900 flex-1 ${checked ? "line-through" : ""}`}
                       >
                         {item.name}
-                        <span className="ml-2 text-xs font-normal text-gray-400">
+                        <span className="ml-2 text-xs font-normal text-stone-500">
                           {checked ? "Have it" : ""}
                         </span>
                       </span>
                       <div className="flex items-center gap-3 text-sm">
-                        <span className="text-gray-600">
+                        <span className="text-stone-600">
                           {item.totalQuantity % 1 === 0
                             ? item.totalQuantity
                             : item.totalQuantity.toFixed(1)}
@@ -276,7 +276,7 @@ export default function ShoppingListPanel({
                   );
                 })}
               </div>
-              <p className="text-xs text-gray-400 text-right mt-1">
+              <p className="text-xs text-stone-500 text-right mt-1">
                 Subtotal: {formatCost(group.subtotal, group.unpricedCount)}
               </p>
             </div>
@@ -289,15 +289,15 @@ export default function ShoppingListPanel({
                 onClick={() => setPantryOpen((v) => !v)}
                 aria-expanded={pantryOpen}
                 aria-controls="pantry-check-list"
-                className="w-full flex items-center gap-2 text-left rounded-lg border border-dashed px-3 py-2 hover:bg-gray-50"
+                className="w-full flex items-center gap-2 text-left rounded-lg border border-dashed px-3 py-2 hover:bg-stone-50"
               >
                 {pantryOpen ? (
-                  <ChevronDown className="w-4 h-4 text-gray-500 shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-stone-500 shrink-0" />
                 ) : (
-                  <ChevronRight className="w-4 h-4 text-gray-500 shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-stone-500 shrink-0" />
                 )}
                 <span className="flex-1 min-w-0">
-                  <span className="block text-xs font-semibold text-gray-600 uppercase tracking-wide">
+                  <span className="block text-xs font-semibold text-stone-600 uppercase tracking-wide">
                     Pantry check &middot; {pantryItems.length} item
                     {pantryItems.length !== 1 ? "s" : ""}
                     {pantryChecked > 0 && (
@@ -306,7 +306,7 @@ export default function ShoppingListPanel({
                       </span>
                     )}
                   </span>
-                  <span className="block text-xs text-gray-500">
+                  <span className="block text-xs text-stone-500">
                     {pantry.subtotal === 0 && pantry.unpricedCount === 0
                       ? "No cost"
                       : `${pantry.unpricedCount === 0 ? "~" : ""}${formatCost(pantry.subtotal, pantry.unpricedCount)}`}
@@ -321,24 +321,24 @@ export default function ShoppingListPanel({
                     return (
                       <label
                         key={item.ingredientId}
-                        className={`flex items-center gap-2 py-2 px-3 bg-gray-50 rounded-lg cursor-pointer ${checked ? "opacity-50" : ""}`}
+                        className={`flex items-center gap-2 py-2 px-3 bg-stone-50 rounded-lg cursor-pointer ${checked ? "opacity-50" : ""}`}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleItem(item.ingredientId)}
                           aria-label={`Have it: ${item.name}`}
-                          className="w-4 h-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 shrink-0"
+                          className="w-4 h-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 shrink-0"
                         />
                         <span
-                          className={`text-sm font-medium text-gray-900 flex-1 ${checked ? "line-through" : ""}`}
+                          className={`text-sm font-medium text-stone-900 flex-1 ${checked ? "line-through" : ""}`}
                         >
                           {item.name}
-                          <span className="ml-2 text-xs font-normal text-gray-400">
+                          <span className="ml-2 text-xs font-normal text-stone-500">
                             {checked ? "Have it" : ""}
                           </span>
                         </span>
-                        <span className="text-sm text-gray-600">
+                        <span className="text-sm text-stone-600">
                           {item.toTasteOnly ? "to taste" : shoppingItemQuantityText(item)}
                         </span>
                       </label>
@@ -354,7 +354,7 @@ export default function ShoppingListPanel({
       {!loading && groups.length > 0 && (
         <div className="sticky bottom-0 bg-white border-t mt-4 pt-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-gray-700">
+            <span className="text-sm font-semibold text-stone-700">
               {checkedBuyCount > 0 ? "Still to buy" : "Total Estimated Cost"}
             </span>
             <span className={`font-bold text-emerald-700 ${toBuyUnpriced > 0 ? "text-sm" : "text-lg"}`}>
@@ -362,7 +362,7 @@ export default function ShoppingListPanel({
             </span>
           </div>
           {checkedBuyCount > 0 && (
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-stone-500 mt-1">
               Full list {formatCost(totalCost, unpricedCount)} · {checkedBuyCount} item
               {checkedBuyCount !== 1 ? "s" : ""} marked &ldquo;Have it&rdquo;
             </p>

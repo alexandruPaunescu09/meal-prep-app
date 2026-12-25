@@ -80,7 +80,7 @@ export default function FoodMergeModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="px-4 py-2 text-sm text-stone-700 border border-stone-300 rounded-lg hover:bg-stone-50"
           >
             Cancel
           </button>
@@ -88,7 +88,7 @@ export default function FoodMergeModal({
             type="button"
             disabled={!target || busy}
             onClick={() => void merge()}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 disabled:opacity-50"
           >
             {busy && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
             Merge into selected
@@ -97,25 +97,25 @@ export default function FoodMergeModal({
       }
     >
       <div className="relative mb-3">
-        <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+        <Search className="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
         <input
           type="search"
           aria-label="Search foods to keep"
           placeholder="Search by name, brand or barcode"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
+          className="w-full pl-9 pr-3 py-2 border border-stone-300 rounded-lg text-sm text-stone-900 bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
         />
       </div>
       {matches.length === 0 ? (
-        <p className="text-sm text-gray-500 py-4 text-center">
+        <p className="text-sm text-stone-500 py-4 text-center">
           No other active foods match. Verify the food you want to keep first.
         </p>
       ) : (
         <ul role="radiogroup" aria-label="Food to keep" className="divide-y border rounded-lg max-h-72 overflow-y-auto">
           {matches.map((c) => (
             <li key={c.id}>
-              <label className="flex items-start gap-3 px-3 py-2.5 cursor-pointer hover:bg-gray-50">
+              <label className="flex items-start gap-3 px-3 py-2.5 cursor-pointer hover:bg-stone-50">
                 <input
                   type="radio"
                   name="merge-target"
@@ -124,9 +124,9 @@ export default function FoodMergeModal({
                   onChange={() => setTarget(c)}
                 />
                 <span className="text-sm">
-                  <span className="font-medium text-gray-900">{c.name}</span>
-                  {c.brand && <span className="text-gray-500"> · {c.brand}</span>}
-                  <span className="block text-xs text-gray-500">
+                  <span className="font-medium text-stone-900">{c.name}</span>
+                  {c.brand && <span className="text-stone-500"> · {c.brand}</span>}
+                  <span className="block text-xs text-stone-500">
                     {c.status} · {c.barcode ?? "no barcode"} · {c.calories ?? "?"} kcal/100{c.unit} ·{" "}
                     {c.usage_count} logged
                   </span>

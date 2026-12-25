@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckCheck } from "lucide-react";
+import { CheckCheck, Plus } from "lucide-react";
 import {
   FoodLogEntry,
   MealEntryStatus,
@@ -27,6 +27,8 @@ import CopyMealSheet from "@/components/portal/copy-meal-sheet";
 import NutritionSheet from "@/components/portal/nutrition-sheet";
 import { coverage as coverageOf, entryTotals } from "@/lib/calculations/nutrition-details";
 import { useToast } from "@/components/ui/toast";
+import { navigateDayWithTransition } from "@/components/portal/day-transition";
+import { MEAL_SECTION_LABEL } from "@/components/portal/diary-section";
 import { addDaysLocal, parseLocalDate, sortByMealType } from "@/lib/portal/entry-helpers";
 import { useMealStatus } from "@/lib/portal/use-meal-status";
 import { useDiaryLog } from "@/lib/portal/use-diary-log";
@@ -304,8 +306,11 @@ export default function TodayClient({
   }, [mealDates, selectedDate]);
 
   function goTo(d: string) {
+    const direction = d >= (pendingDate ?? selectedDate) ? "day-forward" : "day-backward";
     setPendingDate(d);
-    router.push(`/portal?date=${d}`);
+    navigateDayWithTransition(direction, () => {
+      router.push(`/portal?date=${d}`);
+    });
   }
 
   // Horizontal swipe on the diary changes the day.
@@ -344,135 +349,161 @@ export default function TodayClient({
         onPendingChange={setPendingDate}
       />
 
-      <section>
-        <h1 className="text-2xl font-bold text-gray-900">{heading}</h1>
-        <p className="text-sm text-gray-600 mt-1">
-          {dayKind && <span className="text-emerald-700 font-medium">{dayKind}</span>}
-          {dayKind && (cards.length > 0 || planName) ? " · " : null}
-          {cards.length > 0 && !isFuture && (
+      <div
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        style={{ viewTransitionName: "portal-day" }}
+        className="space-y-4 lg:grid lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-6 lg:space-y-0 lg:items-start"
+      >
+        <div className="space-y-4 lg:sticky lg:top-[calc(4rem+env(safe-area-inset-top))]">
+          <section>
+            <h1 className="text-2xl font-bold text-stone-900">{heading}</h1>
+            <p className="text-sm text-stone-600 mt-1 tabular-nums">
+              {dayKind && <span className="text-emerald-700 font-medium">{dayKind}</span>}
+              {dayKind && (cards.length > 0 || planName) ? " · " : null}
+              {cards.length > 0 && !isFuture && (
+                <>
+                  {loggedCount} of {cards.length} plan meals logged
+                  {planName ? " · " : null}
+                </>
+              )}
+              {planName && <span className="text-stone-500">{planName}</span>}
+            </p>
+          </section>
+
+          {showSkeleton ? (
+            <div className="bg-stone-100 rounded-2xl border border-stone-200 h-44 animate-pulse" aria-hidden="true" />
+          ) : (
             <>
-              {loggedCount} of {cards.length} plan meals logged
-              {planName ? " · " : null}
+              <DiarySummary
+                eaten={diary.eaten}
+                projected={diary.projected}
+                targets={targets}
+                hasPendingPlan={diary.counts.planPending > 0}
+                isFuture={isFuture}
+                onOpenNutrition={() => setShowNutrition(true)}
+              />
+
+              {canLog && pendingCards.length > 0 && (
+                <div className="flex justify-end lg:justify-stretch">
+                  <button
+                    type="button"
+                    onClick={() => void markRemainingEaten()}
+                    className="inline-flex items-center justify-center gap-1.5 lg:w-full min-h-[38px] px-3.5 py-1.5 rounded-full lg:rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors"
+                  >
+                    <CheckCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                    Mark remaining eaten ({pendingCards.length})
+                  </button>
+                </div>
+              )}
             </>
           )}
-          {planName && <span className="text-gray-500">{planName}</span>}
-        </p>
-      </section>
-
-      {!hasPlans && (
-        <div className="bg-white rounded-2xl border p-4 space-y-2 text-sm text-gray-600">
-          <p className="text-gray-900 font-medium">Your meal plan is being prepared.</p>
-          <p>
-            As soon as it&apos;s ready, your meals for each day will show up here. You can already
-            log what you eat.
-          </p>
-          <div className="flex flex-wrap gap-2 pt-1">
-            <Link
-              href="/portal/profile"
-              className="inline-flex items-center px-4 py-2 min-h-[44px] bg-emerald-600 text-white rounded-lg text-sm font-medium"
-            >
-              Review my profile
-            </Link>
-            {contactEmail && (
-              <a
-                href={`mailto:${contactEmail}`}
-                className="inline-flex items-center px-4 py-2 min-h-[44px] border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50"
-              >
-                Contact us
-              </a>
-            )}
-          </div>
         </div>
-      )}
 
-      <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} className="space-y-4">
-        {showSkeleton ? (
-          <div className="space-y-3" aria-busy="true">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="bg-gray-100 rounded-2xl border border-gray-200 h-24 animate-pulse" />
-            ))}
-          </div>
-        ) : (
-          <>
-            <DiarySummary
-              eaten={diary.eaten}
-              projected={diary.projected}
-              targets={targets}
-              hasPendingPlan={diary.counts.planPending > 0}
-              isFuture={isFuture}
-              onOpenNutrition={() => setShowNutrition(true)}
-            />
-
-            {canLog && pendingCards.length > 0 && (
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => void markRemainingEaten()}
-                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-100"
+        <div className="space-y-4 min-w-0">
+          {!hasPlans && (
+            <div className="bg-white rounded-2xl border border-stone-200 p-4 space-y-2 text-sm text-stone-600">
+              <p className="text-stone-900 font-medium">Your meal plan is being prepared.</p>
+              <p>
+                As soon as it&apos;s ready, your meals for each day will show up here. You can already
+                log what you eat.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Link
+                  href="/portal/profile"
+                  className="inline-flex items-center px-4 py-2 min-h-[44px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-sm font-medium transition-colors"
                 >
-                  <CheckCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                  Mark remaining eaten ({pendingCards.length})
-                </button>
-              </div>
-            )}
-
-            {cards.length === 0 && (
-              <div className="bg-white rounded-2xl border p-4 text-center text-gray-600 text-sm space-y-3">
-                <p>
-                  {isFuture
-                    ? "No meals are scheduled for this day yet."
-                    : hasPlans
-                      ? "No plan meals for this day. Log what you ate below."
-                      : "Log what you ate below."}
-                </p>
-                {nearestWithMeals && (
-                  <Link
-                    href={`/portal?date=${nearestWithMeals}`}
-                    onClick={() => setPendingDate(nearestWithMeals)}
-                    className="inline-flex items-center px-4 py-2 min-h-[44px] bg-emerald-600 text-white rounded-lg font-medium"
+                  Review my profile
+                </Link>
+                {contactEmail && (
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className="inline-flex items-center px-4 py-2 min-h-[44px] border border-stone-300 text-stone-700 rounded-lg text-sm font-medium hover:bg-stone-50"
                   >
-                    Go to {formatShortDate(nearestWithMeals)}
-                  </Link>
+                    Contact us
+                  </a>
                 )}
               </div>
-            )}
+            </div>
+          )}
 
-            {sectionsToShow.map((m) => {
-              const sectionCards = cards.filter((c) => c.mealType === m);
-              const sectionLogs = dayLog.filter((l) => l.meal_type === m);
-              return (
-                <DiarySection
-                  key={m}
-                  mealType={m}
-                  eatenKcal={diary.byMeal[m].calories}
-                  canAdd={canLog}
-                  onAdd={setAddToMeal}
-                  onCopy={setCopyToMeal}
-                >
-                  {sectionCards.map((c) => (
-                    <MealCard
-                      key={c.entryId}
-                      meal={c}
-                      saving={saving.has(c.entryId)}
-                      onTap={() => setOpenEntryId(c.entryId)}
-                      onToggleEaten={canLog ? () => toggleEaten(c.entryId) : undefined}
-                      onChangeAmount={canLog ? () => setFactorEntryId(c.entryId) : undefined}
-                    />
-                  ))}
-                  <DiaryEntryList
-                    entries={sectionLogs}
-                    onSelect={canLog ? (e) => setEditEntryId(e.id) : undefined}
-                    isUnsynced={diaryLog.unsynced}
-                    isSaving={diaryLog.isSaving}
-                  />
-                  {sectionCards.length === 0 && sectionLogs.length === 0 && (
-                    <p className="text-sm text-gray-500 px-1">Nothing logged yet.</p>
+          {showSkeleton ? (
+            <div className="space-y-3" aria-busy="true">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="bg-stone-100 rounded-2xl border border-stone-200 h-24 animate-pulse" />
+              ))}
+            </div>
+          ) : (
+            <>
+              {cards.length === 0 && (
+                <div className="bg-white rounded-2xl border border-stone-200 p-4 text-center text-stone-600 text-sm space-y-3">
+                  <p>
+                    {isFuture
+                      ? "No meals are scheduled for this day yet."
+                      : hasPlans
+                        ? "No plan meals for this day. Log what you ate below."
+                        : "Log what you ate below."}
+                  </p>
+                  {nearestWithMeals && (
+                    <Link
+                      href={`/portal?date=${nearestWithMeals}`}
+                      onClick={() => setPendingDate(nearestWithMeals)}
+                      className="inline-flex items-center px-4 py-2 min-h-[44px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-medium transition-colors"
+                    >
+                      Go to {formatShortDate(nearestWithMeals)}
+                    </Link>
                   )}
-                </DiarySection>
-              );
-            })}
-          </>
-        )}
+                </div>
+              )}
+
+              {sectionsToShow.map((m) => {
+                const sectionCards = cards.filter((c) => c.mealType === m);
+                const sectionLogs = dayLog.filter((l) => l.meal_type === m);
+                const empty = sectionCards.length === 0 && sectionLogs.length === 0;
+                return (
+                  <DiarySection
+                    key={m}
+                    mealType={m}
+                    eatenKcal={diary.byMeal[m].calories}
+                    canAdd={canLog}
+                    onAdd={setAddToMeal}
+                    onCopy={setCopyToMeal}
+                  >
+                    {sectionCards.map((c) => (
+                      <MealCard
+                        key={c.entryId}
+                        meal={c}
+                        saving={saving.has(c.entryId)}
+                        onTap={() => setOpenEntryId(c.entryId)}
+                        onToggleEaten={canLog ? () => toggleEaten(c.entryId) : undefined}
+                        onChangeAmount={canLog ? () => setFactorEntryId(c.entryId) : undefined}
+                      />
+                    ))}
+                    <DiaryEntryList
+                      entries={sectionLogs}
+                      onSelect={canLog ? (e) => setEditEntryId(e.id) : undefined}
+                      isUnsynced={diaryLog.unsynced}
+                      isSaving={diaryLog.isSaving}
+                    />
+                    {empty &&
+                      (canLog ? (
+                        <button
+                          type="button"
+                          onClick={() => setAddToMeal(m)}
+                          className="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-stone-300 bg-white/70 px-4 py-2.5 text-sm font-medium text-emerald-700 hover:border-emerald-400 hover:bg-emerald-50/60 transition-colors"
+                        >
+                          <Plus className="w-4 h-4" aria-hidden="true" />
+                          Add to {MEAL_SECTION_LABEL[m]}
+                        </button>
+                      ) : (
+                        <p className="text-sm text-stone-500 px-1">Nothing logged yet.</p>
+                      ))}
+                  </DiarySection>
+                );
+              })}
+            </>
+          )}
+        </div>
       </div>
 
       {showNutrition && (

@@ -75,7 +75,7 @@ export default function RecentList({
   }
   if (recents.status === "loading") {
     return (
-      <p className="flex items-center gap-2 text-sm text-gray-500">
+      <p className="flex items-center gap-2 text-sm text-stone-500">
         <Loader2 className="w-4 h-4 animate-spin" />
         Loading recent foods…
       </p>
@@ -92,7 +92,7 @@ export default function RecentList({
     );
   }
   if (recents.items.length === 0) {
-    return <p className="text-sm text-gray-600">Foods you log will show up here for 30 days.</p>;
+    return <p className="text-sm text-stone-600">Foods you log will show up here for 30 days.</p>;
   }
   return (
     <PickList

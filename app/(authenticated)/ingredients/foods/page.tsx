@@ -58,7 +58,7 @@ export default async function FoodsPage({ searchParams }: { searchParams: Promis
     <div>
       <Link
         href="/ingredients"
-        className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800 mb-3"
+        className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-800 mb-3"
       >
         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         Ingredients

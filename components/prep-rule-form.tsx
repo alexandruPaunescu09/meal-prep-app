@@ -120,7 +120,7 @@ function IngredientCombobox({
           if (e.key === "ArrowDown") setOpen(true);
           nav.onKeyDown(e);
         }}
-        className={`w-full px-3 py-2 border rounded-lg text-gray-900 text-sm ${value ? "border-emerald-500" : ""}`}
+        className={`w-full px-3 py-2 border rounded-lg text-stone-900 text-sm ${value ? "border-emerald-500" : ""}`}
       />
       {open && (
         <ul
@@ -130,7 +130,7 @@ function IngredientCombobox({
           className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-lg border bg-white shadow-lg text-sm"
         >
           {matches.length === 0 ? (
-            <li className="px-3 py-2 text-gray-500">No ingredients match “{query}”</li>
+            <li className="px-3 py-2 text-stone-500">No ingredients match “{query}”</li>
           ) : (
             matches.map((ing, idx) => (
               <li
@@ -145,16 +145,16 @@ function IngredientCombobox({
                 }}
                 onMouseEnter={() => setActiveIndex(idx)}
                 className={`cursor-pointer px-3 py-2 ${
-                  idx === activeIndex ? "bg-emerald-50 text-emerald-800" : "text-gray-800"
+                  idx === activeIndex ? "bg-emerald-50 text-emerald-800" : "text-stone-800"
                 } ${ing.id === value ? "font-medium" : ""}`}
               >
                 {ing.name}
-                {ing.brand ? <span className="text-gray-400"> · {ing.brand}</span> : null}
+                {ing.brand ? <span className="text-stone-500"> · {ing.brand}</span> : null}
               </li>
             ))
           )}
           {ingredients.length > MAX_SUGGESTIONS && matches.length === MAX_SUGGESTIONS && (
-            <li className="px-3 py-2 text-xs text-gray-400">Keep typing to narrow the list</li>
+            <li className="px-3 py-2 text-xs text-stone-500">Keep typing to narrow the list</li>
           )}
         </ul>
       )}
@@ -242,10 +242,10 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
     onClose();
   }
 
-  const fieldClass = "w-full px-3 py-2 border rounded-lg text-gray-900 text-sm";
+  const fieldClass = "w-full px-3 py-2 border rounded-lg text-stone-900 text-sm";
   const toggleClass = (on: boolean) =>
     `flex-1 px-3 py-2 rounded-lg text-sm font-medium ${
-      on ? "bg-emerald-100 text-emerald-700 border-2 border-emerald-500" : "bg-gray-100 text-gray-600 border-2 border-transparent"
+      on ? "bg-emerald-100 text-emerald-700 border-2 border-emerald-500" : "bg-stone-100 text-stone-600 border-2 border-transparent"
     }`;
 
   return (
@@ -261,7 +261,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
           <button
             type="button"
             onClick={requestCancel}
-            className="px-4 py-2 rounded-lg border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="px-4 py-2 rounded-lg border border-stone-300 text-sm font-medium text-stone-700 hover:bg-stone-50"
           >
             Cancel
           </button>
@@ -269,7 +269,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
             type="submit"
             form="prep-rule-form"
             disabled={saving}
-            className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 disabled:opacity-50"
           >
             {saving ? "Saving…" : rule ? "Update rule" : "Add rule"}
           </button>
@@ -282,7 +282,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
         )}
 
         <div>
-          <span id="prep-rule-apply-label" className="block text-sm font-medium text-gray-700 mb-2">Apply to</span>
+          <span id="prep-rule-apply-label" className="block text-sm font-medium text-stone-700 mb-2">Apply to</span>
           <div className="flex gap-2" role="group" aria-labelledby="prep-rule-apply-label">
             <button
               type="button"
@@ -305,7 +305,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
 
         {form.mode === "category" ? (
           <div>
-            <label htmlFor="prep-rule-category" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="prep-rule-category" className="block text-sm font-medium text-stone-700 mb-1">
               Category
             </label>
             <select
@@ -325,7 +325,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
           </div>
         ) : (
           <div>
-            <label htmlFor="prep-rule-ingredient" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="prep-rule-ingredient" className="block text-sm font-medium text-stone-700 mb-1">
               Ingredient
             </label>
             <IngredientCombobox
@@ -340,7 +340,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
         )}
 
         <div>
-          <label htmlFor="prep-rule-type" className="block text-sm font-medium text-gray-700 mb-1">Prep type</label>
+          <label htmlFor="prep-rule-type" className="block text-sm font-medium text-stone-700 mb-1">Prep type</label>
           <select
             id="prep-rule-type"
             value={form.prep_type}
@@ -354,7 +354,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
         </div>
 
         <div>
-          <label htmlFor="prep-rule-days" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="prep-rule-days" className="block text-sm font-medium text-stone-700 mb-1">
             Days before cooking
           </label>
           <input
@@ -367,13 +367,13 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
             onChange={(e) => setForm({ ...form, advance_days: parseInt(e.target.value) || 0 })}
             className={fieldClass}
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-stone-500 mt-1">
             0 = prep on cooking day, 1 = prep the day before, etc.
           </p>
         </div>
 
         <div>
-          <label htmlFor="prep-rule-time" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="prep-rule-time" className="block text-sm font-medium text-stone-700 mb-1">
             Time estimate (minutes, optional)
           </label>
           <input
@@ -394,7 +394,7 @@ export default function PrepRuleForm({ rule, ingredients, categories, onClose }:
         </div>
 
         <div>
-          <label htmlFor="prep-rule-notes" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="prep-rule-notes" className="block text-sm font-medium text-stone-700 mb-1">
             Notes (optional)
           </label>
           <textarea

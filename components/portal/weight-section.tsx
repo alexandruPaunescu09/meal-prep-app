@@ -28,9 +28,9 @@ export default function WeightSection({ initialLogs, targetWeight, today }: Prop
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const sorted = useMemo(() => [...logs].sort((a, b) => a.log_date.localeCompare(b.log_date)), [logs]);
+  const sorted = useMemo(() => logs.toSorted((a, b) => a.log_date.localeCompare(b.log_date)), [logs]);
   const stats = useMemo(() => weightStats(logs, targetWeight), [logs, targetWeight]);
-  const recent = useMemo(() => [...sorted].reverse().slice(0, 10), [sorted]);
+  const recent = useMemo(() => sorted.toReversed().slice(0, 10), [sorted]);
   const editing = date !== today;
   const todayLog = logs.find((l) => l.log_date === today);
 
@@ -118,14 +118,14 @@ export default function WeightSection({ initialLogs, targetWeight, today }: Prop
   return (
     <section className="bg-white rounded-2xl border p-4 space-y-4" aria-labelledby="weight-heading">
       <div className="flex items-center gap-2">
-        <Scale className="w-4 h-4 text-gray-500" aria-hidden="true" />
-        <h2 id="weight-heading" className="text-sm font-semibold text-gray-900">
+        <Scale className="w-4 h-4 text-stone-500" aria-hidden="true" />
+        <h2 id="weight-heading" className="text-sm font-semibold text-stone-900">
           Weight
         </h2>
       </div>
 
       <form onSubmit={save} className="space-y-2" noValidate>
-        <label htmlFor="weight-input" className="block text-sm text-gray-700">
+        <label htmlFor="weight-input" className="block text-sm text-stone-700">
           {editing ? `Weight on ${formatDate(date)}` : todayLog ? "Update today's weight" : "Today's weight"}
         </label>
         <div className="flex gap-2">
@@ -139,14 +139,14 @@ export default function WeightSection({ initialLogs, targetWeight, today }: Prop
               placeholder={todayLog && !editing ? formatKg(todayLog.weight_kg) : "72,5"}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "weight-error" : undefined}
-              className="w-full min-h-[44px] pl-3 pr-10 border rounded-lg text-gray-900 text-base focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
+              className="w-full min-h-[44px] pl-3 pr-10 border rounded-lg text-stone-900 text-base focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-500 pointer-events-none">kg</span>
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-stone-500 pointer-events-none">kg</span>
           </div>
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[44px] px-4 bg-emerald-600 text-white rounded-lg text-sm font-medium disabled:opacity-60"
+            className="min-h-[44px] px-4 bg-emerald-700 text-white rounded-lg text-sm font-medium disabled:opacity-60"
           >
             {saving ? "Saving…" : editing || todayLog ? "Update" : "Save"}
           </button>
@@ -154,7 +154,7 @@ export default function WeightSection({ initialLogs, targetWeight, today }: Prop
             <button
               type="button"
               onClick={cancelEdit}
-              className="min-h-[44px] px-3 border rounded-lg text-sm text-gray-700"
+              className="min-h-[44px] px-3 border rounded-lg text-sm text-stone-700"
             >
               Cancel
             </button>
@@ -168,7 +168,7 @@ export default function WeightSection({ initialLogs, targetWeight, today }: Prop
       </form>
 
       {logs.length === 0 ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-stone-500">
           Log your weight to start your chart
           {targetWeight != null ? ` toward your ${formatKg(targetWeight)} kg goal` : ""}.
         </p>
@@ -195,12 +195,12 @@ export default function WeightSection({ initialLogs, targetWeight, today }: Prop
           <WeightChart logs={sorted} target={targetWeight} summary={summary} />
 
           <div>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Recent logs</h3>
+            <h3 className="text-xs font-semibold text-stone-500 uppercase tracking-wide mb-1">Recent logs</h3>
             <ul className="divide-y">
               {recent.map((l) => (
                 <li key={l.log_date} className="flex items-center gap-2 py-1">
-                  <span className="flex-1 text-sm text-gray-700">{formatShortDate(l.log_date)}</span>
-                  <span className="text-sm font-medium text-gray-900">{formatKg(l.weight_kg)} kg</span>
+                  <span className="flex-1 text-sm text-stone-700">{formatShortDate(l.log_date)}</span>
+                  <span className="text-sm font-medium text-stone-900">{formatKg(l.weight_kg)} kg</span>
                   <IconButton label={`Edit weight for ${formatShortDate(l.log_date)}`} onClick={() => startEdit(l)}>
                     <Pencil size={16} aria-hidden="true" />
                   </IconButton>
@@ -223,9 +223,9 @@ export default function WeightSection({ initialLogs, targetWeight, today }: Prop
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-gray-50 px-2 py-2">
-      <dt className="text-[11px] text-gray-500">{label}</dt>
-      <dd className="text-sm font-semibold text-gray-900 mt-0.5">{value}</dd>
+    <div className="rounded-xl bg-stone-50 px-2 py-2">
+      <dt className="text-xs text-stone-500">{label}</dt>
+      <dd className="text-sm font-semibold text-stone-900 mt-0.5">{value}</dd>
     </div>
   );
 }

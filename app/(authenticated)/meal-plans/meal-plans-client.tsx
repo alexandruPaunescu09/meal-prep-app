@@ -37,7 +37,7 @@ type MealPlanWithClient = MealPlan & {
 };
 
 const INPUT =
-  "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
+  "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
 
 function entryCount(p: MealPlanWithClient): number | null {
   const c = p.entries?.[0]?.count;
@@ -135,8 +135,8 @@ export default function MealPlansClient({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Meal Plans</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-stone-900">Meal Plans</h1>
+          <p className="text-sm text-stone-500 mt-1">
             {filtered.length} plan{filtered.length !== 1 ? "s" : ""}
             {filtered.length !== mealPlans.length &&
               ` (of ${mealPlans.length})`}
@@ -147,14 +147,14 @@ export default function MealPlansClient({
             <>
               <button
                 onClick={() => setShowWeekly(true)}
-                className="flex items-center gap-2 px-4 py-2 bg-white border text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+                className="flex items-center gap-2 px-4 py-2 bg-white border text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
               >
                 <ShoppingCart className="w-4 h-4" />
                 Weekly Shopping
               </button>
               <button
                 onClick={() => setShowCooking(true)}
-                className="flex items-center gap-2 px-4 py-2 bg-white border text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+                className="flex items-center gap-2 px-4 py-2 bg-white border text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
               >
                 <ChefHat className="w-4 h-4" />
                 Weekly Cooking
@@ -178,12 +178,12 @@ export default function MealPlansClient({
 
       {mealPlans.length > 0 && (
         <div className="flex flex-wrap items-center gap-3 mb-5">
-          <label className="flex items-center gap-2 text-sm text-gray-600">
+          <label className="flex items-center gap-2 text-sm text-stone-600">
             Client
             <select
               value={clientFilter}
               onChange={(e) => setClientFilter(e.target.value)}
-              className="px-3 py-1.5 border rounded-lg text-gray-900 bg-white text-sm focus:ring-2 focus:ring-emerald-500 outline-none"
+              className="px-3 py-1.5 border rounded-lg text-stone-900 bg-white text-sm focus:ring-2 focus:ring-emerald-500 outline-none"
             >
               <option value="">All clients</option>
               {clients.map((c) => (
@@ -208,7 +208,7 @@ export default function MealPlansClient({
 
       {mealPlans.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border">
-          <p className="text-gray-500">No meal plans yet.</p>
+          <p className="text-stone-500">No meal plans yet.</p>
           <button
             onClick={() => setShowForm(true)}
             className="mt-3 text-sm text-emerald-600 hover:text-emerald-700 font-medium"
@@ -218,7 +218,7 @@ export default function MealPlansClient({
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border">
-          <p className="text-gray-500">No plans match these filters.</p>
+          <p className="text-stone-500">No plans match these filters.</p>
           <button
             onClick={() => {
               setClientFilter("");
@@ -233,10 +233,10 @@ export default function MealPlansClient({
         <div className="space-y-8">
           {groups.map((g) => (
             <section key={g.week} aria-label={`Week ${formatWeekRange(g.week)}`}>
-              <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-700 mb-3">
-                <Calendar className="w-4 h-4 text-gray-400" />
+              <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-stone-700 mb-3">
+                <Calendar className="w-4 h-4 text-stone-500" />
                 {formatWeekRange(g.week)}
-                <span className="font-normal text-gray-500">
+                <span className="font-normal text-stone-500">
                   · {g.plans.length} plan{g.plans.length !== 1 ? "s" : ""}
                 </span>
                 {g.isCurrent && (
@@ -262,11 +262,11 @@ export default function MealPlansClient({
                         href={`/meal-plans/${plan.id}`}
                         className="block p-4 pr-12 rounded-xl outline-none"
                       >
-                        <h3 className="font-semibold text-gray-900">
+                        <h3 className="font-semibold text-stone-900">
                           {plan.name}
                         </h3>
                         {plan.client && (
-                          <p className="text-sm text-gray-600 mt-1">
+                          <p className="text-sm text-stone-600 mt-1">
                             {plan.client.name}
                           </p>
                         )}
@@ -277,11 +277,11 @@ export default function MealPlansClient({
                               Empty
                             </span>
                           ) : n != null ? (
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
                               {n} {n === 1 ? "entry" : "entries"}
                             </span>
                           ) : null}
-                          <span className="text-xs text-gray-400">
+                          <span className="text-xs text-stone-500">
                             Markup {plan.markup_multiplier}×
                           </span>
                         </div>
@@ -404,7 +404,7 @@ function CloneWeekModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="flex-1 py-2 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -412,7 +412,7 @@ function CloneWeekModal({
             type="submit"
             form="clone-week-form"
             disabled={saving}
-            className="flex-1 py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="flex-1 py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             {saving ? "Copying..." : "Copy plans"}
           </button>
@@ -421,7 +421,7 @@ function CloneWeekModal({
     >
       <form id="clone-week-form" onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="cw-source" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="cw-source" className="block text-sm font-medium text-stone-700 mb-1">
             Copy from
           </label>
           <select
@@ -438,7 +438,7 @@ function CloneWeekModal({
           </select>
         </div>
         <div>
-          <label htmlFor="cw-target" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="cw-target" className="block text-sm font-medium text-stone-700 mb-1">
             Copy to (Monday)
           </label>
           <input
@@ -449,7 +449,7 @@ function CloneWeekModal({
             className={INPUT}
           />
           {target && isMonday(target) && (
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-stone-500 mt-1">
               {formatWeekRange(target)}
             </p>
           )}
@@ -536,7 +536,7 @@ function NewPlanForm({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="flex-1 py-2 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -544,7 +544,7 @@ function NewPlanForm({
             type="submit"
             form="new-plan-form"
             disabled={saving}
-            className="flex-1 py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="flex-1 py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             {saving ? "Creating..." : "Create Plan"}
           </button>
@@ -553,7 +553,7 @@ function NewPlanForm({
     >
       <form id="new-plan-form" onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="np-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="np-name" className="block text-sm font-medium text-stone-700 mb-1">
             Plan Name *
           </label>
           <input
@@ -571,7 +571,7 @@ function NewPlanForm({
           />
         </div>
         <div>
-          <label htmlFor="np-client" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="np-client" className="block text-sm font-medium text-stone-700 mb-1">
             Client
           </label>
           <select
@@ -589,7 +589,7 @@ function NewPlanForm({
           </select>
         </div>
         <div>
-          <label htmlFor="np-week" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="np-week" className="block text-sm font-medium text-stone-700 mb-1">
             Week Start (Monday)
           </label>
           <input
@@ -606,7 +606,7 @@ function NewPlanForm({
           )}
         </div>
         <div>
-          <label htmlFor="np-markup" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="np-markup" className="block text-sm font-medium text-stone-700 mb-1">
             Markup Multiplier
           </label>
           <input
@@ -623,7 +623,7 @@ function NewPlanForm({
             }
             className={INPUT}
           />
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-stone-500 mt-1">
             Selling price = ingredient cost × multiplier
           </p>
         </div>

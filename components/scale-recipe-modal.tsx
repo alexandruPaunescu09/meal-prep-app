@@ -29,7 +29,7 @@ const kcalText = (n: number) => formatNumber(Math.round(n), 0);
 const gramsText = (n: number) => formatNumber(Math.round(n * 10) / 10, 1);
 
 const inputCls =
-  "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-base md:text-sm";
+  "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-base md:text-sm";
 
 export default function ScaleRecipeModal({ open, onClose, lines, portions, onApply }: ScaleRecipeModalProps) {
   const [mode, setMode] = useState<"kcal" | "client">("kcal");
@@ -104,7 +104,7 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
           <button
             type="button"
             onClick={onClose}
-            className="py-2 px-4 border rounded-lg text-gray-700 hover:bg-gray-50 text-sm"
+            className="py-2 px-4 border rounded-lg text-stone-700 hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -112,7 +112,7 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
             type="button"
             onClick={apply}
             disabled={!result?.ok || changes === 0}
-            className="py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Apply
           </button>
@@ -134,7 +134,7 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
                 type="button"
                 aria-pressed={mode === m}
                 onClick={() => setMode(m)}
-                className={`px-4 py-2 ${mode === m ? "bg-emerald-600 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                className={`px-4 py-2 ${mode === m ? "bg-emerald-700 text-white" : "bg-white text-stone-700 hover:bg-stone-50"}`}
               >
                 {label}
               </button>
@@ -144,7 +144,7 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
 
         {mode === "kcal" ? (
           <div>
-            <label htmlFor="scale-kcal" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="scale-kcal" className="block text-sm font-medium text-stone-700 mb-1">
               Calories per portion (kcal)
             </label>
             <input
@@ -160,7 +160,7 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
-              <label htmlFor="scale-client" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="scale-client" className="block text-sm font-medium text-stone-700 mb-1">
                 Client
               </label>
               <select
@@ -179,7 +179,7 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
               </select>
             </div>
             <div>
-              <label htmlFor="scale-meals" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="scale-meals" className="block text-sm font-medium text-stone-700 mb-1">
                 Meals per day
               </label>
               <input
@@ -193,12 +193,12 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
             </div>
             {loadError && <p className="sm:col-span-3 text-xs text-red-600">{loadError}</p>}
             {client && daily != null && (
-              <p className="sm:col-span-3 text-sm text-gray-600">
+              <p className="sm:col-span-3 text-sm text-stone-600">
                 Daily target {kcalText(daily)} kcal
                 {perMeal != null && (
                   <>
                     {" "}
-                    ÷ {formatNumber(meals ?? 0, 0)} = <strong className="text-gray-900">{kcalText(perMeal)} kcal per meal</strong>
+                    ÷ {formatNumber(meals ?? 0, 0)} = <strong className="text-stone-900">{kcalText(perMeal)} kcal per meal</strong>
                   </>
                 )}
               </p>
@@ -223,18 +223,18 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
                   ["Fat", gramsText(result.before.fat), gramsText(result.after.fat), "g"],
                 ] as const
               ).map(([label, b, a, unit]) => (
-                <div key={label} className="bg-gray-50 rounded-lg p-2">
-                  <p className="text-xs text-gray-500">{label}</p>
-                  <p className="text-xs text-gray-500">
+                <div key={label} className="bg-stone-50 rounded-lg p-2">
+                  <p className="text-xs text-stone-500">{label}</p>
+                  <p className="text-xs text-stone-500">
                     {b} {unit}
                   </p>
-                  <p className="text-sm font-bold text-gray-900">
-                    {a} <span className="text-xs font-normal text-gray-500">{unit}</span>
+                  <p className="text-sm font-bold text-stone-900">
+                    {a} <span className="text-xs font-normal text-stone-500">{unit}</span>
                   </p>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-stone-600">
               Per portion, before then after. Scaled by {formatNumber(result.factor, 2)}x; after rounding:{" "}
               {kcalText(result.after.calories)} kcal
               {Math.round(result.drift) !== 0 &&
@@ -253,7 +253,7 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
             <div className="border rounded-lg overflow-hidden">
               <table className="w-full text-sm">
                 <caption className="sr-only">Quantities before and after scaling</caption>
-                <thead className="bg-gray-50 text-xs text-gray-500">
+                <thead className="bg-stone-50 text-xs text-stone-500">
                   <tr>
                     <th scope="col" className="text-left px-3 py-2 font-medium">
                       Ingredient
@@ -275,19 +275,19 @@ export default function ScaleRecipeModal({ open, onClose, lines, portions, onApp
                       group.rows.length > 0 && (
                         <Fragment key={group.title ?? "main"}>
                           {group.title && (
-                            <tr className="bg-gray-50">
-                              <th scope="rowgroup" colSpan={3} className="text-left px-3 py-1.5 text-xs font-semibold text-gray-600">
+                            <tr className="bg-stone-50">
+                              <th scope="rowgroup" colSpan={3} className="text-left px-3 py-1.5 text-xs font-semibold text-stone-600">
                                 {group.title}
                               </th>
                             </tr>
                           )}
                           {group.rows.map((l) => (
                             <tr key={l.key}>
-                              <td className="px-3 py-2 text-gray-900 break-words">{l.ingredient.name}</td>
-                              <td className="px-3 py-2 text-right text-gray-500 whitespace-nowrap">
+                              <td className="px-3 py-2 text-stone-900 break-words">{l.ingredient.name}</td>
+                              <td className="px-3 py-2 text-right text-stone-500 whitespace-nowrap">
                                 {qtyText(l.before)} {l.unit}
                               </td>
-                              <td className="px-3 py-2 text-right font-medium text-gray-900 whitespace-nowrap">
+                              <td className="px-3 py-2 text-right font-medium text-stone-900 whitespace-nowrap">
                                 {qtyText(l.after)} {l.unit}
                               </td>
                             </tr>

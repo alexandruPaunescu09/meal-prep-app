@@ -12,8 +12,8 @@ export interface IconButtonProps
 }
 
 const TONE = {
-  default: "text-gray-500 hover:bg-gray-100 hover:text-gray-800",
-  danger: "text-gray-500 hover:bg-red-50 hover:text-red-600",
+  default: "text-stone-500 hover:bg-stone-100 hover:text-stone-800",
+  danger: "text-stone-500 hover:bg-red-50 hover:text-red-600",
   primary: "text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700",
 };
 

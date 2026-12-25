@@ -74,23 +74,23 @@ export function FoodRow({
       aria-selected={active}
       onClick={() => onPick(item)}
       className={`flex items-center gap-3 px-4 py-3 min-h-[56px] cursor-pointer ${
-        active ? "bg-emerald-50" : "hover:bg-gray-50"
+        active ? "bg-emerald-50" : "hover:bg-stone-50"
       }`}
       data-testid={`food-row-${index}`}
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium text-gray-900 truncate">
+        <span className="block text-sm font-medium text-stone-900 truncate">
           {item.name}
           {item.kind === "recipe" && (
-            <span className="ml-2 text-[11px] font-normal text-gray-500">Recipe</span>
+            <span className="ml-2 text-xs font-normal text-stone-500">Recipe</span>
           )}
         </span>
-        <span className="block text-xs text-gray-500 truncate">
+        <span className="block text-xs text-stone-500 truncate">
           {[item.brand, detail, describeKcal(item)].filter(Boolean).join(" · ")}
         </span>
       </span>
       {!item.verified && (
-        <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">
+        <span className="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">
           Unverified
         </span>
       )}
@@ -163,7 +163,7 @@ export default function FoodSearch({
       <div className="relative">
         <Search
           aria-hidden
-          className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
+          className="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2"
         />
         <input
           type="search"
@@ -178,7 +178,7 @@ export default function FoodSearch({
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={nav.onKeyDown}
           placeholder="Search foods, ingredients, your meals"
-          className="w-full min-h-[44px] pl-9 pr-3 rounded-lg border border-gray-300 bg-white text-base md:text-sm text-gray-900"
+          className="w-full min-h-[44px] pl-9 pr-3 rounded-lg border border-stone-300 bg-white text-base md:text-sm text-stone-900"
         />
       </div>
 
@@ -188,7 +188,7 @@ export default function FoodSearch({
           Search needs a connection. You can still use Quick add offline.
         </p>
       ) : !ready ? (
-        <p className="text-sm text-gray-500">Type at least {MIN_CHARS} letters to search.</p>
+        <p className="text-sm text-stone-500">Type at least {MIN_CHARS} letters to search.</p>
       ) : status === "error" ? (
         <p className="text-sm text-red-700">
           Search failed.{" "}
@@ -197,12 +197,12 @@ export default function FoodSearch({
           </button>
         </p>
       ) : status === "loading" || status === "idle" ? (
-        <p className="flex items-center gap-2 text-sm text-gray-500">
+        <p className="flex items-center gap-2 text-sm text-stone-500">
           <Loader2 className="w-4 h-4 animate-spin" />
           Searching…
         </p>
       ) : shown.length === 0 ? (
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-stone-600">
           Nothing found for “{q}”. Try another word, or use Quick add.
         </p>
       ) : (
@@ -211,7 +211,7 @@ export default function FoodSearch({
           ref={listRef}
           role="listbox"
           aria-label="Search results"
-          className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white max-h-[45vh] overflow-y-auto overscroll-contain"
+          className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white max-h-[45vh] overflow-y-auto overscroll-contain"
         >
           {shown.map((item, i) => (
             <FoodRow
@@ -262,7 +262,7 @@ export function PickList({
       aria-label={label}
       aria-activedescendant={nav.activeId}
       onKeyDown={nav.onKeyDown}
-      className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white max-h-[45vh] overflow-y-auto overscroll-contain"
+      className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white max-h-[45vh] overflow-y-auto overscroll-contain"
     >
       {rows.map((r, i) => (
         <FoodRow

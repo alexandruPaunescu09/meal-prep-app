@@ -185,7 +185,7 @@ const round2 = (v: number | null): string =>
   v !== null ? String(Math.round(v * 100) / 100) : "";
 
 const INPUT =
-  "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
+  "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
 
 export default function IngredientForm({
   ingredient,
@@ -530,7 +530,7 @@ export default function IngredientForm({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+              className="px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
             >
               Cancel
             </button>
@@ -538,7 +538,7 @@ export default function IngredientForm({
               type="submit"
               form={FORM_ID}
               disabled={saving}
-              className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+              className="px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
             >
               {saving ? "Saving..." : ingredient ? "Update" : "Add ingredient"}
             </button>
@@ -548,7 +548,7 @@ export default function IngredientForm({
         <form id={FORM_ID} onSubmit={handleSubmit} noValidate className="space-y-5">
           {/* Name */}
           <div>
-            <label htmlFor="ing-name" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="ing-name" className="block text-sm font-medium text-stone-700 mb-1">
               Name *
             </label>
             <input
@@ -565,7 +565,7 @@ export default function IngredientForm({
           {/* Brand + Category */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="ing-brand" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="ing-brand" className="block text-sm font-medium text-stone-700 mb-1">
                 Brand
               </label>
               <input
@@ -577,7 +577,7 @@ export default function IngredientForm({
               />
             </div>
             <div>
-              <label htmlFor="ing-cat" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="ing-cat" className="block text-sm font-medium text-stone-700 mb-1">
                 Category
               </label>
               <select
@@ -600,16 +600,16 @@ export default function IngredientForm({
             </div>
           </div>
           <div>
-            <label className="flex items-center gap-2 text-sm text-gray-700">
+            <label className="flex items-center gap-2 text-sm text-stone-700">
               <input
                 type="checkbox"
                 checked={v.isSeasoning}
                 onChange={(e) => setV({ ...v, isSeasoning: e.target.checked, seasoningTouched: true })}
-                className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500"
               />
               Usually a seasoning
             </label>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-stone-500">
               New recipe lines start in the Seasonings list. You can still move a line either way.
             </p>
           </div>
@@ -618,7 +618,7 @@ export default function IngredientForm({
           <div>
             <div className="grid grid-cols-3 gap-3 sm:gap-4">
               <div>
-                <label htmlFor="ing-qty" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="ing-qty" className="block text-sm font-medium text-stone-700 mb-1">
                   Package qty *
                 </label>
                 <input
@@ -632,7 +632,7 @@ export default function IngredientForm({
                 />
               </div>
               <div>
-                <label htmlFor="ing-unit" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="ing-unit" className="block text-sm font-medium text-stone-700 mb-1">
                   Unit
                 </label>
                 <select
@@ -654,7 +654,7 @@ export default function IngredientForm({
                 </select>
               </div>
               <div>
-                <label htmlFor="ing-price" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="ing-price" className="block text-sm font-medium text-stone-700 mb-1">
                   Price (lei){v.pricePending ? "" : " *"}
                 </label>
                 <input
@@ -663,7 +663,7 @@ export default function IngredientForm({
                   inputMode="decimal"
                   value={v.pricePending ? "" : v.price}
                   onChange={(e) => setV({ ...v, price: e.target.value })}
-                  className={`${INPUT} disabled:bg-gray-100 disabled:text-gray-400`}
+                  className={`${INPUT} disabled:bg-stone-100 disabled:text-stone-400`}
                   disabled={v.pricePending}
                   placeholder={v.pricePending ? "Price pending" : undefined}
                   required={!v.pricePending}
@@ -672,7 +672,7 @@ export default function IngredientForm({
             </div>
             {v.unit === "buc" && (
               <div className="mt-3 max-w-xs">
-                <label htmlFor="ing-piece-weight" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="ing-piece-weight" className="block text-sm font-medium text-stone-700 mb-1">
                   Weight per piece (g)
                 </label>
                 <input
@@ -684,27 +684,27 @@ export default function IngredientForm({
                   className={`${INPUT} text-base md:text-sm`}
                   placeholder="e.g. 55"
                 />
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-stone-500">
                   Optional. Lets recipes count pieces in grams for nutrition. Assumes the values below are per 100 g.
                 </p>
               </div>
             )}
-            <label className="mt-2 flex items-center gap-2 text-sm text-gray-700">
+            <label className="mt-2 flex items-center gap-2 text-sm text-stone-700">
               <input
                 type="checkbox"
                 checked={v.pricePending}
                 onChange={(e) => setPricePending(e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                className="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500"
               />
               Price pending
-              <span className="text-xs text-gray-500">(the next receipt import sets it)</span>
+              <span className="text-xs text-stone-500">(the next receipt import sets it)</span>
             </label>
             {v.pricePending && v.qtyAutofilled && (
               <p className="mt-1 text-xs text-amber-700">
                 Package size set to {v.qty} {v.unit} as a placeholder; the next receipt sets the real size.
               </p>
             )}
-            <p className="mt-1.5 text-xs text-gray-500 min-h-4">
+            <p className="mt-1.5 text-xs text-stone-500 min-h-4">
               {v.pricePending ? (
                 "Cost calculations will show this ingredient as having no price."
               ) : ppuPreview ? (
@@ -724,16 +724,16 @@ export default function IngredientForm({
                 type="button"
                 onClick={() => setShowHistory(!showHistory)}
                 aria-expanded={showHistory}
-                className="w-full flex items-center justify-between px-4 py-2.5 bg-gray-50 hover:bg-gray-100 transition-colors"
+                className="w-full flex items-center justify-between px-4 py-2.5 bg-stone-50 hover:bg-stone-100 transition-colors"
               >
-                <span className="text-xs font-medium text-gray-600">
+                <span className="text-xs font-medium text-stone-600">
                   Price history ({priceHistory.length}
                   {priceHistory.length >= 10 ? ", last 10 shown" : ""})
                 </span>
                 {showHistory ? (
-                  <ChevronUp className="w-4 h-4 text-gray-400" />
+                  <ChevronUp className="w-4 h-4 text-stone-500" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-gray-400" />
+                  <ChevronDown className="w-4 h-4 text-stone-500" />
                 )}
               </button>
               {showHistory && (
@@ -746,12 +746,12 @@ export default function IngredientForm({
                         key={entry.id}
                         className="px-4 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs"
                       >
-                        <span className="text-gray-500">{formatDate(entry.recorded_at)}</span>
-                        <span className="text-gray-700">
+                        <span className="text-stone-500">{formatDate(entry.recorded_at)}</span>
+                        <span className="text-stone-700">
                           {formatLei(entry.package_price)} / {formatNumber(entry.quantity_purchased, 0)}
                           {entry.unit}
                         </span>
-                        <span className="font-medium text-gray-900 flex items-center gap-1">
+                        <span className="font-medium text-stone-900 flex items-center gap-1">
                           {formatPricePerUnit(entry.price_per_unit, entry.unit)}
                           {older && diff > 1e-12 && (
                             <ArrowUp
@@ -770,7 +770,7 @@ export default function IngredientForm({
                     );
                   })}
                   {priceHistory.length >= 10 && (
-                    <p className="px-4 py-2 text-xs text-gray-400">Showing the last 10 changes.</p>
+                    <p className="px-4 py-2 text-xs text-stone-500">Showing the last 10 changes.</p>
                   )}
                 </div>
               )}
@@ -780,7 +780,7 @@ export default function IngredientForm({
           {/* Nutrition section */}
           <div className="border-t pt-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <h3 className="text-sm font-semibold text-gray-700">Nutrition</h3>
+              <h3 className="text-sm font-semibold text-stone-700">Nutrition</h3>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -808,7 +808,7 @@ export default function IngredientForm({
                 </button>
               </div>
             </div>
-            <p className="text-xs text-gray-500 mb-3">
+            <p className="text-xs text-stone-500 mb-3">
               Values per 100 g / 100 ml. Leave blank if unknown.
             </p>
 
@@ -829,7 +829,7 @@ export default function IngredientForm({
               </div>
             )}
             {barcodeNotice?.kind === "not_found" && (
-              <div className="mb-3 flex items-center justify-between gap-2 rounded-lg bg-gray-50 border border-gray-200 px-3 py-2 text-xs text-gray-700">
+              <div className="mb-3 flex items-center justify-between gap-2 rounded-lg bg-stone-50 border border-stone-200 px-3 py-2 text-xs text-stone-700">
                 <span>Not found on Open Food Facts.</span>
                 <button
                   type="button"
@@ -837,7 +837,7 @@ export default function IngredientForm({
                     setSearchQuery(v.name.trim());
                     setShowNutritionSearch(true);
                   }}
-                  className="shrink-0 px-2 py-1 font-medium bg-emerald-600 text-white rounded hover:bg-emerald-700"
+                  className="shrink-0 px-2 py-1 font-medium bg-emerald-700 text-white rounded hover:bg-emerald-800"
                 >
                   Search by name
                 </button>
@@ -855,7 +855,7 @@ export default function IngredientForm({
             )}
 
             {v.api_source && (
-              <p className="text-xs text-gray-500 mb-3">
+              <p className="text-xs text-stone-500 mb-3">
                 Data from: <span className="font-medium">{v.api_source}</span>
                 {v.barcode && ` (barcode: ${v.barcode})`}
               </p>
@@ -865,7 +865,7 @@ export default function IngredientForm({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {NUTRITION_FIELDS.map(({ key, label, unit }) => (
                 <div key={key}>
-                  <label htmlFor={`ing-nut-${key}`} className="block text-xs text-gray-500 mb-0.5">
+                  <label htmlFor={`ing-nut-${key}`} className="block text-xs text-stone-500 mb-0.5">
                     {label} ({unit})
                   </label>
                   <input
@@ -874,7 +874,7 @@ export default function IngredientForm({
                     inputMode="decimal"
                     value={v.nut[key]}
                     onChange={(e) => setNut(key, e.target.value)}
-                    className="w-full px-2 py-1.5 border rounded text-sm text-gray-900 focus:ring-1 focus:ring-emerald-500 outline-none"
+                    className="w-full px-2 py-1.5 border rounded text-sm text-stone-900 focus:ring-1 focus:ring-emerald-500 outline-none"
                   />
                 </div>
               ))}
@@ -882,15 +882,15 @@ export default function IngredientForm({
 
             {/* Micronutrients display */}
             {Object.keys(v.micronutrients).length > 0 && (
-              <div className="mt-3 p-3 bg-gray-50 rounded-lg">
-                <p className="text-xs font-medium text-gray-600 mb-2">Micronutrients</p>
+              <div className="mt-3 p-3 bg-stone-50 rounded-lg">
+                <p className="text-xs font-medium text-stone-600 mb-2">Micronutrients</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1">
                   {Object.entries(v.micronutrients).map(([key, val]) => (
                     <div key={key} className="flex justify-between text-xs">
-                      <span className="text-gray-500">
+                      <span className="text-stone-500">
                         {humanizeSlug(key)}
                       </span>
-                      <span className="font-medium text-gray-700">
+                      <span className="font-medium text-stone-700">
                         {typeof val === "number" ? val.toFixed(1) : val}
                       </span>
                     </div>

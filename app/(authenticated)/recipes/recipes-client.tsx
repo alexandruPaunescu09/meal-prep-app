@@ -268,8 +268,8 @@ export default function RecipesClient({
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Recipes</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-stone-900">Recipes</h1>
+          <p className="text-sm text-stone-500 mt-1">
             {recipes.length === 0
               ? "No recipes yet"
               : `${recipes.length} ${recipes.length === 1 ? "recipe" : "recipes"}`}
@@ -278,14 +278,14 @@ export default function RecipesClient({
         <div className="flex items-center gap-2">
           <Link
             href="/recipes/import"
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="flex items-center gap-2 px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             <Download className="w-4 h-4" />
             Import
           </Link>
           <button
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
           >
             <Plus className="w-4 h-4" />
             Add Recipe
@@ -297,21 +297,21 @@ export default function RecipesClient({
       {recipes.length > 0 && (
         <div className="flex flex-col sm:flex-row gap-2 mb-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search recipes by name..."
               aria-label="Search recipes"
-              className="w-full pl-10 pr-3 py-2 border rounded-lg text-gray-900 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
+              className="w-full pl-10 pr-3 py-2 border rounded-lg text-stone-900 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
             />
           </div>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
             aria-label="Sort recipes"
-            className="px-3 py-2 border rounded-lg text-gray-900 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
+            className="px-3 py-2 border rounded-lg text-stone-900 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
           >
             <option value="name">Name (A–Z)</option>
             <option value="cost-asc">Cost per portion (low to high)</option>
@@ -324,7 +324,7 @@ export default function RecipesClient({
       {/* List */}
       {recipes.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border border-stone-200">
-          <p className="text-gray-500">No recipes yet.</p>
+          <p className="text-stone-500">No recipes yet.</p>
           <button
             onClick={() => setShowForm(true)}
             className="mt-3 text-sm text-emerald-600 hover:text-emerald-700 font-medium"
@@ -334,7 +334,7 @@ export default function RecipesClient({
         </div>
       ) : rows.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border border-stone-200">
-          <p className="text-gray-500">No recipes match &ldquo;{query}&rdquo;.</p>
+          <p className="text-stone-500">No recipes match &ldquo;{query}&rdquo;.</p>
           <button
             onClick={() => setQuery("")}
             className="mt-3 text-sm text-emerald-600 hover:text-emerald-700 font-medium"
@@ -358,12 +358,12 @@ export default function RecipesClient({
                 >
                   <div className="flex items-start justify-between">
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium text-gray-900">{recipe.name}</p>
+                      <p className="font-medium text-stone-900">{recipe.name}</p>
                       {stats && stats.review_count > 0 && (
                         <p className="text-xs text-amber-600 flex items-center gap-1 mt-0.5">
                           <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                           {stats.avg_rating.toFixed(1)}
-                          <span className="text-gray-500">
+                          <span className="text-stone-500">
                             ({stats.review_count})
                           </span>
                         </p>
@@ -375,80 +375,80 @@ export default function RecipesClient({
                   </div>
                   <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
                     <div>
-                      <span className="text-gray-500">Cost per portion</span>
+                      <span className="text-stone-500">Cost per portion</span>
                       <p className="font-medium text-emerald-700">
                         {formatCost(calc.costPerPortion, calc.unpricedCount)}
                       </p>
                     </div>
                     <div>
-                      <span className="text-gray-500">Calories per portion</span>
-                      <p className="font-medium text-gray-900">
+                      <span className="text-stone-500">Calories per portion</span>
+                      <p className="font-medium text-stone-900">
                         {Math.round(calc.perPortion.calories)} kcal
                       </p>
                     </div>
                   </div>
                   <div className="mt-2 grid grid-cols-3 gap-2 text-xs">
                     <div>
-                      <span className="text-gray-500">Protein</span>
-                      <p className="font-medium text-gray-900">{g(calc.perPortion.protein)}</p>
+                      <span className="text-stone-500">Protein</span>
+                      <p className="font-medium text-stone-900">{g(calc.perPortion.protein)}</p>
                     </div>
                     <div>
-                      <span className="text-gray-500">Carbs</span>
-                      <p className="font-medium text-gray-900">{g(calc.perPortion.carbs)}</p>
+                      <span className="text-stone-500">Carbs</span>
+                      <p className="font-medium text-stone-900">{g(calc.perPortion.carbs)}</p>
                     </div>
                     <div>
-                      <span className="text-gray-500">Fat</span>
-                      <p className="font-medium text-gray-900">{g(calc.perPortion.fat)}</p>
+                      <span className="text-stone-500">Fat</span>
+                      <p className="font-medium text-stone-900">{g(calc.perPortion.fat)}</p>
                     </div>
                   </div>
                   {expandedId === recipe.id && (
                     <div className="mt-3 pt-3 border-t">
-                      <RecipeLines recipe={recipe} cols="grid-cols-2" bg="bg-gray-50" />
+                      <RecipeLines recipe={recipe} cols="grid-cols-2" bg="bg-stone-50" />
                       <div className="grid grid-cols-3 gap-2 text-xs">
                         <div>
-                          <span className="text-gray-500">Total Cost</span>
-                          <p className="font-medium text-gray-900">
+                          <span className="text-stone-500">Total Cost</span>
+                          <p className="font-medium text-stone-900">
                             {formatCost(calc.totalCost, calc.unpricedCount)}
                           </p>
                         </div>
                         <div>
-                          <span className="text-gray-500">Fiber/p</span>
-                          <p className="font-medium text-gray-900">
+                          <span className="text-stone-500">Fiber/p</span>
+                          <p className="font-medium text-stone-900">
                             {g(calc.perPortion.fiber)}
                           </p>
                         </div>
                         <div>
-                          <span className="text-gray-500">Sugar/p</span>
-                          <p className="font-medium text-gray-900">
+                          <span className="text-stone-500">Sugar/p</span>
+                          <p className="font-medium text-stone-900">
                             {g(calc.perPortion.sugar)}
                           </p>
                         </div>
                         <div>
-                          <span className="text-gray-500">Sat Fat/p</span>
-                          <p className="font-medium text-gray-900">
+                          <span className="text-stone-500">Sat Fat/p</span>
+                          <p className="font-medium text-stone-900">
                             {g(calc.perPortion.sat_fat)}
                           </p>
                         </div>
                         <div>
-                          <span className="text-gray-500">Salt/p</span>
-                          <p className="font-medium text-gray-900">
+                          <span className="text-stone-500">Salt/p</span>
+                          <p className="font-medium text-stone-900">
                             {g(calc.perPortion.salt)}
                           </p>
                         </div>
                         <div>
-                          <span className="text-gray-500">Portions</span>
-                          <p className="font-medium text-gray-900">
+                          <span className="text-stone-500">Portions</span>
+                          <p className="font-medium text-stone-900">
                             {recipe.portions}
                           </p>
                         </div>
                       </div>
                       {recipe.final_weight && (
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-stone-500">
                           {recipe.final_weight}g total ({Math.round(recipe.final_weight / recipe.portions)}g/portion)
                         </span>
                       )}
                       {recipe.source_url && (
-                      <p className="mt-2 flex flex-wrap items-center gap-x-3 text-xs text-gray-500">
+                      <p className="mt-2 flex flex-wrap items-center gap-x-3 text-xs text-stone-500">
                           <a
                             href={recipe.source_url}
                             target="_blank"
@@ -461,7 +461,7 @@ export default function RecipesClient({
                       )}
                       <RecipeSteps steps={recipe.instructions} className="mt-1" />
                       {recipe.notes && (
-                        <p className="mt-2 text-xs text-gray-500 italic">
+                        <p className="mt-2 text-xs text-stone-500 italic">
                           {recipe.notes}
                         </p>
                       )}
@@ -477,14 +477,14 @@ export default function RecipesClient({
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 border-b">
-                    <th className="text-left px-4 py-3 font-medium text-gray-600">Name</th>
-                    <th className="text-right px-4 py-3 font-medium text-gray-600">Portions</th>
-                    <th className="text-right px-4 py-3 font-medium text-gray-600">Cost/portion</th>
-                    <th className="text-right px-4 py-3 font-medium text-gray-600">Calories</th>
-                    <th className="text-right px-4 py-3 font-medium text-gray-600">Protein</th>
-                    <th className="text-right px-4 py-3 font-medium text-gray-600">Carbs</th>
-                    <th className="text-right px-4 py-3 font-medium text-gray-600">Fat</th>
+                  <tr className="bg-stone-50 border-b">
+                    <th className="text-left px-4 py-3 font-medium text-stone-600">Name</th>
+                    <th className="text-right px-4 py-3 font-medium text-stone-600">Portions</th>
+                    <th className="text-right px-4 py-3 font-medium text-stone-600">Cost/portion</th>
+                    <th className="text-right px-4 py-3 font-medium text-stone-600">Calories</th>
+                    <th className="text-right px-4 py-3 font-medium text-stone-600">Protein</th>
+                    <th className="text-right px-4 py-3 font-medium text-stone-600">Carbs</th>
+                    <th className="text-right px-4 py-3 font-medium text-stone-600">Fat</th>
                     <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
                   </tr>
                 </thead>
@@ -494,46 +494,46 @@ export default function RecipesClient({
                     return (
                       <Fragment key={recipe.id}>
                         <tr
-                          className="border-b last:border-0 hover:bg-gray-50 cursor-pointer"
+                          className="border-b last:border-0 hover:bg-stone-50 cursor-pointer"
                           onClick={() =>
                             setExpandedId(expandedId === recipe.id ? null : recipe.id)
                           }
                         >
-                          <td className="px-4 py-3 font-medium text-gray-900">
+                          <td className="px-4 py-3 font-medium text-stone-900">
                             <div className="flex items-center gap-2">
                               {expandedId === recipe.id ? (
-                                <ChevronUp className="w-3.5 h-3.5 text-gray-400" />
+                                <ChevronUp className="w-3.5 h-3.5 text-stone-500" />
                               ) : (
-                                <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+                                <ChevronDown className="w-3.5 h-3.5 text-stone-500" />
                               )}
                               <span>{recipe.name}</span>
                               {stats && stats.review_count > 0 && (
                                 <span className="text-xs text-amber-600 flex items-center gap-0.5 ml-1">
                                   <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                                   {stats.avg_rating.toFixed(1)}
-                                  <span className="text-gray-500">
+                                  <span className="text-stone-500">
                                     ({stats.review_count})
                                   </span>
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-right text-gray-600">
+                          <td className="px-4 py-3 text-right text-stone-600">
                             {recipe.portions}
                           </td>
                           <td className="px-4 py-3 text-right font-medium text-emerald-700">
                             {formatCost(calc.costPerPortion, calc.unpricedCount)}
                           </td>
-                          <td className="px-4 py-3 text-right text-gray-600">
+                          <td className="px-4 py-3 text-right text-stone-600">
                             {Math.round(calc.perPortion.calories)} kcal
                           </td>
-                          <td className="px-4 py-3 text-right text-gray-600">
+                          <td className="px-4 py-3 text-right text-stone-600">
                             {g(calc.perPortion.protein)}
                           </td>
-                          <td className="px-4 py-3 text-right text-gray-600">
+                          <td className="px-4 py-3 text-right text-stone-600">
                             {g(calc.perPortion.carbs)}
                           </td>
-                          <td className="px-4 py-3 text-right text-gray-600">
+                          <td className="px-4 py-3 text-right text-stone-600">
                             {g(calc.perPortion.fat)}
                           </td>
                           <td className="px-4 py-3 text-right">
@@ -542,47 +542,47 @@ export default function RecipesClient({
                         </tr>
                         {expandedId === recipe.id && (
                           <tr key={`${recipe.id}-details`} className="border-b">
-                            <td colSpan={8} className="px-4 py-3 bg-gray-50">
+                            <td colSpan={8} className="px-4 py-3 bg-stone-50">
                               <div className="space-y-3">
                                 <RecipeLines recipe={recipe} cols="grid-cols-2 sm:grid-cols-3" bg="bg-white" />
                                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-3 text-xs">
                                   <div>
-                                    <span className="text-gray-500">Total Cost</span>
-                                    <p className="font-medium text-gray-900">
+                                    <span className="text-stone-500">Total Cost</span>
+                                    <p className="font-medium text-stone-900">
                                       {formatCost(calc.totalCost, calc.unpricedCount)}
                                     </p>
                                   </div>
                                   <div>
-                                    <span className="text-gray-500">Fiber/p</span>
-                                    <p className="font-medium text-gray-900">
+                                    <span className="text-stone-500">Fiber/p</span>
+                                    <p className="font-medium text-stone-900">
                                       {g(calc.perPortion.fiber)}
                                     </p>
                                   </div>
                                   <div>
-                                    <span className="text-gray-500">Sugar/p</span>
-                                    <p className="font-medium text-gray-900">
+                                    <span className="text-stone-500">Sugar/p</span>
+                                    <p className="font-medium text-stone-900">
                                       {g(calc.perPortion.sugar)}
                                     </p>
                                   </div>
                                   <div>
-                                    <span className="text-gray-500">Sat Fat/p</span>
-                                    <p className="font-medium text-gray-900">
+                                    <span className="text-stone-500">Sat Fat/p</span>
+                                    <p className="font-medium text-stone-900">
                                       {g(calc.perPortion.sat_fat)}
                                     </p>
                                   </div>
                                   <div>
-                                    <span className="text-gray-500">Salt/p</span>
-                                    <p className="font-medium text-gray-900">
+                                    <span className="text-stone-500">Salt/p</span>
+                                    <p className="font-medium text-stone-900">
                                       {g(calc.perPortion.salt)}
                                     </p>
                                   </div>
                                   {Object.entries(calc.perPortion.micronutrients).map(
                                     ([key, val]) => (
                                       <div key={key}>
-                                        <span className="text-gray-500">
+                                        <span className="text-stone-500">
                                           {humanizeSlug(key)}
                                         </span>
-                                        <p className="font-medium text-gray-900">
+                                        <p className="font-medium text-stone-900">
                                           {formatNumber(val, 1)}
                                         </p>
                                       </div>
@@ -590,12 +590,12 @@ export default function RecipesClient({
                                   )}
                                 </div>
                                 {recipe.final_weight && (
-                                  <span className="text-xs text-gray-500">
+                                  <span className="text-xs text-stone-500">
                                     {recipe.final_weight}g total ({Math.round(recipe.final_weight / recipe.portions)}g/portion)
                                   </span>
                                 )}
                                 {recipe.source_url && (
-                                <p className="mt-2 flex flex-wrap items-center gap-x-3 text-xs text-gray-500">
+                                <p className="mt-2 flex flex-wrap items-center gap-x-3 text-xs text-stone-500">
                                     <a
                                       href={recipe.source_url}
                                       target="_blank"
@@ -608,7 +608,7 @@ export default function RecipesClient({
                                 )}
                                 <RecipeSteps steps={recipe.instructions} className="mt-1" />
                                 {recipe.notes && (
-                                  <p className="text-xs text-gray-500 italic">
+                                  <p className="text-xs text-stone-500 italic">
                                     {recipe.notes}
                                   </p>
                                 )}
@@ -639,14 +639,14 @@ function RecipeLines({ recipe, cols, bg }: { recipe: RecipeWithIngredients; cols
   const { main, seasonings } = splitLines(recipe.recipe_ingredients);
   const block = (title: string, lines: typeof main, last: boolean) => (
     <div className={last ? "" : "mb-3"}>
-      <p className="text-xs font-semibold text-gray-600 mb-1">
+      <p className="text-xs font-semibold text-stone-600 mb-1">
         {title} ({lines.length})
       </p>
       <div className={`grid ${cols} gap-1`}>
         {lines.map((ri) => (
-          <div key={ri.id} className={`text-xs text-gray-900 flex justify-between ${bg} px-2 py-1 rounded border`}>
+          <div key={ri.id} className={`text-xs text-stone-900 flex justify-between ${bg} px-2 py-1 rounded border`}>
             <span>{ri.ingredient.name}</span>
-            <span className="text-gray-500 ml-2">{lineAmountText(ri, ri.to_taste ? undefined : ri.ingredient.unit)}</span>
+            <span className="text-stone-500 ml-2">{lineAmountText(ri, ri.to_taste ? undefined : ri.ingredient.unit)}</span>
           </div>
         ))}
       </div>

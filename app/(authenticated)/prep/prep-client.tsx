@@ -209,13 +209,13 @@ export default function PrepClient({ rules }: Props) {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="print:hidden flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Prep Schedule</h1>
+        <h1 className="text-2xl font-bold text-stone-900">Prep Schedule</h1>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 bg-white border rounded-lg p-1">
             <IconButton label="Previous week" onClick={() => changeWeek(addDays(weekStart, -7))}>
               <ChevronLeft size={18} />
             </IconButton>
-            <span className="min-w-[10rem] px-2 text-center text-sm font-medium text-gray-900" aria-live="polite">
+            <span className="min-w-[10rem] px-2 text-center text-sm font-medium text-stone-900" aria-live="polite">
               {weekLabel}
             </span>
             <IconButton label="Next week" onClick={() => changeWeek(addDays(weekStart, 7))}>
@@ -230,12 +230,12 @@ export default function PrepClient({ rules }: Props) {
             onChange={(e) => {
               if (e.target.value) changeWeek(mondayOf(e.target.value));
             }}
-            className="px-3 py-2 border rounded-lg text-sm text-gray-900 bg-white"
+            className="px-3 py-2 border rounded-lg text-sm text-stone-900 bg-white"
           />
           <button
             onClick={handleGenerate}
             disabled={generating || loading}
-            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             <RefreshCw className={`w-4 h-4 ${generating ? "animate-spin" : ""}`} />
             {generating ? "Generating..." : "Generate Tasks"}
@@ -243,13 +243,13 @@ export default function PrepClient({ rules }: Props) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex items-center gap-2 px-4 py-2 bg-white border text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-white border text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             <Printer className="w-4 h-4" /> Print
           </button>
           <Link
             href="/prep/rules"
-            className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 text-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-stone-100 text-stone-700 font-medium rounded-lg hover:bg-stone-200 text-sm"
           >
             <Settings className="w-4 h-4" /> Rules
           </Link>
@@ -262,26 +262,26 @@ export default function PrepClient({ rules }: Props) {
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500">Loading...</div>
+        <div className="text-center py-12 text-stone-500">Loading...</div>
       ) : tasks.length === 0 ? (
         <div className="text-center py-12 px-4 bg-white rounded-xl border">
           {planCount === 0 ? (
             <>
-              <p className="text-gray-700 font-medium mb-2">No meal plans for {weekLabel}</p>
-              <p className="text-sm text-gray-500 mb-4">
+              <p className="text-stone-700 font-medium mb-2">No meal plans for {weekLabel}</p>
+              <p className="text-sm text-stone-500 mb-4">
                 Prep tasks are built from the meal plans for a week. Create or assign a plan for this week first.
               </p>
               <Link
                 href={`/meal-plans?week=${weekStart}`}
-                className="inline-flex items-center px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+                className="inline-flex items-center px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
               >
                 Go to meal plans
               </Link>
             </>
           ) : (
             <>
-              <p className="text-gray-700 font-medium mb-2">No prep tasks for {weekLabel} yet</p>
-              <p className="text-sm text-gray-500">
+              <p className="text-stone-700 font-medium mb-2">No prep tasks for {weekLabel} yet</p>
+              <p className="text-sm text-stone-500">
                 Click &ldquo;Generate Tasks&rdquo; to build the prep schedule from this week&apos;s meal plans and your prep rules.
               </p>
             </>
@@ -304,21 +304,21 @@ export default function PrepClient({ rules }: Props) {
               >
                 <div className="flex items-center justify-between mb-3 pb-2 border-b">
                   <div>
-                    <p className="text-xs font-semibold text-gray-900 flex items-center gap-1.5">
+                    <p className="text-xs font-semibold text-stone-900 flex items-center gap-1.5">
                       {WEEKDAYS_LONG[idx]}
                       {isToday && (
-                        <span className="text-[10px] font-semibold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded print:hidden">
+                        <span className="text-xs font-semibold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded print:hidden">
                           Today
                         </span>
                       )}
                     </p>
-                    <p className="text-[11px] text-gray-500">{formatDate(date)}</p>
+                    <p className="text-xs text-stone-500">{formatDate(date)}</p>
                   </div>
                   {dayTasks.length > 0 && (
-                    <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${
+                    <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${
                       completedCount === dayTasks.length
                         ? "bg-emerald-100 text-emerald-700"
-                        : "bg-gray-100 text-gray-600"
+                        : "bg-stone-100 text-stone-600"
                     }`}>
                       {completedCount}/{dayTasks.length} done
                     </span>
@@ -327,36 +327,36 @@ export default function PrepClient({ rules }: Props) {
 
                 <div className="space-y-1.5">
                   {dayTasks.length === 0 ? (
-                    <p className="text-xs text-gray-400 text-center py-4">No tasks</p>
+                    <p className="text-xs text-stone-500 text-center py-4">No tasks</p>
                   ) : (
                     dayTasks.map((task) => (
                       <label
                         key={task.id}
-                        className={`flex items-start gap-3 p-2 min-h-[44px] rounded-lg cursor-pointer hover:bg-gray-100 transition-colors ${
-                          task.completed ? "bg-gray-50 opacity-60" : "bg-gray-50"
+                        className={`flex items-start gap-3 p-2 min-h-[44px] rounded-lg cursor-pointer hover:bg-stone-100 transition-colors ${
+                          task.completed ? "bg-stone-50 opacity-60" : "bg-stone-50"
                         } ${pendingTaskIds.has(task.id) ? "opacity-70" : ""}`}
                       >
                         <input
                           type="checkbox"
                           checked={task.completed}
                           onChange={() => toggleTask(task)}
-                          className="mt-0.5 h-5 w-5 flex-shrink-0 rounded border-gray-300 accent-emerald-600 focus-visible:outline-2 focus-visible:outline-emerald-600"
+                          className="mt-0.5 h-5 w-5 flex-shrink-0 rounded border-stone-300 accent-emerald-600 focus-visible:outline-2 focus-visible:outline-emerald-600"
                         />
                         <div className="flex-1 min-w-0">
-                          <p className={`text-sm font-medium text-gray-900 ${task.completed ? "line-through" : ""}`}>
+                          <p className={`text-sm font-medium text-stone-900 ${task.completed ? "line-through" : ""}`}>
                             {task.ingredient?.name ?? "Unknown"}
                           </p>
                           <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                            <span className={`text-[11px] font-medium px-1.5 py-0.5 rounded-full ${PREP_TYPE_COLORS[task.prep_type] ?? "bg-gray-100 text-gray-600"}`}>
+                            <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${PREP_TYPE_COLORS[task.prep_type] ?? "bg-stone-100 text-stone-600"}`}>
                               {task.prep_type}
                             </span>
-                            <span className="text-[11px] text-gray-600">
+                            <span className="text-xs text-stone-600">
                               {formatNumber(task.quantity, Number.isInteger(task.quantity) ? 0 : 1)}
                               {task.unit}
                             </span>
                           </div>
                           {task.recipe_names.length > 0 && (
-                            <p className="text-[11px] text-gray-500 mt-0.5 truncate" title={task.recipe_names.join(", ")}>
+                            <p className="text-xs text-stone-500 mt-0.5 truncate" title={task.recipe_names.join(", ")}>
                               For: {task.recipe_names.join(", ")}
                             </p>
                           )}

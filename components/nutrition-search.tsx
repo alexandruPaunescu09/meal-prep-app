@@ -84,25 +84,25 @@ export default function NutritionSearch({
       <form onSubmit={handleSearch} className="border-b pb-4">
         <div className="flex gap-2">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search ingredient (e.g. 'chicken breast', 'lapte zuzu')..."
               aria-label="Search ingredient"
-              className="w-full pl-10 pr-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+              className="w-full pl-10 pr-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
             />
           </div>
           <button
             type="submit"
             disabled={loading || query.trim().length < 2}
-            className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm font-medium"
+            className="px-4 py-2 bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm font-medium"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Search"}
           </button>
         </div>
-        <p className="mt-2 text-xs text-gray-500">
+        <p className="mt-2 text-xs text-stone-500">
           USDA (raw ingredients) + Open Food Facts (Romanian products)
         </p>
       </form>
@@ -142,17 +142,17 @@ export default function NutritionSearch({
             </div>
           )}
           {!loading && searched && !failed && sources.usda === "disabled" && (
-            <p className="mb-3 text-xs text-gray-500">USDA disabled (no API key)</p>
+            <p className="mb-3 text-xs text-stone-500">USDA disabled (no API key)</p>
           )}
           {!loading && searched && !failed && usdaQuery && sources.usda !== "disabled" && (
-            <p className="mb-3 text-xs text-gray-500">USDA searched for &quot;{usdaQuery}&quot;</p>
+            <p className="mb-3 text-xs text-stone-500">USDA searched for &quot;{usdaQuery}&quot;</p>
           )}
         </div>
 
         {loading && (
           <div className="flex items-center justify-center py-8">
             <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
-            <span className="ml-2 text-sm text-gray-500">Searching...</span>
+            <span className="ml-2 text-sm text-stone-500">Searching...</span>
           </div>
         )}
 
@@ -165,7 +165,7 @@ export default function NutritionSearch({
             <button
               type="button"
               onClick={() => void runSearch(query)}
-              className="px-3 py-1.5 text-sm font-medium border border-gray-300 rounded-lg hover:bg-gray-50"
+              className="px-3 py-1.5 text-sm font-medium border border-stone-300 rounded-lg hover:bg-stone-50"
             >
               Retry
             </button>
@@ -173,7 +173,7 @@ export default function NutritionSearch({
         )}
 
         {!loading && !failed && searched && results.length === 0 && (
-          <p className="text-center text-gray-500 py-8 text-sm">
+          <p className="text-center text-stone-500 py-8 text-sm">
             No results found. Try a different search term.
           </p>
         )}
@@ -191,11 +191,11 @@ export default function NutritionSearch({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-sm text-gray-900 truncate">
+                      <p className="font-medium text-sm text-stone-900 truncate">
                         {result.name}
                       </p>
                       {result.brand && (
-                        <p className="text-xs text-gray-500">{result.brand}</p>
+                        <p className="text-xs text-stone-500">{result.brand}</p>
                       )}
                     </div>
                     <div className="flex flex-wrap justify-end gap-1 shrink-0">
@@ -221,7 +221,7 @@ export default function NutritionSearch({
                       </span>
                     </div>
                   </div>
-                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600">
+                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-stone-600">
                     {result.nutrition.calories !== null && (
                       <span>{Math.round(result.nutrition.calories)} kcal</span>
                     )}
@@ -235,7 +235,7 @@ export default function NutritionSearch({
                       <span>F: {result.nutrition.fat.toFixed(1)}g</span>
                     )}
                     {result.category && result.category !== "primary" && (
-                      <span className="text-gray-400 italic">
+                      <span className="text-stone-500 italic">
                         {result.category === "composite" ? "composite" : "processed"}
                       </span>
                     )}

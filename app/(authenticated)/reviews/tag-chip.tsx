@@ -10,7 +10,7 @@ const SENTIMENT: Record<
 > = {
   positive: { label: "Positive", className: "bg-emerald-50 text-emerald-700", Icon: ThumbsUp },
   negative: { label: "Negative", className: "bg-red-50 text-red-700", Icon: ThumbsDown },
-  neutral: { label: "Neutral", className: "bg-gray-100 text-gray-700", Icon: Minus },
+  neutral: { label: "Neutral", className: "bg-stone-100 text-stone-700", Icon: Minus },
 };
 
 /** Tag chip with a sentiment icon (not colour alone) plus a screen-reader prefix. */
@@ -26,7 +26,7 @@ export function ReviewTagChip({
   return (
     <span
       className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 ${s.className} ${
-        size === "sm" ? "text-xs" : "text-[11px]"
+        size === "sm" ? "text-xs" : "text-xs"
       }`}
     >
       <Icon className="w-3 h-3 shrink-0" aria-hidden="true" />

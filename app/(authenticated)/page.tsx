@@ -27,10 +27,10 @@ export default async function DashboardPage() {
   ]);
 
   const stats = [
-    { label: "Ingredients", value: d.counts.ingredients, href: "/ingredients", icon: Carrot, color: "text-emerald-700", bg: "bg-emerald-50" },
-    { label: "Recipes", value: d.counts.recipes, href: "/recipes", icon: CookingPot, color: "text-blue-700", bg: "bg-blue-50" },
-    { label: "Meal Plans", value: d.counts.mealPlans, href: "/meal-plans", icon: CalendarDays, color: "text-purple-700", bg: "bg-purple-50" },
-    { label: "Clients", value: d.counts.clients, href: "/clients", icon: Users, color: "text-amber-700", bg: "bg-amber-50" },
+    { label: "Ingredients", value: d.counts.ingredients, href: "/ingredients", icon: Carrot },
+    { label: "Recipes", value: d.counts.recipes, href: "/recipes", icon: CookingPot },
+    { label: "Meal Plans", value: d.counts.mealPlans, href: "/meal-plans", icon: CalendarDays },
+    { label: "Clients", value: d.counts.clients, href: "/clients", icon: Users },
   ];
 
   const TIERS = {
@@ -57,12 +57,12 @@ export default async function DashboardPage() {
   ].filter((a) => a.n > 0);
 
   const actions = [
-    { label: "Add ingredient", href: "/ingredients?new=1", icon: Plus },
-    { label: "Scan barcode", href: "/ingredients?scan=1", icon: ScanBarcode },
-    { label: "Import receipt", href: "/ingredients/import", icon: Receipt },
-    { label: "Create recipe", href: "/recipes?new=1", icon: CookingPot },
-    { label: "Add client", href: "/clients?new=1", icon: Users },
-    { label: "Build a meal plan", href: "/meal-plans", icon: CalendarDays },
+    { label: "Build a meal plan", href: "/meal-plans", icon: CalendarDays, primary: true },
+    { label: "Import receipt", href: "/ingredients/import", icon: Receipt, primary: false },
+    { label: "Add ingredient", href: "/ingredients?new=1", icon: Plus, primary: false },
+    { label: "Scan barcode", href: "/ingredients?scan=1", icon: ScanBarcode, primary: false },
+    { label: "Create recipe", href: "/recipes?new=1", icon: CookingPot, primary: false },
+    { label: "Add client", href: "/clients?new=1", icon: Users, primary: false },
   ];
 
   const checklist = [
@@ -80,8 +80,8 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-      <p className="mt-1 text-sm text-gray-500">
+      <h1 className="text-2xl font-bold text-stone-900">Dashboard</h1>
+      <p className="mt-1 text-sm text-stone-500">
         Overview of your meal prep business.
       </p>
 
@@ -90,14 +90,14 @@ export default async function DashboardPage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="bg-white rounded-xl border border-stone-200 p-4 sm:p-5 tabular-nums hover:shadow-sm transition-shadow flex items-center gap-3"
+            className="bg-white rounded-xl border border-stone-200 p-4 sm:p-5 tabular-nums hover:border-emerald-300 hover:shadow-sm transition-all flex items-center gap-3"
           >
-            <span className={`w-10 h-10 shrink-0 rounded-lg flex items-center justify-center ${stat.bg} ${stat.color}`}>
+            <span className="w-10 h-10 shrink-0 rounded-lg flex items-center justify-center bg-emerald-50 text-emerald-700">
               <stat.icon className="w-5 h-5" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-sm font-medium text-gray-500">{stat.label}</span>
-              <span className={`block text-2xl font-bold ${stat.color}`}>{stat.value}</span>
+              <span className="block text-sm font-medium text-stone-500">{stat.label}</span>
+              <span className="block text-2xl font-bold text-stone-900">{stat.value}</span>
             </span>
           </Link>
         ))}
@@ -105,13 +105,13 @@ export default async function DashboardPage() {
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="attention-h">
-          <h2 id="attention-h" className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+          <h2 id="attention-h" className="text-sm font-semibold text-stone-800 mb-3 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600" aria-hidden="true" />
             Needs attention
           </h2>
           {attention.length === 0 && inactive.length === 0 ? (
-            <p className="flex items-center gap-2 text-sm text-gray-600">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-sm text-stone-600">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
               All caught up.
             </p>
           ) : (
@@ -131,7 +131,7 @@ export default async function DashboardPage() {
                           ? `has not logged for ${c.daysSince} days`
                           : `has not logged anything since getting portal access (${c.daysSince} days)`}
                     </span>
-                    <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+                    <ChevronRight className="w-4 h-4 text-stone-500" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -142,10 +142,10 @@ export default async function DashboardPage() {
                     className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-colors ${TIERS[a.tier].row}`}
                   >
                     <a.icon className={`w-4 h-4 shrink-0 ${TIERS[a.tier].icon}`} aria-hidden="true" />
-                    <span className="flex-1">
+                    <span className="flex-1 tabular-nums">
                       <strong className="font-semibold">{a.n}</strong> {a.label}
                     </span>
-                    <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+                    <ChevronRight className="w-4 h-4 text-stone-500" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -154,8 +154,8 @@ export default async function DashboardPage() {
         </section>
 
         <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="week-h">
-          <h2 id="week-h" className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-            <CalendarDays className="w-4 h-4 text-purple-600" aria-hidden="true" />
+          <h2 id="week-h" className="text-sm font-semibold text-stone-800 mb-3 flex items-center gap-2">
+            <CalendarDays className="w-4 h-4 text-emerald-700" aria-hidden="true" />
             This week
           </h2>
           <ul className="space-y-2 text-sm">
@@ -166,44 +166,44 @@ export default async function DashboardPage() {
               <li key={w.week}>
                 <Link
                   href={`/meal-plans?week=${w.week}`}
-                  className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-gray-50 text-gray-800 hover:bg-emerald-50 transition-colors"
+                  className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-stone-50 text-stone-800 hover:bg-emerald-50 transition-colors"
                 >
                   <span className="flex-1">
                     <span className="font-medium">{w.label}</span>{" "}
-                    <span className="text-gray-500">({formatWeekRange(w.week)})</span>
-                    <span className="block text-gray-600">
+                    <span className="text-stone-500">({formatWeekRange(w.week)})</span>
+                    <span className="block text-stone-600 tabular-nums">
                       {w.n === 0 ? "No meal plans yet" : `${w.n} meal plan${w.n === 1 ? "" : "s"}`}
                     </span>
                   </span>
-                  <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4 text-stone-500" aria-hidden="true" />
                 </Link>
               </li>
             ))}
             <li>
               <Link
                 href="/prep"
-                className="block px-4 py-2.5 rounded-lg bg-gray-50 text-gray-800 hover:bg-emerald-50 transition-colors"
+                className="block px-4 py-2.5 rounded-lg bg-stone-50 text-stone-800 hover:bg-emerald-50 transition-colors"
               >
                 <span className="flex items-center gap-3">
-                  <ClipboardList className="w-4 h-4 text-gray-500 shrink-0" aria-hidden="true" />
-                  <span className="flex-1">
+                  <ClipboardList className="w-4 h-4 text-stone-500 shrink-0" aria-hidden="true" />
+                  <span className="flex-1 tabular-nums">
                     Prep tasks:{" "}
                     {d.prep.total === 0
                       ? "none scheduled"
                       : `${d.prep.done} of ${d.prep.total} done`}
                   </span>
-                  <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4 text-stone-500" aria-hidden="true" />
                 </span>
                 {d.prep.total > 0 && (
                   <span
-                    className="mt-2 block h-1.5 rounded-full bg-gray-200 overflow-hidden"
+                    className="mt-2 block h-1.5 rounded-full bg-stone-200 overflow-hidden"
                     role="progressbar"
                     aria-valuenow={prepPct}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-label="Prep progress this week"
                   >
-                    <span className="block h-full bg-emerald-500" style={{ width: `${prepPct}%` }} />
+                    <span className="block h-full bg-emerald-700" style={{ width: `${prepPct}%` }} />
                   </span>
                 )}
               </Link>
@@ -212,7 +212,7 @@ export default async function DashboardPage() {
         </section>
 
         <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="actions-h">
-          <h2 id="actions-h" className="text-sm font-semibold text-gray-700 mb-3">
+          <h2 id="actions-h" className="text-sm font-semibold text-stone-800 mb-3">
             Quick actions
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -220,7 +220,11 @@ export default async function DashboardPage() {
               <Link
                 key={a.label}
                 href={a.href}
-                className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-gray-50 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  a.primary
+                    ? "bg-emerald-700 text-white hover:bg-emerald-800 shadow-2xs"
+                    : "bg-white border border-stone-200 text-stone-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+                }`}
               >
                 <a.icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {a.label}
@@ -231,7 +235,7 @@ export default async function DashboardPage() {
 
         {showChecklist && (
           <section className="bg-white rounded-xl border border-stone-200 p-5" aria-labelledby="start-h">
-            <h2 id="start-h" className="text-sm font-semibold text-gray-700 mb-3">
+            <h2 id="start-h" className="text-sm font-semibold text-stone-800 mb-3">
               Getting started
             </h2>
             <ul className="space-y-2 text-sm">
@@ -240,13 +244,13 @@ export default async function DashboardPage() {
                   <Link
                     href={step.href}
                     className={`flex items-center gap-3 hover:underline ${
-                      step.done ? "text-gray-400" : "text-gray-700"
+                      step.done ? "text-stone-500" : "text-stone-700"
                     }`}
                   >
                     {step.done ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" aria-hidden="true" />
                     ) : (
-                      <Circle className="w-5 h-5 text-gray-300 shrink-0" aria-hidden="true" />
+                      <Circle className="w-5 h-5 text-stone-300 shrink-0" aria-hidden="true" />
                     )}
                     <span className={step.done ? "line-through" : ""}>{step.label}</span>
                     <span className="sr-only">{step.done ? "(done)" : "(to do)"}</span>

@@ -37,7 +37,7 @@ function MacroBar({
         <span className="text-stone-600 whitespace-nowrap tabular-nums">
           <span className="font-semibold text-stone-900">{n0(value)}</span>
           {target != null ? `/${n0(target)}` : ""} g
-          {noBudget && <span className="ml-1 text-[10px] text-stone-500">no carb budget</span>}
+          {noBudget && <span className="ml-1 text-xs text-stone-500">no carb budget</span>}
         </span>
       </div>
       <div
@@ -134,7 +134,7 @@ export default function DiarySummary({
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none tabular-nums">
             <span className="text-xl font-bold text-stone-900 leading-none">{n0(eaten.calories)}</span>
-            <span className="text-[11px] font-medium text-stone-500 mt-1">
+            <span className="text-xs font-medium text-stone-500 mt-1">
               {target != null ? `/ ${n0(target)}` : "kcal"}
             </span>
           </div>

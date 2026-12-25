@@ -20,9 +20,9 @@ export function RostConnectRow() {
     <button
       type="button"
       onClick={copy}
-      className="flex w-full items-center gap-3 min-h-[44px] text-left text-sm font-medium text-gray-900 hover:text-emerald-700"
+      className="flex w-full items-center gap-3 min-h-[44px] text-left text-sm font-medium text-stone-900 hover:text-emerald-700"
     >
-      <Link2 className="w-4 h-4 text-gray-400" aria-hidden="true" />
+      <Link2 className="w-4 h-4 text-stone-500" aria-hidden="true" />
       <span className="flex-1">Copy Rost connection code</span>
     </button>
   );

@@ -38,7 +38,7 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 /** `logs` in any order. */
 export function weightStats(logs: WeightPoint[], target: number | null | undefined): WeightStats {
   if (logs.length === 0) return { first: null, latest: null, change: null, toGoal: null };
-  const sorted = [...logs].sort((a, b) => a.log_date.localeCompare(b.log_date));
+  const sorted = logs.toSorted((a, b) => a.log_date.localeCompare(b.log_date));
   const first = sorted[0];
   const latest = sorted[sorted.length - 1];
   return {
@@ -75,7 +75,7 @@ const NICE_STEPS = [0.5, 1, 2, 5, 10, 20, 50];
  */
 export function buildWeightChart(logs: WeightPoint[], opts: ChartOptions): ChartGeometry {
   const { width, height, padding, target } = opts;
-  const sorted = [...logs].sort((a, b) => a.log_date.localeCompare(b.log_date));
+  const sorted = logs.toSorted((a, b) => a.log_date.localeCompare(b.log_date));
   const innerW = Math.max(1, width - padding.left - padding.right);
   const innerH = Math.max(1, height - padding.top - padding.bottom);
 

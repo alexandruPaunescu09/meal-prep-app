@@ -31,7 +31,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-900 mb-1">
+      <label htmlFor={id} className="block text-sm font-medium text-stone-900 mb-1">
         {label}
       </label>
       <input
@@ -42,7 +42,7 @@ function Field({
         aria-invalid={invalid}
         aria-required={required}
         placeholder={placeholder}
-        className="w-full min-h-[44px] px-3 rounded-lg border border-gray-300 bg-white text-gray-900 text-base md:text-sm"
+        className="w-full min-h-[44px] px-3 rounded-lg border border-stone-300 bg-white text-stone-900 text-base md:text-sm"
       />
     </div>
   );
@@ -83,8 +83,8 @@ export default function QuickAddForm({
       }}
     >
       <div>
-        <label htmlFor="quick-name" className="block text-sm font-medium text-gray-900 mb-1">
-          Name <span className="font-normal text-gray-500">(optional)</span>
+        <label htmlFor="quick-name" className="block text-sm font-medium text-stone-900 mb-1">
+          Name <span className="font-normal text-stone-500">(optional)</span>
         </label>
         <input
           id="quick-name"
@@ -92,7 +92,7 @@ export default function QuickAddForm({
           maxLength={100}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Coffee with milk"
-          className="w-full min-h-[44px] px-3 rounded-lg border border-gray-300 bg-white text-gray-900 text-base md:text-sm"
+          className="w-full min-h-[44px] px-3 rounded-lg border border-stone-300 bg-white text-stone-900 text-base md:text-sm"
         />
       </div>
       <Field
@@ -116,7 +116,7 @@ export default function QuickAddForm({
       <button
         type="submit"
         disabled={!canSubmit}
-        className="w-full min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-medium disabled:opacity-50"
+        className="w-full min-h-[48px] rounded-xl bg-emerald-700 text-white text-sm font-medium disabled:opacity-50"
       >
         {submitLabel}
       </button>

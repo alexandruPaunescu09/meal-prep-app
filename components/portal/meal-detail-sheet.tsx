@@ -72,7 +72,7 @@ export default function MealDetailSheet({
       variant="sheet"
       title={
         <span className="block">
-          <span className="block text-xs uppercase tracking-wide text-gray-500 font-medium">
+          <span className="block text-xs uppercase tracking-wide text-stone-500 font-medium">
             {mealLabels[entry.meal_type] ?? entry.meal_type}
           </span>
           <span className="block">{title}</span>
@@ -83,12 +83,12 @@ export default function MealDetailSheet({
     >
       <div className="space-y-5">
         {description && (
-          <p className="text-sm text-gray-700 leading-relaxed">{description}</p>
+          <p className="text-sm text-stone-700 leading-relaxed">{description}</p>
         )}
 
         {!isFuture && (
           <section className="sticky top-0 z-10 bg-white -mx-4 px-4 py-2 border-b">
-            <h3 id="status-heading" className="text-sm font-semibold text-gray-900 mb-2">
+            <h3 id="status-heading" className="text-sm font-semibold text-stone-900 mb-2">
               Did you eat this?
             </h3>
             <div role="group" aria-labelledby="status-heading" className="grid grid-cols-3 gap-2">
@@ -120,13 +120,13 @@ export default function MealDetailSheet({
         )}
 
         <section>
-          <h3 className="text-sm font-semibold text-gray-900 mb-2">
+          <h3 className="text-sm font-semibold text-stone-900 mb-2">
             Nutrition
             {entry.portions !== 1 && (
-              <span className="font-normal text-gray-500"> · for ×{entry.portions} portions</span>
+              <span className="font-normal text-stone-500"> · for ×{entry.portions} portions</span>
             )}
           </h3>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2 bg-gray-50 rounded-xl p-3 text-sm">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2 bg-stone-50 rounded-xl p-3 text-sm">
             <NutRow label="Calories" value={`${Math.round(n.calories)} kcal`} />
             <NutRow label="Protein" value={`${Math.round(n.protein)} g`} />
             <NutRow label="Carbs" value={`${Math.round(n.carbs)} g`} />
@@ -136,7 +136,7 @@ export default function MealDetailSheet({
           {macroTotal > 0 && (
             <div className="mt-3">
               <div
-                className="flex h-2.5 rounded-full overflow-hidden bg-gray-100"
+                className="flex h-2.5 rounded-full overflow-hidden bg-stone-100"
                 role="img"
                 aria-label={`Calories from protein ${pct(macroKcal.protein)}%, carbs ${pct(macroKcal.carbs)}%, fat ${pct(macroKcal.fat)}%`}
               >
@@ -144,7 +144,7 @@ export default function MealDetailSheet({
                 <div className={MACRO_BG.carbs} style={{ width: `${(macroKcal.carbs / macroTotal) * 100}%` }} />
                 <div className={MACRO_BG.fat} style={{ width: `${(macroKcal.fat / macroTotal) * 100}%` }} />
               </div>
-              <div className="flex gap-4 mt-1.5 text-xs text-gray-600">
+              <div className="flex gap-4 mt-1.5 text-xs text-stone-600">
                 <span className="inline-flex items-center gap-1">
                   <span className={`w-2 h-2 rounded-full ${MACRO_BG.protein}`} /> Protein {pct(macroKcal.protein)}%
                 </span>
@@ -163,14 +163,14 @@ export default function MealDetailSheet({
           <section>
             {mainLines.length > 0 && (
               <>
-                <h3 className="text-sm font-semibold text-gray-900 mb-2">Ingredients</h3>
-                <ul className="space-y-1 text-sm text-gray-700">
+                <h3 className="text-sm font-semibold text-stone-900 mb-2">Ingredients</h3>
+                <ul className="space-y-1 text-sm text-stone-700">
               {mainLines.map((ri) => {
                 const scaled = (ri.quantity / entry.recipe!.portions) * entry.portions;
                 return (
                   <li key={ri.id} className="flex justify-between gap-2">
                     <span>{ri.ingredient?.name ?? "—"}</span>
-                    <span className="text-gray-500 shrink-0">
+                    <span className="text-stone-500 shrink-0">
                       {formatQuantity(scaled)} {ri.ingredient?.unit ?? "g"}
                     </span>
                   </li>
@@ -180,20 +180,20 @@ export default function MealDetailSheet({
               </>
             )}
             {seasonedWith && (
-              <p className={`text-sm text-gray-500 ${mainLines.length > 0 ? "mt-2" : ""}`}>{seasonedWith}</p>
+              <p className={`text-sm text-stone-500 ${mainLines.length > 0 ? "mt-2" : ""}`}>{seasonedWith}</p>
             )}
           </section>
         )}
 
         {isFuture ? (
-          <p className="text-sm text-gray-600 bg-gray-50 rounded-xl px-3 py-3">
+          <p className="text-sm text-stone-600 bg-stone-50 rounded-xl px-3 py-3">
             {date
               ? `You can log and review this meal on ${formatDate(date)}.`
               : "You can log and review this meal once its day arrives."}
           </p>
         ) : (
           <section className="pt-2 border-t">
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">
+            <h3 className="text-sm font-semibold text-stone-900 mb-3">
               {existingReview ? "Your review" : "Leave a review"}
             </h3>
             <ReviewComposer
@@ -226,11 +226,11 @@ function SegBtn({
 }) {
   const activeStyles =
     tone === "emerald"
-      ? "bg-emerald-600 text-white border-emerald-600"
+      ? "bg-emerald-700 text-white border-emerald-700"
       : tone === "gray"
-      ? "bg-gray-700 text-white border-gray-700"
-      : "bg-gray-100 text-gray-900 border-gray-300";
-  const idleStyles = "bg-white text-gray-700 border-gray-300 hover:bg-gray-50";
+      ? "bg-stone-700 text-white border-stone-700"
+      : "bg-stone-100 text-stone-900 border-stone-300";
+  const idleStyles = "bg-white text-stone-700 border-stone-300 hover:bg-stone-50";
   return (
     <button
       type="button"
@@ -250,8 +250,8 @@ function SegBtn({
 function NutRow({ label, value }: { label: string; value: string }) {
   return (
     <>
-      <span className="text-gray-600">{label}</span>
-      <span className="text-right text-gray-900 font-medium">{value}</span>
+      <span className="text-stone-600">{label}</span>
+      <span className="text-right text-stone-900 font-medium">{value}</span>
     </>
   );
 }

@@ -11,7 +11,7 @@ export interface StepEntry {
 }
 
 const inputCls =
-  "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
+  "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
 
 /** Ordered, editable cooking steps (recipe form and recipe import review). */
 export default function RecipeStepsEditor({
@@ -26,7 +26,7 @@ export default function RecipeStepsEditor({
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <span className="block text-sm font-medium text-gray-700">Steps</span>
+        <span className="block text-sm font-medium text-stone-700">Steps</span>
         <button
           type="button"
           onClick={() => setSteps((prev) => [...prev, { id: crypto.randomUUID(), text: "" }])}
@@ -37,12 +37,12 @@ export default function RecipeStepsEditor({
         </button>
       </div>
       {steps.length === 0 ? (
-        <p className="text-xs text-gray-500">No steps yet.</p>
+        <p className="text-xs text-stone-500">No steps yet.</p>
       ) : (
         <ol className="space-y-2">
           {steps.map((step, i) => (
             <li key={step.id} className="flex items-start gap-2">
-              <span className="mt-2 w-5 shrink-0 text-right text-sm text-gray-500">{i + 1}.</span>
+              <span className="mt-2 w-5 shrink-0 text-right text-sm text-stone-500">{i + 1}.</span>
               <textarea
                 aria-label={`Step ${i + 1}`}
                 value={step.text}
@@ -81,7 +81,7 @@ export default function RecipeStepsEditor({
         </ol>
       )}
       {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
-      <p className="text-xs text-gray-500 mt-1">Internal for now. Empty steps are dropped on save.</p>
+      <p className="text-xs text-stone-500 mt-1">Internal for now. Empty steps are dropped on save.</p>
     </div>
   );
 }

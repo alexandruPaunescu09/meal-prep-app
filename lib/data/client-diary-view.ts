@@ -125,7 +125,7 @@ export function buildClientDiaryView(data: ClientDiaryData, today: string): Clie
   return {
     today,
     from,
-    days: [...days].reverse(),
+    days: days.toReversed(),
     windows: { 7: windowOf(7), 30: windowOf(30) },
     streak: streaks(range, today),
     hasAnyActivity: range.some((d) => d.active),

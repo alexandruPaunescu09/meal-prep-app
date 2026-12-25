@@ -15,7 +15,7 @@ import {
 import type { Food } from "@/lib/supabase/types";
 
 const INPUT =
-  "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none";
+  "w-full px-3 py-2 border border-stone-300 rounded-lg text-sm text-stone-900 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none";
 
 const NUTRIENT_FIELDS: { key: keyof FoodEditForm; label: string }[] = [
   { key: "calories", label: "Calories (kcal)" },
@@ -85,7 +85,7 @@ export default function FoodEditModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="px-4 py-2 text-sm text-stone-700 border border-stone-300 rounded-lg hover:bg-stone-50"
           >
             Cancel
           </button>
@@ -93,7 +93,7 @@ export default function FoodEditModal({
             type="button"
             onClick={() => void save()}
             disabled={saving}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 disabled:opacity-50"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
             Save
@@ -177,7 +177,7 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="block text-sm font-medium text-gray-700 mb-1">{label}</span>
+      <span className="block text-sm font-medium text-stone-700 mb-1">{label}</span>
       {children}
       {error && <span className="block mt-1 text-xs text-red-600">{error}</span>}
     </label>

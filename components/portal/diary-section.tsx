@@ -34,9 +34,9 @@ export default function DiarySection({
   return (
     <section aria-label={label} className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-gray-900">
+        <h2 className="text-base font-semibold text-stone-900">
           {label}
-          <span className="ml-2 text-sm font-normal text-gray-500">
+          <span className="ml-2 text-sm font-normal text-stone-500">
             {formatNumber(Math.round(eatenKcal), 0)} kcal
           </span>
         </h2>
@@ -47,7 +47,7 @@ export default function DiarySection({
                 type="button"
                 onClick={() => onCopy(mealType)}
                 aria-label={`Copy ${label} from an earlier day`}
-                className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 active:bg-gray-200"
+                className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100 active:bg-stone-200"
               >
                 <Copy className="w-4 h-4" />
                 Copy

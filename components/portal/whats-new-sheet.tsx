@@ -60,7 +60,7 @@ export function WhatsNewSheet({
         <button
           type="button"
           onClick={() => finish()}
-          className="w-full min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700"
+          className="w-full min-h-[48px] rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800"
         >
           Got it
         </button>
@@ -75,8 +75,8 @@ export function WhatsNewSheet({
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-gray-900">{item.title}</p>
-                <p className="mt-0.5 text-sm text-gray-600">{item.body}</p>
+                <p className="text-sm font-bold text-stone-900">{item.title}</p>
+                <p className="mt-0.5 text-sm text-stone-600">{item.body}</p>
                 {item.href && item.href !== pathname && (
                   <button
                     type="button"
@@ -111,11 +111,11 @@ export function WhatsNewRow() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-3 min-h-[44px] text-left text-sm font-medium text-gray-900 hover:text-emerald-700"
+        className="flex w-full items-center gap-3 min-h-[44px] text-left text-sm font-medium text-stone-900 hover:text-emerald-700"
       >
-        <Sparkles className="w-4 h-4 text-gray-400" aria-hidden="true" />
+        <Sparkles className="w-4 h-4 text-stone-500" aria-hidden="true" />
         <span className="flex-1">What&apos;s new</span>
-        <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+        <ChevronRight className="w-4 h-4 text-stone-500" aria-hidden="true" />
       </button>
       {open && <WhatsNewSheet releaseIds={[RELEASES[0].id]} onClose={() => setOpen(false)} />}
     </>

@@ -64,7 +64,7 @@ type ChangedItem = {
 type ViewMode = "all" | "attention-first" | "attention-only";
 
 function pctBadge(pct: number | null) {
-  if (pct == null) return <span className="text-gray-400">-</span>;
+  if (pct == null) return <span className="text-stone-500">-</span>;
   const big = Math.abs(pct) >= BIG_CHANGE_PCT;
   const sign = pct > 0 ? "+" : "";
   return (
@@ -370,11 +370,11 @@ export default function ImportClient({
     <div className="mb-6">
       <Link
         href="/ingredients"
-        className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-2"
+        className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-700 mb-2"
       >
         <ArrowLeft className="w-4 h-4" /> Ingredients
       </Link>
-      <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+      <h1 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
         <ReceiptText className="w-6 h-6 text-emerald-600" /> Import receipt
       </h1>
     </div>
@@ -388,28 +388,28 @@ export default function ImportClient({
           <div className="flex items-center gap-2 text-emerald-700 font-semibold mb-3">
             <CheckCircle2 className="w-5 h-5" /> Prices updated
           </div>
-          <ul className="text-sm text-gray-700 space-y-1 mb-4">
+          <ul className="text-sm text-stone-700 space-y-1 mb-4">
             <li>{summary.updated} updated</li>
             <li>{summary.unchanged} unchanged</li>
             <li>{summary.skipped} skipped</li>
           </ul>
           {summary.changed.length > 0 && (
             <div className="mb-4">
-              <h2 className="text-sm font-semibold text-gray-900 mb-2">Price changes</h2>
+              <h2 className="text-sm font-semibold text-stone-900 mb-2">Price changes</h2>
               <ul className="divide-y border rounded-lg text-sm">
                 {summary.changed.map((c) => (
                   <li key={c.id}>
                     <Link
                       href={`/ingredients?edit=${c.id}`}
-                      className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-3 py-2 hover:bg-gray-50"
+                      className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-3 py-2 hover:bg-stone-50"
                     >
-                      <span className="font-medium text-gray-900 min-w-0 flex-1 basis-40 truncate">{c.name}</span>
-                      <span className="text-xs text-gray-600">
+                      <span className="font-medium text-stone-900 min-w-0 flex-1 basis-40 truncate">{c.name}</span>
+                      <span className="text-xs text-stone-600">
                         {c.oldPpu != null ? formatPricePerUnit(c.oldPpu, c.unit) : "No price yet"} →{" "}
-                        <span className="font-medium text-gray-900">{formatPricePerUnit(c.newPpu, c.unit)}</span>
+                        <span className="font-medium text-stone-900">{formatPricePerUnit(c.newPpu, c.unit)}</span>
                       </span>
                       {pctBadge(c.pct)}
-                      <ExternalLink className="w-3.5 h-3.5 text-gray-400" aria-hidden />
+                      <ExternalLink className="w-3.5 h-3.5 text-stone-500" aria-hidden />
                     </Link>
                   </li>
                 ))}
@@ -419,13 +419,13 @@ export default function ImportClient({
           <div className="flex gap-2">
             <Link
               href="/ingredients"
-              className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+              className="px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
             >
               Back to Ingredients
             </Link>
             <button
               onClick={resetAll}
-              className="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+              className="px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
             >
               Import another
             </button>
@@ -440,13 +440,13 @@ export default function ImportClient({
       <div>
         {header}
         <div className="max-w-xl space-y-4">
-          <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-sm text-gray-700 space-y-1">
-            <p className="font-medium text-gray-900">Update ingredient prices from a receipt</p>
+          <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-sm text-stone-700 space-y-1">
+            <p className="font-medium text-stone-900">Update ingredient prices from a receipt</p>
             <p>
               Upload receipt screenshots or invoice PDFs. The app reads each line and matches it to your
               ingredients, then you review the new prices before anything is saved.
             </p>
-            <p className="text-gray-500">
+            <p className="text-stone-500">
               Works best with Lidl Plus screenshots and Freshful PDFs. Up to {MAX_PARTS} parts, 4 MB in total
               (large screenshots are resized automatically).
             </p>
@@ -463,15 +463,15 @@ export default function ImportClient({
               void addFiles(e.dataTransfer.files);
             }}
             className={`flex flex-col items-center justify-center gap-2 p-8 border-2 border-dashed rounded-xl cursor-pointer text-center ${
-              dragOver ? "border-emerald-500 bg-emerald-50" : "border-gray-300 bg-white hover:bg-gray-50"
+              dragOver ? "border-emerald-500 bg-emerald-50" : "border-stone-300 bg-white hover:bg-stone-50"
             }`}
           >
-            <Upload className="w-6 h-6 text-gray-400" />
-            <span className="text-sm text-gray-700">
+            <Upload className="w-6 h-6 text-stone-500" />
+            <span className="text-sm text-stone-700">
               Choose receipt screenshots or PDF invoices
               <span className="hidden md:inline"> (or drop them here)</span>
             </span>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-stone-500">
               Photos, screenshots or PDFs · 4 MB max in total
             </span>
             <input
@@ -487,7 +487,7 @@ export default function ImportClient({
           </label>
 
           {preparing && (
-            <p className="text-sm text-gray-500 flex items-center gap-2">
+            <p className="text-sm text-stone-500 flex items-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" /> Preparing images…
             </p>
           )}
@@ -498,11 +498,11 @@ export default function ImportClient({
                 {files.map((f, i) => (
                   <li key={i} className="flex justify-between gap-2">
                     <span className="truncate">{f.name}</span>
-                    <span className="text-gray-400 shrink-0">{(f.size / 1024).toFixed(0)} KB</span>
+                    <span className="text-stone-500 shrink-0">{(f.size / 1024).toFixed(0)} KB</span>
                   </li>
                 ))}
               </ul>
-              <p className={tooBig ? "text-red-600 font-medium" : "text-gray-500"}>
+              <p className={tooBig ? "text-red-600 font-medium" : "text-stone-500"}>
                 Upload size: {(totalBytes / 1024 / 1024).toFixed(2)} MB / 4 MB ({prepared.length} part
                 {prepared.length === 1 ? "" : "s"})
               </p>
@@ -523,7 +523,7 @@ export default function ImportClient({
             <button
               onClick={submitParse}
               disabled={parsing || preparing || prepared.length === 0 || tooBig || tooManyParts}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm disabled:opacity-50"
             >
               {parsing ? <Loader2 className="w-4 h-4 animate-spin" /> : <ReceiptText className="w-4 h-4" />}
               {parsing ? "Reading receipt…" : "Read receipt"}
@@ -531,7 +531,7 @@ export default function ImportClient({
             {files.length > 0 && !parsing && (
               <button
                 onClick={resetAll}
-                className="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+                className="px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
               >
                 Clear
               </button>
@@ -548,7 +548,7 @@ export default function ImportClient({
     view === "attention-only"
       ? lines.filter(needsAttention)
       : view === "attention-first"
-        ? [...lines].sort((a, b) => Number(needsAttention(b)) - Number(needsAttention(a)))
+        ? lines.toSorted((a, b) => Number(needsAttention(b)) - Number(needsAttention(a)))
         : lines;
   const confCls = (l: ReviewLine) =>
     l.base.match_confidence === "low" && l.ingredient_id ? "bg-amber-50" : "";
@@ -557,11 +557,11 @@ export default function ImportClient({
     const d = derive(l);
     const unit = d.ing?.unit ?? l.base.package_unit ?? "";
     return (
-      <div className="text-xs text-gray-600">
+      <div className="text-xs text-stone-600">
         {d.ing ? (
           <>
             {d.oldPpu != null ? formatPricePerUnit(d.oldPpu, unit) : d.ing.price_per_unit == null ? "No price yet" : "-"} →{" "}
-            <span className="font-medium text-gray-900">
+            <span className="font-medium text-stone-900">
               {d.newPpu != null ? formatPricePerUnit(d.newPpu, unit) : "-"}
             </span>{" "}
             {pctBadge(d.pct)}
@@ -597,7 +597,7 @@ export default function ImportClient({
 
   const qtyInputs = (l: ReviewLine, mobile = false) => {
     const unit = l.ingredient_id ? byId.get(l.ingredient_id)?.unit : l.base.package_unit;
-    const lbl = mobile ? "block text-xs text-gray-500 mb-0.5" : "sr-only";
+    const lbl = mobile ? "block text-xs text-stone-500 mb-0.5" : "sr-only";
     const qtyId = `qty-${mobile ? "m" : "d"}-${l.uid}`;
     const priceId = `price-${mobile ? "m" : "d"}-${l.uid}`;
     return (
@@ -612,12 +612,12 @@ export default function ImportClient({
               inputMode="decimal"
               value={l.package_quantity}
               onChange={(e) => patch(l.uid, { package_quantity: e.target.value })}
-              className="w-20 px-2 py-1 border border-gray-300 rounded text-sm"
+              className="w-20 px-2 py-1 border border-stone-300 rounded text-sm"
             />
-            <span className="text-xs text-gray-500 w-7">{unit ?? ""}</span>
+            <span className="text-xs text-stone-500 w-7">{unit ?? ""}</span>
           </div>
         </div>
-        <span className="text-gray-400 text-xs pb-1.5">×</span>
+        <span className="text-stone-500 text-xs pb-1.5">×</span>
         <div>
           <label htmlFor={priceId} className={lbl}>
             Package price (lei)
@@ -628,15 +628,15 @@ export default function ImportClient({
               inputMode="decimal"
               value={l.package_price}
               onChange={(e) => patch(l.uid, { package_price: e.target.value })}
-              className="w-20 px-2 py-1 border border-gray-300 rounded text-sm"
+              className="w-20 px-2 py-1 border border-stone-300 rounded text-sm"
             />
-            <span className="text-xs text-gray-500">lei</span>
+            <span className="text-xs text-stone-500">lei</span>
           </div>
         </div>
         {mobile && l.base.line_total != null && (
-          <div className="ml-auto text-right text-xs text-gray-500">
+          <div className="ml-auto text-right text-xs text-stone-500">
             Line total
-            <div className="text-sm font-medium text-gray-900">{formatLei(l.base.line_total)}</div>
+            <div className="text-sm font-medium text-stone-900">{formatLei(l.base.line_total)}</div>
             {l.base.quantity != null && l.base.quantity !== 1 && <div>{l.base.quantity} × on receipt</div>}
           </div>
         )}
@@ -662,32 +662,32 @@ export default function ImportClient({
 
       <div className="bg-white rounded-xl border p-4 mb-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <label className="flex items-center gap-1.5">
-          <span className="text-gray-500">Store:</span>
+          <span className="text-stone-500">Store:</span>
           <input
             value={store}
             onChange={(e) => setStore(e.target.value)}
             required
             aria-label="Store"
             className={`w-32 px-2 py-1 border rounded text-sm font-medium ${
-              storeOk ? "border-gray-300" : "border-red-400 bg-red-50"
+              storeOk ? "border-stone-300" : "border-red-400 bg-red-50"
             }`}
           />
         </label>
         <label className="flex items-center gap-1.5">
-          <span className="text-gray-500">Date:</span>
+          <span className="text-stone-500">Date:</span>
           <input
             type="date"
             value={invoiceDate}
             onChange={(e) => setInvoiceDate(e.target.value)}
             aria-label="Invoice date"
-            className="px-2 py-1 border border-gray-300 rounded text-sm"
+            className="px-2 py-1 border border-stone-300 rounded text-sm"
           />
         </label>
         <span>
-          <span className="text-gray-500">Total:</span> <b>{result.total != null ? formatLei(result.total) : "-"}</b>
+          <span className="text-stone-500">Total:</span> <b>{result.total != null ? formatLei(result.total) : "-"}</b>
         </span>
         <span>
-          <span className="text-gray-500">Model:</span> {result.model}
+          <span className="text-stone-500">Model:</span> {result.model}
         </span>
       </div>
 
@@ -706,25 +706,25 @@ export default function ImportClient({
       )}
 
       <div className="bg-white rounded-xl border p-3 mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-gray-500 mr-1">Select:</span>
+        <span className="text-stone-500 mr-1">Select:</span>
         <button
           type="button"
           onClick={() => bulk((l) => !!l.ingredient_id)}
-          className="px-2.5 py-1 border border-gray-300 rounded-lg hover:bg-gray-50"
+          className="px-2.5 py-1 border border-stone-300 rounded-lg hover:bg-stone-50"
         >
           All matched
         </button>
         <button
           type="button"
           onClick={() => bulk((l) => (l.base.match_confidence === "low" && l.ingredient_id ? false : null))}
-          className="px-2.5 py-1 border border-gray-300 rounded-lg hover:bg-gray-50"
+          className="px-2.5 py-1 border border-stone-300 rounded-lg hover:bg-stone-50"
         >
           Deselect low-confidence
         </button>
         <button
           type="button"
           onClick={() => bulk((l) => (!l.base.is_food || !l.ingredient_id ? false : null))}
-          className="px-2.5 py-1 border border-gray-300 rounded-lg hover:bg-gray-50"
+          className="px-2.5 py-1 border border-stone-300 rounded-lg hover:bg-stone-50"
         >
           Deselect non-food / unmatched
         </button>
@@ -734,16 +734,16 @@ export default function ImportClient({
             const p = derive(l).pct;
             return p != null && Math.abs(p) >= 5;
           })}
-          className="px-2.5 py-1 border border-gray-300 rounded-lg hover:bg-gray-50"
+          className="px-2.5 py-1 border border-stone-300 rounded-lg hover:bg-stone-50"
         >
           Only changes ≥ 5%
         </button>
         <label className="flex items-center gap-1.5 sm:ml-auto">
-          <span className="text-gray-500">Show:</span>
+          <span className="text-stone-500">Show:</span>
           <select
             value={view}
             onChange={(e) => setView(e.target.value as ViewMode)}
-            className="px-2 py-1 border border-gray-300 rounded-lg bg-white"
+            className="px-2 py-1 border border-stone-300 rounded-lg bg-white"
           >
             <option value="all">All lines ({lines.length})</option>
             <option value="attention-first">Needs attention first ({attentionCount})</option>
@@ -752,14 +752,14 @@ export default function ImportClient({
         </label>
       </div>
       {visibleLines.length === 0 && (
-        <p className="text-sm text-gray-500 mb-4">No lines need attention.</p>
+        <p className="text-sm text-stone-500 mb-4">No lines need attention.</p>
       )}
 
       {/* Desktop table */}
       <div className="hidden md:block bg-white rounded-xl border mb-4">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs text-gray-500 border-b">
+            <tr className="text-left text-xs text-stone-500 border-b">
               <th className="p-3 w-8"></th>
               <th className="p-3">Receipt line</th>
               <th className="p-3 w-72">Ingredient</th>
@@ -779,11 +779,11 @@ export default function ImportClient({
                   />
                 </td>
                 <td className="p-3">
-                  <div className="font-medium text-gray-900">
-                    <span className="text-gray-400 font-normal">#{l.uid + 1}</span> {l.base.raw_name}
+                  <div className="font-medium text-stone-900">
+                    <span className="text-stone-500 font-normal">#{l.uid + 1}</span> {l.base.raw_name}
                   </div>
-                  <div className="text-xs text-gray-400">{l.base.raw_text}</div>
-                  {!l.base.is_food && <div className="text-xs text-gray-500">Non-food</div>}
+                  <div className="text-xs text-stone-500">{l.base.raw_text}</div>
+                  {!l.base.is_food && <div className="text-xs text-stone-500">Non-food</div>}
                   {l.base.match_confidence === "low" && l.ingredient_id && (
                     <div className="text-xs text-amber-700">Low confidence match</div>
                   )}
@@ -818,11 +818,11 @@ export default function ImportClient({
                 aria-label="Include line"
               />
               <div className="min-w-0">
-                <div className="font-medium text-gray-900 text-sm">
-                  <span className="text-gray-400 font-normal">#{l.uid + 1}</span> {l.base.raw_name}
+                <div className="font-medium text-stone-900 text-sm">
+                  <span className="text-stone-500 font-normal">#{l.uid + 1}</span> {l.base.raw_name}
                 </div>
-                <div className="text-xs text-gray-400 break-words">{l.base.raw_text}</div>
-                {!l.base.is_food && <div className="text-xs text-gray-500">Non-food</div>}
+                <div className="text-xs text-stone-500 break-words">{l.base.raw_text}</div>
+                {!l.base.is_food && <div className="text-xs text-stone-500">Non-food</div>}
                 {l.base.match_confidence === "low" && l.ingredient_id && (
                   <div className="text-xs text-amber-700">Low confidence match</div>
                 )}
@@ -837,15 +837,15 @@ export default function ImportClient({
             {createBtn(l)}
             {qtyInputs(l, true)}
             <div>
-              <span className="text-xs text-gray-500">Price per unit: </span>
+              <span className="text-xs text-stone-500">Price per unit: </span>
               {priceCell(l)}
             </div>
           </div>
         ))}
       </div>
 
-      <div className="sticky bottom-0 bg-gray-50/95 backdrop-blur border-t -mx-4 px-4 py-3 flex flex-wrap items-center gap-2">
-        <span className="text-sm text-gray-600 mr-auto">
+      <div className="sticky bottom-0 bg-stone-50/95 backdrop-blur border-t -mx-4 px-4 py-3 flex flex-wrap items-center gap-2">
+        <span className="text-sm text-stone-600 mr-auto">
           {applicable.length} of {lines.length} lines will be applied
           {invalidIncluded > 0 && (
             <span className="text-amber-700"> ({invalidIncluded} selected without ingredient/valid numbers)</span>
@@ -854,14 +854,14 @@ export default function ImportClient({
         <button
           onClick={() => void discard()}
           disabled={applying}
-          className="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+          className="px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
         >
           Discard
         </button>
         <button
           onClick={() => void approve()}
           disabled={applying || applicable.length === 0 || !storeOk}
-          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm disabled:opacity-50"
         >
           {applying && <Loader2 className="w-4 h-4 animate-spin" />}
           Approve

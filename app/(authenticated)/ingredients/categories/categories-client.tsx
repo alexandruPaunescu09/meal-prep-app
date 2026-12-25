@@ -362,17 +362,17 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
     <div className="max-w-2xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <Link href="/ingredients" className="p-2 hover:bg-gray-100 rounded-lg">
-            <ArrowLeft className="w-5 h-5 text-gray-500" />
+          <Link href="/ingredients" className="p-2 hover:bg-stone-100 rounded-lg">
+            <ArrowLeft className="w-5 h-5 text-stone-500" />
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Categories</h1>
-            <p className="text-sm text-gray-500 mt-0.5">Manage ingredient categories</p>
+            <h1 className="text-2xl font-bold text-stone-900">Categories</h1>
+            <p className="text-sm text-stone-500 mt-0.5">Manage ingredient categories</p>
           </div>
         </div>
         <button
           onClick={openAdd}
-          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+          className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
         >
           <Plus className="w-4 h-4" /> Add Category
         </button>
@@ -383,8 +383,8 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
         {items.map((cat, index) => (
           <li key={cat.id} className="bg-white rounded-xl border p-3 flex items-center gap-3">
             <div className="flex-1 min-w-0">
-              <p className="font-medium text-gray-900 truncate">{cat.name}</p>
-              <p className="text-xs text-gray-500">
+              <p className="font-medium text-stone-900 truncate">{cat.name}</p>
+              <p className="text-xs text-stone-500">
                 {plural(ingredientCounts[cat.slug] ?? 0, "ingredient")}
               </p>
             </div>
@@ -392,7 +392,7 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
           </li>
         ))}
         {items.length === 0 && (
-          <li className="bg-white rounded-xl border p-6 text-center text-sm text-gray-500">
+          <li className="bg-white rounded-xl border p-6 text-center text-sm text-stone-500">
             No categories yet.
           </li>
         )}
@@ -401,20 +401,20 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
       {/* Desktop: table */}
       <div className="hidden md:block bg-white rounded-xl border overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
+          <thead className="bg-stone-50 border-b">
             <tr>
-              <th className="px-4 py-3 text-left text-gray-600 font-medium">Name</th>
-              <th className="px-4 py-3 text-left text-gray-600 font-medium">Slug</th>
-              <th className="px-4 py-3 text-right text-gray-600 font-medium">Ingredients</th>
-              <th className="px-4 py-3 text-right text-gray-600 font-medium">Actions</th>
+              <th className="px-4 py-3 text-left text-stone-600 font-medium">Name</th>
+              <th className="px-4 py-3 text-left text-stone-600 font-medium">Slug</th>
+              <th className="px-4 py-3 text-right text-stone-600 font-medium">Ingredients</th>
+              <th className="px-4 py-3 text-right text-stone-600 font-medium">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y">
             {items.map((cat, index) => (
-              <tr key={cat.id} className="hover:bg-gray-50">
-                <td className="px-4 py-3 font-medium text-gray-900">{cat.name}</td>
-                <td className="px-4 py-3 text-gray-400 font-mono text-xs">{cat.slug}</td>
-                <td className="px-4 py-3 text-right text-gray-600">
+              <tr key={cat.id} className="hover:bg-stone-50">
+                <td className="px-4 py-3 font-medium text-stone-900">{cat.name}</td>
+                <td className="px-4 py-3 text-stone-500 font-mono text-xs">{cat.slug}</td>
+                <td className="px-4 py-3 text-right text-stone-600">
                   {ingredientCounts[cat.slug] ?? 0}
                 </td>
                 <td className="px-4 py-3">{renderActions(cat, index)}</td>
@@ -422,7 +422,7 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
             ))}
             {items.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-4 py-6 text-center text-sm text-gray-500">
+                <td colSpan={4} className="px-4 py-6 text-center text-sm text-stone-500">
                   No categories yet.
                 </td>
               </tr>
@@ -444,7 +444,7 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
             <button
               type="button"
               onClick={closeForm}
-              className="flex-1 py-2 px-4 border text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+              className="flex-1 py-2 px-4 border text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
             >
               Cancel
             </button>
@@ -452,7 +452,7 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
               type="submit"
               form="category-form"
               disabled={saving || !formName.trim()}
-              className="flex-1 py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+              className="flex-1 py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
             >
               {saving ? "Saving..." : editCategory ? "Rename" : "Add"}
             </button>
@@ -466,7 +466,7 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
             </p>
           )}
           <div>
-            <label htmlFor="category-name" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="category-name" className="block text-sm font-medium text-stone-700 mb-1">
               Name
             </label>
             <input
@@ -476,16 +476,16 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
               placeholder="e.g. Spices"
-              className="w-full px-3 py-2 border rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
+              className="w-full px-3 py-2 border rounded-lg text-stone-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
               required
             />
             {editCategory ? (
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-stone-500">
                 The slug stays <span className="font-mono">{editCategory.slug}</span>, so
                 existing ingredients keep working.
               </p>
             ) : formName.trim() ? (
-              <p className="mt-1 text-xs text-gray-400">Slug: {slugify(formName)}</p>
+              <p className="mt-1 text-xs text-stone-500">Slug: {slugify(formName)}</p>
             ) : null}
           </div>
         </form>
@@ -505,7 +505,7 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
               type="button"
               onClick={() => setMoveTarget(null)}
               disabled={moving}
-              className="flex-1 py-2 px-4 border text-gray-700 font-medium rounded-lg hover:bg-gray-50 disabled:opacity-50 text-sm"
+              className="flex-1 py-2 px-4 border text-stone-700 font-medium rounded-lg hover:bg-stone-50 disabled:opacity-50 text-sm"
             >
               Cancel
             </button>
@@ -521,12 +521,12 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
         }
       >
         {otherCategories.length === 0 ? (
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-stone-600">
             There is no other category to move these ingredients to. Add another category first.
           </p>
         ) : (
           <div className="space-y-2">
-            <label htmlFor="move-to-category" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="move-to-category" className="block text-sm font-medium text-stone-700">
               Move {moveCount === 1 ? "it" : `${moveCount} ingredients`} to
             </label>
             <select
@@ -534,7 +534,7 @@ export default function CategoriesClient({ categories, ingredientCounts }: Props
               value={moveToSlug}
               onChange={(e) => setMoveToSlug(e.target.value)}
               disabled={moving}
-              className="w-full px-3 py-2 border rounded-lg text-gray-900 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
+              className="w-full px-3 py-2 border rounded-lg text-stone-900 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
             >
               {otherCategories.map((c) => (
                 <option key={c.id} value={c.slug}>

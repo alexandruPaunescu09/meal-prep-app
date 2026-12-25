@@ -83,7 +83,7 @@ function qtyToNumber(qty: string): number {
 }
 
 const inputCls =
-  "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
+  "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
 
 export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
   const router = useRouter();
@@ -419,11 +419,11 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
     return (
       <div
         key={entry.id}
-        className="flex flex-wrap items-center gap-x-3 gap-y-1 bg-gray-50 rounded-lg px-3 py-2"
+        className="flex flex-wrap items-center gap-x-3 gap-y-1 bg-stone-50 rounded-lg px-3 py-2"
       >
         <div className="flex-1 min-w-[8rem]">
-          <p className="text-sm font-medium text-gray-900">{entry.ingredient.name}</p>
-          <p className="text-xs text-gray-500">
+          <p className="text-sm font-medium text-stone-900">{entry.ingredient.name}</p>
+          <p className="text-xs text-stone-500">
             {entry.toTaste
               ? "To taste · adds 0 kcal"
               : `${rowCost == null ? "Price pending" : formatLei(rowCost)} · ${Math.round(rowKcal)} kcal`}
@@ -439,13 +439,13 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
           )}
         </div>
         {isSeasoning && (
-          <label className="flex min-h-10 items-center gap-2 text-xs text-gray-700 md:min-h-8">
+          <label className="flex min-h-10 items-center gap-2 text-xs text-stone-700 md:min-h-8">
             <input
               type="checkbox"
               checked={entry.toTaste}
               onChange={(e) => setToTaste(entry.id, e.target.checked)}
               aria-label={`${entry.ingredient.name} to taste`}
-              className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+              className="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500"
             />
             To taste
           </label>
@@ -463,9 +463,9 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
             value={entry.toTaste ? "" : entry.qty}
             placeholder={entry.toTaste ? "—" : undefined}
             onChange={(e) => updateQty(entry.id, e.target.value)}
-            className="w-20 px-2 py-1.5 border rounded text-sm text-gray-900 text-right focus:ring-1 focus:ring-emerald-500 outline-none disabled:bg-gray-100 disabled:text-gray-400"
+            className="w-20 px-2 py-1.5 border rounded text-sm text-stone-900 text-right focus:ring-1 focus:ring-emerald-500 outline-none disabled:bg-stone-100 disabled:text-stone-400"
           />
-          <span className="text-xs text-gray-500 w-9">{entry.ingredient.unit}</span>
+          <span className="text-xs text-stone-500 w-9">{entry.ingredient.unit}</span>
         </div>
         <IconButton
           label={
@@ -493,7 +493,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
       <button
         type="button"
         onClick={handleCancel}
-        className="py-2 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+        className="py-2 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
       >
         Cancel
       </button>
@@ -501,7 +501,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
         type="submit"
         form="recipe-form"
         disabled={saving}
-        className="py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+        className="py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
       >
         {saving ? "Saving..." : recipe ? "Update Recipe" : "Create Recipe"}
       </button>
@@ -522,7 +522,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
           {/* Name + Portions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="recipe-name" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="recipe-name" className="block text-sm font-medium text-stone-700 mb-1">
                 Name *
               </label>
               <input
@@ -535,7 +535,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
               />
             </div>
             <div>
-              <label htmlFor="recipe-portions" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="recipe-portions" className="block text-sm font-medium text-stone-700 mb-1">
                 Portions *
               </label>
               <input
@@ -562,7 +562,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
           {/* Container Type */}
           {containerTypes.length > 0 && (
             <div>
-              <label htmlFor="recipe-container" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="recipe-container" className="block text-sm font-medium text-stone-700 mb-1">
                 Container Type
               </label>
               <select
@@ -584,7 +584,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
 
           {/* Final Weight */}
           <div>
-            <label htmlFor="recipe-weight" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="recipe-weight" className="block text-sm font-medium text-stone-700 mb-1">
               Final Weight (g)
             </label>
             <input
@@ -597,7 +597,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
               className={inputCls}
             />
             {finalWeight != null && finalWeight > 0 && portionsValid && (
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-stone-500 mt-1">
                 {Math.round(finalWeight / portions)}g per portion
               </p>
             )}
@@ -606,7 +606,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
           {/* Ingredients */}
           <div className="border-t pt-4">
             <div className="flex items-center justify-between gap-3 mb-3">
-              <h3 className="text-sm font-semibold text-gray-700">
+              <h3 className="text-sm font-semibold text-stone-700">
                 Ingredients ({mainEntries.length})
               </h3>
               <div className="flex items-center gap-3">
@@ -620,7 +620,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
                   onClick={() => setShowScale(true)}
                   disabled={!scalable}
                   title={scalable ? "Scale quantities to a calorie target" : "Needs ingredients with nutrition"}
-                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-stone-300 text-stone-700 rounded-lg hover:bg-stone-50 transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Scale
                 </button>
@@ -636,7 +636,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
             </div>
 
             {mainEntries.length === 0 ? (
-              <p className="text-sm text-gray-500 text-center py-4">
+              <p className="text-sm text-stone-500 text-center py-4">
                 No ingredients added yet.
               </p>
             ) : (
@@ -647,7 +647,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
           {/* Seasonings */}
           <div className="border-t pt-4">
             <div className="flex items-center justify-between gap-3 mb-1">
-              <h3 className="text-sm font-semibold text-gray-700">
+              <h3 className="text-sm font-semibold text-stone-700">
                 Seasonings ({seasoningEntries.length})
               </h3>
               <button
@@ -659,7 +659,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
                 Add Seasoning
               </button>
             </div>
-            <p className="text-xs text-gray-500 mb-3">
+            <p className="text-xs text-stone-500 mb-3">
               Spices, herbs, salt, oil, garlic and sauces. Customers see only their names. Weighed seasonings count in cost and calories.
             </p>
 
@@ -680,7 +680,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
             )}
 
             {seasoningEntries.length === 0 ? (
-              <p className="text-sm text-gray-500 text-center py-3">No seasonings added.</p>
+              <p className="text-sm text-stone-500 text-center py-3">No seasonings added.</p>
             ) : (
               <div className="space-y-2">{seasoningEntries.map(renderRow)}</div>
             )}
@@ -689,12 +689,12 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
           {/* Live summary (sticky while editing ingredients) */}
           {entries.length > 0 && (
             <div className="sticky bottom-0 z-10 bg-white/95 backdrop-blur border-t pt-3 pb-1">
-              <h3 className="text-sm font-semibold text-gray-700 mb-2">
+              <h3 className="text-sm font-semibold text-stone-700 mb-2">
                 Per Portion Summary
               </h3>
               <div className="grid grid-cols-5 gap-2">
                 <div className="bg-emerald-50 rounded-lg p-2 text-center">
-                  <p className="text-xs text-gray-500">Cost</p>
+                  <p className="text-xs text-stone-500">Cost</p>
                   <p
                     className={`font-bold text-emerald-700 ${
                       calc.unpricedCount > 0 ? "text-xs leading-tight" : "text-sm"
@@ -703,32 +703,32 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
                     {formatCost(calc.costPerPortion, calc.unpricedCount)}
                   </p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-2 text-center">
-                  <p className="text-xs text-gray-500">Calories</p>
-                  <p className="text-sm font-bold text-gray-900">
+                <div className="bg-stone-50 rounded-lg p-2 text-center">
+                  <p className="text-xs text-stone-500">Calories</p>
+                  <p className="text-sm font-bold text-stone-900">
                     {Math.round(calc.perPortion.calories)}
                   </p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-2 text-center">
-                  <p className="text-xs text-gray-500">Protein</p>
-                  <p className="text-sm font-bold text-gray-900">
+                <div className="bg-stone-50 rounded-lg p-2 text-center">
+                  <p className="text-xs text-stone-500">Protein</p>
+                  <p className="text-sm font-bold text-stone-900">
                     {formatNumber(calc.perPortion.protein, 1)}g
                   </p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-2 text-center">
-                  <p className="text-xs text-gray-500">Carbs</p>
-                  <p className="text-sm font-bold text-gray-900">
+                <div className="bg-stone-50 rounded-lg p-2 text-center">
+                  <p className="text-xs text-stone-500">Carbs</p>
+                  <p className="text-sm font-bold text-stone-900">
                     {formatNumber(calc.perPortion.carbs, 1)}g
                   </p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-2 text-center">
-                  <p className="text-xs text-gray-500">Fat</p>
-                  <p className="text-sm font-bold text-gray-900">
+                <div className="bg-stone-50 rounded-lg p-2 text-center">
+                  <p className="text-xs text-stone-500">Fat</p>
+                  <p className="text-sm font-bold text-stone-900">
                     {formatNumber(calc.perPortion.fat, 1)}g
                   </p>
                 </div>
               </div>
-              <p className="text-xs text-gray-500 mt-1.5">
+              <p className="text-xs text-stone-500 mt-1.5">
                 Total cost: {formatCost(calc.totalCost, calc.unpricedCount)} for {portionsValid ? portions : 1} portion
                 {(portionsValid ? portions : 1) > 1 ? "s" : ""}
               </p>
@@ -737,7 +737,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
 
           {/* Customer-facing description */}
           <div>
-            <label htmlFor="recipe-desc" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="recipe-desc" className="block text-sm font-medium text-stone-700 mb-1">
               Customer description
             </label>
             <textarea
@@ -748,14 +748,14 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
               placeholder="Shown to clients in the portal — short blurb about the dish."
               className={`${inputCls} resize-none`}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-stone-500 mt-1">
               Visible in the customer portal. Notes below stay internal.
             </p>
           </div>
 
           {/* Notes */}
           <div>
-            <label htmlFor="recipe-notes" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="recipe-notes" className="block text-sm font-medium text-stone-700 mb-1">
               Notes
             </label>
             <textarea
@@ -769,7 +769,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
 
           {/* Source link */}
           <div>
-            <label htmlFor="recipe-source-url" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="recipe-source-url" className="block text-sm font-medium text-stone-700 mb-1">
               Source link
             </label>
             <input
@@ -827,28 +827,28 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
           <button
             type="button"
             onClick={closePicker}
-            className="py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+            className="py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
           >
             Done{usedIds.size > 0 ? ` (${usedIds.size} added)` : ""}
           </button>
         }
       >
         <div className="relative mb-3">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by name or brand..."
             aria-label="Search ingredients"
-            className="w-full pl-10 pr-3 py-2 border rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
+            className="w-full pl-10 pr-3 py-2 border rounded-lg text-stone-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
           />
         </div>
         {!ingredientsLoaded ? (
-          <p className="text-sm text-gray-500 text-center py-4">Loading ingredients...</p>
+          <p className="text-sm text-stone-500 text-center py-4">Loading ingredients...</p>
         ) : allIngredients.length === 0 ? (
           <div className="text-center py-4">
-            <p className="text-sm text-gray-500">Your ingredient library is empty.</p>
+            <p className="text-sm text-stone-500">Your ingredient library is empty.</p>
             <Link
               href="/ingredients?new=1"
               className="mt-2 inline-block text-sm font-medium text-emerald-600 hover:text-emerald-700"
@@ -857,7 +857,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
             </Link>
           </div>
         ) : pickerResults.length === 0 ? (
-          <p className="text-sm text-gray-500 text-center py-4">
+          <p className="text-sm text-stone-500 text-center py-4">
             No ingredients match &ldquo;{searchQuery}&rdquo;.
           </p>
         ) : (
@@ -874,11 +874,11 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
                       className="w-full flex items-center justify-between gap-3 text-left px-3 py-2 rounded-lg hover:bg-emerald-50 disabled:hover:bg-transparent text-sm transition-colors"
                     >
                       <span className="min-w-0">
-                        <span className="font-medium text-gray-900">{ing.name}</span>
+                        <span className="font-medium text-stone-900">{ing.name}</span>
                         {ing.brand && (
-                          <span className="ml-1 text-xs text-gray-500">({ing.brand})</span>
+                          <span className="ml-1 text-xs text-stone-500">({ing.brand})</span>
                         )}
-                        <span className="block text-xs text-gray-500">
+                        <span className="block text-xs text-stone-500">
                           {humanizeSlug(ing.category)} ·{" "}
                           {ing.price_per_unit == null ? "Price pending" : formatPricePerUnit(ing.price_per_unit, ing.unit)}
                         </span>
@@ -895,7 +895,7 @@ export default function RecipeForm({ recipe, onClose }: RecipeFormProps) {
               })}
             </ul>
             {pickerResults.length > PICKER_LIMIT && (
-              <p className="text-xs text-gray-500 text-center pt-2">
+              <p className="text-xs text-stone-500 text-center pt-2">
                 Showing {PICKER_LIMIT} of {pickerResults.length} — type to narrow down.
               </p>
             )}

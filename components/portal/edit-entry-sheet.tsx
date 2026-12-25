@@ -114,7 +114,7 @@ export default function EditEntrySheet({
             }}
           >
             <div>
-              <label htmlFor="edit-amount" className="block text-sm font-medium text-gray-900 mb-1">
+              <label htmlFor="edit-amount" className="block text-sm font-medium text-stone-900 mb-1">
                 Amount ({UNIT_SUFFIX[entry.quantity_unit]})
               </label>
               <input
@@ -123,7 +123,7 @@ export default function EditEntrySheet({
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 aria-invalid={quantity === null}
-                className="w-full min-h-[44px] px-3 rounded-lg border border-gray-300 bg-white text-gray-900 text-base md:text-sm"
+                className="w-full min-h-[44px] px-3 rounded-lg border border-stone-300 bg-white text-stone-900 text-base md:text-sm"
               />
               {quantity === null && (
                 <p className="text-xs text-red-600 mt-1">Enter an amount between 0 and 5000.</p>
@@ -133,20 +133,20 @@ export default function EditEntrySheet({
             <button
               type="submit"
               disabled={!changed || quantity === null}
-              className="w-full min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-medium disabled:opacity-50"
+              className="w-full min-h-[48px] rounded-xl bg-emerald-700 text-white text-sm font-medium disabled:opacity-50"
             >
               Save changes
             </button>
           </form>
         ) : (
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-stone-600">
             This food is no longer in the catalog, so it cannot be edited. You logged{" "}
             {formatEntryAmount(entry.quantity, entry.quantity_unit)}; you can still delete it.
           </p>
         )}
 
-        <details className="group rounded-xl border border-gray-200">
-          <summary className="cursor-pointer min-h-[44px] flex items-center px-3 text-sm font-medium text-gray-800">
+        <details className="group rounded-xl border border-stone-200">
+          <summary className="cursor-pointer min-h-[44px] flex items-center px-3 text-sm font-medium text-stone-800">
             Nutrition label
           </summary>
           <div className="p-2">

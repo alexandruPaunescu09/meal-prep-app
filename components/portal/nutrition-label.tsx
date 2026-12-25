@@ -20,26 +20,26 @@ export default function NutritionLabel({ entry }: { entry: FoodLogEntry }) {
   const micros = micronutrientRows(label.total);
 
   return (
-    <section aria-label="Nutrition label" className="rounded-xl border border-gray-200 overflow-hidden">
+    <section aria-label="Nutrition label" className="rounded-xl border border-stone-200 overflow-hidden">
       <table className="w-full text-sm">
-        <thead className="bg-gray-50 text-xs text-gray-600">
+        <thead className="bg-stone-50 text-xs text-stone-600">
           <tr>
             <th scope="col" className="text-left font-medium px-3 py-2">Nutrition</th>
             <th scope="col" className="text-right font-medium px-3 py-2">Logged amount</th>
             {second && <th scope="col" className="text-right font-medium px-3 py-2">{second.heading}</th>}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-stone-100">
           {MACRO_NUTRIENTS.map((def) => {
             const key = def.key as keyof NutritionTotals & string;
             return (
               <tr key={def.key}>
-                <th scope="row" className="text-left font-normal text-gray-700 px-3 py-1.5">{def.label}</th>
-                <td className="text-right text-gray-900 px-3 py-1.5">
+                <th scope="row" className="text-left font-normal text-stone-700 px-3 py-1.5">{def.label}</th>
+                <td className="text-right text-stone-900 px-3 py-1.5">
                   {n(label.total[key] as number)} {def.unit}
                 </td>
                 {second && (
-                  <td className="text-right text-gray-600 px-3 py-1.5">
+                  <td className="text-right text-stone-600 px-3 py-1.5">
                     {n(second.values[key] as number)} {def.unit}
                   </td>
                 )}
@@ -50,12 +50,12 @@ export default function NutritionLabel({ entry }: { entry: FoodLogEntry }) {
             const per = second?.values.micronutrients[m.key];
             return (
               <tr key={m.key}>
-                <th scope="row" className="text-left font-normal text-gray-700 px-3 py-1.5">{m.label}</th>
-                <td className="text-right text-gray-900 px-3 py-1.5">
+                <th scope="row" className="text-left font-normal text-stone-700 px-3 py-1.5">{m.label}</th>
+                <td className="text-right text-stone-900 px-3 py-1.5">
                   {n(m.amount)} {m.unit}
                 </td>
                 {second && (
-                  <td className="text-right text-gray-600 px-3 py-1.5">
+                  <td className="text-right text-stone-600 px-3 py-1.5">
                     {per != null ? `${n(per)} ${m.unit}` : "—"}
                   </td>
                 )}
@@ -64,7 +64,7 @@ export default function NutritionLabel({ entry }: { entry: FoodLogEntry }) {
           })}
         </tbody>
       </table>
-      <p className="text-[11px] text-gray-500 px-3 py-2 border-t border-gray-100">{NUTRITION_DISCLAIMER}</p>
+      <p className="text-xs text-stone-500 px-3 py-2 border-t border-stone-100">{NUTRITION_DISCLAIMER}</p>
     </section>
   );
 }

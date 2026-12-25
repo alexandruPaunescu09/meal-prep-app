@@ -7,7 +7,7 @@ import { buildWeightChart, type WeightPoint } from "@/lib/portal/weight";
 
 const W = 340;
 const H = 200;
-const PAD = { top: 12, right: 12, bottom: 24, left: 36 };
+const PAD = { top: 14, right: 12, bottom: 26, left: 40 };
 
 interface Props {
   logs: WeightPoint[];
@@ -52,8 +52,8 @@ export default function WeightChart({ logs, target, summary }: Props) {
       >
         {geo.yTicks.map((t) => (
           <g key={t.value}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={t.y} y2={t.y} className="stroke-gray-200" strokeWidth={1} />
-            <text x={PAD.left - 6} y={t.y + 4} textAnchor="end" className="fill-gray-500" fontSize={11}>
+            <line x1={PAD.left} x2={W - PAD.right} y1={t.y} y2={t.y} className="stroke-stone-200" strokeWidth={1} />
+            <text x={PAD.left - 6} y={t.y + 4} textAnchor="end" className="fill-stone-500" fontSize={12}>
               {formatKg(t.value)}
             </text>
           </g>
@@ -70,13 +70,13 @@ export default function WeightChart({ logs, target, summary }: Props) {
               strokeDasharray="5 4"
               data-testid="goal-line"
             />
-            <text x={W - PAD.right} y={geo.goalY - 5} textAnchor="end" className="fill-amber-700" fontSize={11}>
+            <text x={W - PAD.right} y={geo.goalY - 5} textAnchor="end" className="fill-amber-700" fontSize={12}>
               Goal {formatKg(target)} kg
             </text>
           </g>
         )}
         {geo.points.length > 1 && (
-          <path d={geo.path} fill="none" className="stroke-emerald-600" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={geo.path} fill="none" className="stroke-emerald-700" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         )}
         {geo.points.map((p, i) => (
           <circle
@@ -84,23 +84,23 @@ export default function WeightChart({ logs, target, summary }: Props) {
             cx={p.x}
             cy={p.y}
             r={i === active ? 5 : 4}
-            className="fill-emerald-600 stroke-white"
+            className="fill-emerald-700 stroke-white"
             strokeWidth={2}
           />
         ))}
         {sel && (
-          <line x1={sel.x} x2={sel.x} y1={PAD.top} y2={H - PAD.bottom} className="stroke-gray-300" strokeWidth={1} />
+          <line x1={sel.x} x2={sel.x} y1={PAD.top} y2={H - PAD.bottom} className="stroke-stone-300" strokeWidth={1} />
         )}
-        <text x={first.x} y={H - 6} textAnchor={geo.points.length > 1 ? "start" : "middle"} className="fill-gray-500" fontSize={11}>
+        <text x={first.x} y={H - 6} textAnchor={geo.points.length > 1 ? "start" : "middle"} className="fill-stone-500" fontSize={12}>
           {formatShortDate(first.log_date)}
         </text>
         {geo.points.length > 1 && (
-          <text x={last.x} y={H - 6} textAnchor="end" className="fill-gray-500" fontSize={11}>
+          <text x={last.x} y={H - 6} textAnchor="end" className="fill-stone-500" fontSize={12}>
             {formatShortDate(last.log_date)}
           </text>
         )}
       </svg>
-      <figcaption className="text-xs text-gray-500 min-h-[1rem]" aria-hidden="true">
+      <figcaption className="text-xs text-stone-500 min-h-[1rem]" aria-hidden="true">
         {sel ? `${formatShortDate(sel.log_date)}: ${formatKg(sel.weight_kg)} kg` : "Touch the chart to see a day."}
       </figcaption>
     </figure>

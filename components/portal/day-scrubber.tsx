@@ -9,6 +9,7 @@ import {
   parseLocalDate,
 } from "@/lib/portal/entry-helpers";
 import { formatDate, formatShortDate } from "@/lib/format";
+import { navigateDayWithTransition } from "./day-transition";
 import CalendarPicker from "./calendar-picker";
 
 interface Props {
@@ -103,8 +104,11 @@ export default function DayScrubber({
     }
     slideAnchorRef.current = target;
 
-    // 4. fire navigation
-    router.push(`/portal?date=${target}`);
+    // 4. fire navigation with directional transition
+    const direction = delta >= 0 ? "day-forward" : "day-backward";
+    navigateDayWithTransition(direction, () => {
+      router.push(`/portal?date=${target}`);
+    });
   }
 
   function shift(delta: number) {
@@ -114,10 +118,13 @@ export default function DayScrubber({
   function pickFromCalendar(dateStr: string) {
     // Calendar picks: snap + pending + navigate, but no slide. Picker
     // closes itself via its own selectedDate-prop watcher (Task 2.4).
+    const direction = compareLocalDate(dateStr, displayDate) >= 0 ? "day-forward" : "day-backward";
     onPendingChange(dateStr);
     slideAnchorRef.current = dateStr;
     setSlideOffsetPx(0);
-    router.push(`/portal?date=${dateStr}`);
+    navigateDayWithTransition(direction, () => {
+      router.push(`/portal?date=${dateStr}`);
+    });
   }
 
   // Reset the slide anchor whenever the prop catches up — keeps daysBetween
@@ -144,7 +151,7 @@ export default function DayScrubber({
           <button
             type="button"
             onClick={() => setCalendarOpen(true)}
-            className="inline-flex items-center gap-1.5 text-xs text-gray-600 px-2.5 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 min-h-[36px]"
+            className="inline-flex items-center gap-1.5 text-xs text-stone-600 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 min-h-[36px]"
             aria-label="Open calendar"
           >
             <CalendarDays className="w-4 h-4" />
@@ -156,10 +163,10 @@ export default function DayScrubber({
           <button
             type="button"
             onClick={() => shift(-1)}
-            className="p-2 rounded-lg hover:bg-gray-100 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="p-2 rounded-lg hover:bg-stone-100 min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Previous day"
           >
-            <ChevronLeft className="w-5 h-5 text-gray-600" />
+            <ChevronLeft className="w-5 h-5 text-stone-600" />
           </button>
           <div
             ref={stripRef}
@@ -177,15 +184,16 @@ export default function DayScrubber({
               const dt = parseLocalDate(d)!;
               const weekday = formatShortDate(dt).split(" ")[0];
               const dayNum = dt.getDate();
+              const pulse = (pulseTick[d] ?? 0) > 0;
               const base =
-                "flex flex-col items-center justify-center min-h-[56px] rounded-xl border text-sm font-medium";
+                "flex flex-col items-center justify-center min-h-[58px] rounded-xl border text-sm font-medium transition-colors";
               const stateClass = isSelected
-                ? "bg-emerald-600 text-white border-emerald-600"
+                ? "bg-emerald-700 text-white border-emerald-700 shadow-sm"
                 : isToday
                 ? "bg-white text-emerald-700 border-emerald-400"
                 : hasPlan
-                ? "bg-white text-gray-900 border-gray-200 hover:border-gray-300"
-                : "bg-white text-gray-600 border-gray-100 hover:border-gray-200";
+                ? "bg-white text-stone-900 border-stone-200 hover:border-stone-300"
+                : "bg-white text-stone-600 border-stone-100 hover:border-stone-200";
               return (
                 <button
                   key={`${d}-${pulseTick[d] ?? 0}`}
@@ -196,12 +204,12 @@ export default function DayScrubber({
                   }`}
                   aria-pressed={isSelected}
                   aria-current={isToday ? "date" : undefined}
-                  className={`${base} ${stateClass} animate-tap-pulse`}
+                  className={`${base} ${stateClass} ${pulse ? "animate-tap-pulse" : ""}`}
                 >
-                  <span className="text-[10px] uppercase tracking-wide opacity-80">
-                    {weekday}
+                  <span className="text-xs uppercase tracking-wide opacity-85 leading-none">
+                    {weekday.slice(0, 2)}
                   </span>
-                  <span className="text-base leading-tight">{dayNum}</span>
+                  <span className="text-base leading-tight mt-0.5 tabular-nums">{dayNum}</span>
                   <span
                     aria-hidden="true"
                     className={`mt-0.5 w-1.5 h-1.5 rounded-full ${
@@ -219,10 +227,10 @@ export default function DayScrubber({
           <button
             type="button"
             onClick={() => shift(1)}
-            className="p-2 rounded-lg hover:bg-gray-100 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="p-2 rounded-lg hover:bg-stone-100 min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Next day"
           >
-            <ChevronRight className="w-5 h-5 text-gray-600" />
+            <ChevronRight className="w-5 h-5 text-stone-600" />
           </button>
         </div>
       </div>

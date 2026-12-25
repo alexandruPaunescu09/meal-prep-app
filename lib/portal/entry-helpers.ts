@@ -8,7 +8,7 @@ const MEAL_ORDER: Record<string, number> = {
 };
 
 export function sortByMealType<T extends { meal_type: string }>(entries: T[]): T[] {
-  return [...entries].sort(
+  return entries.toSorted(
     (a, b) => (MEAL_ORDER[a.meal_type] ?? 9) - (MEAL_ORDER[b.meal_type] ?? 9)
   );
 }

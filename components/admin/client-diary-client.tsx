@@ -21,9 +21,9 @@ const n0 = (v: number | null | undefined) => (v == null ? "—" : formatNumber(M
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="bg-white rounded-xl border border-stone-200 p-4">
-      <p className="text-xs font-medium text-gray-500">{label}</p>
-      <p className="mt-1 text-xl font-bold text-gray-900 tabular-nums">{value}</p>
-      {sub && <p className="mt-0.5 text-xs text-gray-500">{sub}</p>}
+      <p className="text-xs font-medium text-stone-500">{label}</p>
+      <p className="mt-1 text-xl font-bold text-stone-900 tabular-nums">{value}</p>
+      {sub && <p className="mt-0.5 text-xs text-stone-500">{sub}</p>}
     </div>
   );
 }
@@ -83,15 +83,15 @@ export default function ClientDiaryClient({
 
   return (
     <div>
-      <Link href="/clients" className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-emerald-700">
+      <Link href="/clients" className="inline-flex items-center gap-1 text-sm text-stone-600 hover:text-emerald-700">
         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         All clients
       </Link>
 
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold text-gray-900 break-words">{client.name}</h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
+          <h1 className="text-2xl font-bold text-stone-900 break-words">{client.name}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
             <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${portalStatusColor(client.portal_status)}`}>
               Portal: {portalStatusLabel(client.portal_status)}
             </span>
@@ -109,7 +109,7 @@ export default function ClientDiaryClient({
               aria-pressed={windowDays === n}
               onClick={() => setWindowDays(n)}
               className={`px-3 py-1.5 rounded-md font-medium ${
-                windowDays === n ? "bg-emerald-600 text-white" : "text-gray-600 hover:bg-gray-50"
+                windowDays === n ? "bg-emerald-700 text-white" : "text-stone-600 hover:bg-stone-50"
               }`}
             >
               Last {n} days
@@ -120,10 +120,10 @@ export default function ClientDiaryClient({
 
       {!isPortal && !view.hasAnyActivity && (
         <div className="mt-6 text-center py-12 bg-white rounded-xl border border-stone-200">
-          <p className="text-gray-700 font-medium">
+          <p className="text-stone-700 font-medium">
             {client.portal_status === "invited" ? "Invitation sent, no portal account yet." : "This client has no portal account."}
           </p>
-          <p className="mt-1 text-sm text-gray-500">The diary fills in once the client signs in and starts logging.</p>
+          <p className="mt-1 text-sm text-stone-500">The diary fills in once the client signs in and starts logging.</p>
         </div>
       )}
 
@@ -131,7 +131,7 @@ export default function ClientDiaryClient({
         <>
           <section className="mt-6" aria-label={`Summary, last ${windowDays} days`}>
             {s.activeDays === 0 ? (
-              <p className="bg-white rounded-xl border border-stone-200 p-4 text-sm text-gray-600">
+              <p className="bg-white rounded-xl border border-stone-200 p-4 text-sm text-stone-600">
                 No eaten meals or logged foods in the last {windowDays} days.
               </p>
             ) : (
@@ -161,17 +161,17 @@ export default function ClientDiaryClient({
           </section>
 
           <section className="mt-6" aria-labelledby="top-foods-h">
-            <h2 id="top-foods-h" className="text-sm font-semibold text-gray-700 mb-2">
+            <h2 id="top-foods-h" className="text-sm font-semibold text-stone-700 mb-2">
               Top off-plan foods
             </h2>
             {w.topFoods.length === 0 ? (
-              <p className="bg-white rounded-xl border border-stone-200 p-4 text-sm text-gray-600">
+              <p className="bg-white rounded-xl border border-stone-200 p-4 text-sm text-stone-600">
                 Nothing logged outside the plan in the last {windowDays} days.
               </p>
             ) : (
               <div className="bg-white rounded-xl border border-stone-200 overflow-hidden">
                 <table className="w-full text-sm">
-                  <thead className="bg-gray-50 text-xs text-gray-500">
+                  <thead className="bg-stone-50 text-xs text-stone-500">
                     <tr>
                       <th scope="col" className="text-left font-medium px-4 py-2">Food</th>
                       <th scope="col" className="text-right font-medium px-3 py-2">Times</th>
@@ -182,14 +182,14 @@ export default function ClientDiaryClient({
                   <tbody className="divide-y">
                     {w.topFoods.map((f) => (
                       <tr key={f.key}>
-                        <td className="px-4 py-2 text-gray-900 break-words">
+                        <td className="px-4 py-2 text-stone-900 break-words">
                           {f.name}
-                          {f.brand && <span className="text-gray-500"> · {f.brand}</span>}
-                          {f.kind === "quick" && <span className="text-gray-500"> · quick add</span>}
+                          {f.brand && <span className="text-stone-500"> · {f.brand}</span>}
+                          {f.kind === "quick" && <span className="text-stone-500"> · quick add</span>}
                         </td>
                         <td className="px-3 py-2 text-right">{f.count}</td>
                         <td className="px-3 py-2 text-right font-medium">{n0(f.calories)}</td>
-                        <td className="px-4 py-2 text-right text-gray-600 hidden sm:table-cell">{formatShortDate(f.lastDate)}</td>
+                        <td className="px-4 py-2 text-right text-stone-600 hidden sm:table-cell">{formatShortDate(f.lastDate)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -199,12 +199,12 @@ export default function ClientDiaryClient({
           </section>
 
           <section className="mt-6" aria-labelledby="days-h">
-            <h2 id="days-h" className="text-sm font-semibold text-gray-700 mb-2">
+            <h2 id="days-h" className="text-sm font-semibold text-stone-700 mb-2">
               Day by day
             </h2>
             <div className="hidden md:block bg-white rounded-xl border border-stone-200 overflow-hidden">
               <table className="w-full text-sm">
-                <thead className="bg-gray-50 text-xs text-gray-500">
+                <thead className="bg-stone-50 text-xs text-stone-500">
                   <tr>
                     <th scope="col" className="text-left font-medium px-4 py-2">Date</th>
                     <th scope="col" className="text-right font-medium px-3 py-2">kcal</th>
@@ -218,7 +218,7 @@ export default function ClientDiaryClient({
                 </thead>
                 <tbody className="divide-y">
                   {view.days.map((d) => (
-                    <tr key={d.date} className="hover:bg-gray-50">
+                    <tr key={d.date} className="hover:bg-stone-50">
                       <td className="px-4 py-2 whitespace-nowrap">
                         <button type="button" onClick={() => setDay(d.date)} className="font-medium text-emerald-700 hover:underline">
                           {formatShortDate(d.date)}
@@ -226,19 +226,19 @@ export default function ClientDiaryClient({
                       </td>
                       <td className="px-3 py-2 text-right whitespace-nowrap">
                         <span className="font-medium">{n0(d.diary.eaten.calories)}</span>
-                        <span className="text-gray-500"> / {n0(d.targets.calories)}</span>
+                        <span className="text-stone-500"> / {n0(d.targets.calories)}</span>
                       </td>
                       <td className="px-3 py-2 text-right">{n0(d.diary.eaten.protein)} g</td>
                       <td className="px-3 py-2 text-right">{n0(d.diary.eaten.carbs)} g</td>
                       <td className="px-3 py-2 text-right">{n0(d.diary.eaten.fat)} g</td>
-                      <td className="px-3 py-2 text-gray-600">{d.planMeals.length ? planStat(d) : "—"}</td>
+                      <td className="px-3 py-2 text-stone-600">{d.planMeals.length ? planStat(d) : "—"}</td>
                       <td className="px-3 py-2 text-right">{d.diary.counts.logged}</td>
                       <td className="px-3 py-2 text-right">
                         <button
                           type="button"
                           onClick={() => setDay(d.date)}
                           aria-label={`Open ${formatDate(d.date)}`}
-                          className="text-gray-400 hover:text-emerald-700"
+                          className="text-stone-500 hover:text-emerald-700"
                         >
                           <ChevronRight className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -257,16 +257,16 @@ export default function ClientDiaryClient({
                     className="w-full text-left bg-white rounded-xl border border-stone-200 p-3 min-h-[44px]"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-medium text-gray-900">{formatShortDate(d.date)}</span>
+                      <span className="font-medium text-stone-900">{formatShortDate(d.date)}</span>
                       <span className="text-sm">
                         <span className="font-semibold tabular-nums">{n0(d.diary.eaten.calories)}</span>
-                        <span className="text-gray-500"> / {n0(d.targets.calories)} kcal</span>
+                        <span className="text-stone-500"> / {n0(d.targets.calories)} kcal</span>
                       </span>
                     </span>
-                    <span className="block text-xs text-gray-600 mt-1">
+                    <span className="block text-xs text-stone-600 mt-1">
                       P {n0(d.diary.eaten.protein)} · C {n0(d.diary.eaten.carbs)} · F {n0(d.diary.eaten.fat)} g
                     </span>
-                    <span className="block text-xs text-gray-500 mt-0.5">
+                    <span className="block text-xs text-stone-500 mt-0.5">
                       {d.planMeals.length ? `${planStat(d)} · ` : ""}
                       {d.diary.counts.logged} logged
                     </span>
@@ -279,13 +279,13 @@ export default function ClientDiaryClient({
       )}
 
       <section className="mt-6 mb-8" aria-labelledby="weight-h">
-        <h2 id="weight-h" className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+        <h2 id="weight-h" className="text-sm font-semibold text-stone-700 mb-2 flex items-center gap-2">
           <Scale className="w-4 h-4" aria-hidden="true" />
           Weight trend
         </h2>
         <div className="bg-white rounded-xl border border-stone-200 p-4">
           {weights.length === 0 ? (
-            <p className="text-sm text-gray-600">No weight logged yet.</p>
+            <p className="text-sm text-stone-600">No weight logged yet.</p>
           ) : (
             <>
               <WeightChart
@@ -293,9 +293,9 @@ export default function ClientDiaryClient({
                 target={client.target_weight_kg}
                 summary={`Weight chart with ${weights.length} logs. Latest ${formatKg(wStats.latest!.weight_kg)} kg on ${formatDate(wStats.latest!.log_date)}.`}
               />
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
                 <span>
-                  Latest: <strong className="text-gray-900">{formatKg(wStats.latest!.weight_kg)} kg</strong> on{" "}
+                  Latest: <strong className="text-stone-900">{formatKg(wStats.latest!.weight_kg)} kg</strong> on{" "}
                   {formatDate(wStats.latest!.log_date)}
                 </span>
                 {wStats.change != null && <span>Change since first log: {wStats.change > 0 ? "+" : ""}{formatKg(wStats.change)} kg</span>}

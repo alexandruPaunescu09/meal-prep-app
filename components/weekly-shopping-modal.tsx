@@ -168,7 +168,7 @@ export default function WeeklyShoppingModal({
           <div className="flex-1">
             <label
               htmlFor="shopping-week"
-              className="block text-xs font-medium text-gray-700 mb-1"
+              className="block text-xs font-medium text-stone-700 mb-1"
             >
               Week
             </label>
@@ -176,7 +176,7 @@ export default function WeeklyShoppingModal({
               id="shopping-week"
               value={selectedWeek}
               onChange={(e) => setSelectedWeek(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg text-gray-900 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+              className="w-full px-3 py-2 border rounded-lg text-stone-900 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
             >
               {weekOptions.map((w) => (
                 <option key={w} value={w}>
@@ -195,7 +195,7 @@ export default function WeeklyShoppingModal({
           </IconButton>
         </div>
         {plans.length > 0 && (
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-stone-500">
             Plans included ({plans.length}):{" "}
             {plans.map((p) => p.client?.name ?? p.name).join(", ")}
           </p>
