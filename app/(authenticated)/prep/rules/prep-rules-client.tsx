@@ -84,29 +84,29 @@ export default function PrepRulesClient({ rules, ingredients, categories }: Prop
             href="/prep"
             aria-label="Back to prep schedule"
             title="Back to prep schedule"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg hover:bg-gray-100"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg hover:bg-stone-100"
           >
-            <ArrowLeft className="w-5 h-5 text-gray-500" />
+            <ArrowLeft className="w-5 h-5 text-stone-500" />
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900">Prep Rules</h1>
+          <h1 className="text-2xl font-bold text-stone-900">Prep Rules</h1>
         </div>
         <button
           onClick={() => { setEditRule(undefined); setShowForm(true); }}
-          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+          className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
         >
           <Plus className="w-4 h-4" /> Add rule
         </button>
       </div>
 
       <div className="relative mb-3">
-        <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by ingredient, category, prep type or notes"
           aria-label="Search prep rules"
-          className="w-full pl-9 pr-3 py-2 border rounded-lg text-sm text-gray-900 bg-white"
+          className="w-full pl-9 pr-3 py-2 border rounded-lg text-sm text-stone-900 bg-white"
         />
       </div>
 
@@ -115,7 +115,7 @@ export default function PrepRulesClient({ rules, ingredients, categories }: Prop
           onClick={() => setFilterCategory("all")}
           aria-pressed={filterCategory === "all"}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap ${
-            filterCategory === "all" ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-600"
+            filterCategory === "all" ? "bg-emerald-100 text-emerald-700" : "bg-stone-100 text-stone-600"
           }`}
         >
           All
@@ -126,7 +126,7 @@ export default function PrepRulesClient({ rules, ingredients, categories }: Prop
             onClick={() => setFilterCategory(cat.slug)}
             aria-pressed={filterCategory === cat.slug}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap ${
-              filterCategory === cat.slug ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-600"
+              filterCategory === cat.slug ? "bg-emerald-100 text-emerald-700" : "bg-stone-100 text-stone-600"
             }`}
           >
             {cat.name}
@@ -136,7 +136,7 @@ export default function PrepRulesClient({ rules, ingredients, categories }: Prop
 
       {filtered.length === 0 ? (
         <div className="text-center py-12 px-4 bg-white rounded-xl border">
-          <p className="text-gray-500">
+          <p className="text-stone-500">
             {rules.length === 0
               ? "No prep rules yet. Add one to get started."
               : "No prep rules match your search or filter."}
@@ -149,18 +149,18 @@ export default function PrepRulesClient({ rules, ingredients, categories }: Prop
             {filtered.map((rule) => (
               <li key={rule.id} className="bg-white rounded-xl border p-3 flex items-start gap-3">
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-gray-900 truncate">
+                  <p className="font-medium text-stone-900 truncate">
                     {targetLabel(rule)}
-                    {rule.ingredient && <span className="ml-1 text-xs text-gray-400">(specific)</span>}
+                    {rule.ingredient && <span className="ml-1 text-xs text-stone-500">(specific)</span>}
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-gray-600">
+                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-stone-600">
                     <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 font-medium">
                       {PREP_TYPE_LABELS[rule.prep_type] ?? rule.prep_type}
                     </span>
                     <span>{rule.advance_days} day{rule.advance_days === 1 ? "" : "s"} before</span>
                     {rule.time_estimate_minutes != null && <span>{rule.time_estimate_minutes} min</span>}
                   </div>
-                  {rule.notes && <p className="text-xs text-gray-500 mt-1">{rule.notes}</p>}
+                  {rule.notes && <p className="text-xs text-stone-500 mt-1">{rule.notes}</p>}
                 </div>
                 <div className="flex shrink-0 -my-1">
                   <IconButton label={`Edit prep rule for ${targetLabel(rule)}`} tone="primary" onClick={() => { setEditRule(rule); setShowForm(true); }}>
@@ -177,31 +177,31 @@ export default function PrepRulesClient({ rules, ingredients, categories }: Prop
           {/* Desktop: table */}
           <div className="hidden md:block bg-white rounded-xl border overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 border-b">
+              <thead className="bg-stone-50 border-b">
                 <tr>
-                  <th scope="col" className="px-4 py-3 text-left text-gray-600 font-medium">Target</th>
-                  <th scope="col" className="px-4 py-3 text-left text-gray-600 font-medium">Prep type</th>
-                  <th scope="col" className="px-4 py-3 text-left text-gray-600 font-medium">Days before</th>
-                  <th scope="col" className="px-4 py-3 text-left text-gray-600 font-medium">Time (min)</th>
-                  <th scope="col" className="px-4 py-3 text-right text-gray-600 font-medium">Actions</th>
+                  <th scope="col" className="px-4 py-3 text-left text-stone-600 font-medium">Target</th>
+                  <th scope="col" className="px-4 py-3 text-left text-stone-600 font-medium">Prep type</th>
+                  <th scope="col" className="px-4 py-3 text-left text-stone-600 font-medium">Days before</th>
+                  <th scope="col" className="px-4 py-3 text-left text-stone-600 font-medium">Time (min)</th>
+                  <th scope="col" className="px-4 py-3 text-right text-stone-600 font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {filtered.map((rule) => (
-                  <tr key={rule.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 text-gray-900">
+                  <tr key={rule.id} className="hover:bg-stone-50">
+                    <td className="px-4 py-3 text-stone-900">
                       {targetLabel(rule)}
                       {rule.ingredient && (
-                        <span className="ml-1 text-xs text-gray-400">(specific)</span>
+                        <span className="ml-1 text-xs text-stone-500">(specific)</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-gray-700">
+                    <td className="px-4 py-3 text-stone-700">
                       <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-xs font-medium">
                         {PREP_TYPE_LABELS[rule.prep_type] ?? rule.prep_type}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-gray-700">{rule.advance_days}</td>
-                    <td className="px-4 py-3 text-gray-500">{rule.time_estimate_minutes ?? "—"}</td>
+                    <td className="px-4 py-3 text-stone-700">{rule.advance_days}</td>
+                    <td className="px-4 py-3 text-stone-500">{rule.time_estimate_minutes ?? "—"}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex justify-end gap-1">
                         <IconButton label={`Edit prep rule for ${targetLabel(rule)}`} tone="primary" onClick={() => { setEditRule(rule); setShowForm(true); }}>

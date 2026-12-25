@@ -44,8 +44,8 @@ const STYLE: Record<Kind, { box: string; icon: React.ReactNode }> = {
     icon: <XCircle size={18} className="shrink-0 text-red-600" aria-hidden="true" />,
   },
   info: {
-    box: "border-gray-200 bg-white text-gray-900",
-    icon: <Info size={18} className="shrink-0 text-gray-500" aria-hidden="true" />,
+    box: "border-stone-200 bg-white text-stone-900",
+    icon: <Info size={18} className="shrink-0 text-stone-500" aria-hidden="true" />,
   },
 };
 

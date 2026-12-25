@@ -146,10 +146,10 @@ function toggleTerm(value: string, term: string) {
 }
 
 const inputBase =
-  "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-base md:text-sm";
+  "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-base md:text-sm";
 
 function inputClass(invalid: boolean, extra = "") {
-  return `${inputBase} ${invalid ? "border-red-500" : "border-gray-300"} ${extra}`.trim();
+  return `${inputBase} ${invalid ? "border-red-500" : "border-stone-300"} ${extra}`.trim();
 }
 
 export default function IntakePage() {
@@ -331,11 +331,11 @@ export default function IntakePage() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
             </svg>
           </div>
-          <h1 className="text-xl font-bold text-gray-900 mb-2">Your account is ready</h1>
-          <p className="text-sm text-gray-600">
+          <h1 className="text-xl font-bold text-stone-900 mb-2">Your account is ready</h1>
+          <p className="text-sm text-stone-600">
             Thanks, {submittedName}. We&apos;ll prepare your meal plan and it will appear in your portal.
           </p>
-          <ol className="text-left text-sm text-gray-700 mt-5 space-y-2 list-decimal pl-5">
+          <ol className="text-left text-sm text-stone-700 mt-5 space-y-2 list-decimal pl-5">
             <li>We prepare your meal plan.</li>
             <li>It appears in your portal under Today and Plans.</li>
             <li>You can check your details anytime in Profile.</li>
@@ -346,7 +346,7 @@ export default function IntakePage() {
               router.push(portalHref);
               router.refresh();
             }}
-            className="w-full mt-6 py-2.5 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm transition-colors"
+            className="w-full mt-6 py-2.5 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm transition-colors"
           >
             Go to my portal
           </button>
@@ -371,20 +371,20 @@ export default function IntakePage() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
             </svg>
           </div>
-          <h1 className="text-xl font-bold text-gray-900 mb-2">
+          <h1 className="text-xl font-bold text-stone-900 mb-2">
             Thank you, {submittedName}!
           </h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-stone-600">
             We&apos;ve received your details. To see your meal plan, sign in with
             your email and password.
           </p>
           <Link
             href="/login"
-            className="inline-block w-full mt-6 py-2.5 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm transition-colors"
+            className="inline-block w-full mt-6 py-2.5 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm transition-colors"
           >
             Go to sign in
           </Link>
-          <p className="text-sm text-gray-500 mt-4">
+          <p className="text-sm text-stone-500 mt-4">
             Forgot your password?{" "}
             <Link href="/login/forgot-password" className="text-emerald-700 hover:underline">
               Reset it here
@@ -410,8 +410,8 @@ export default function IntakePage() {
               onClick={() => update(field, toggleTerm(form[field], chip))}
               className={`px-3 py-1.5 rounded-full text-sm border transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                 on
-                  ? "bg-emerald-600 border-emerald-600 text-white"
-                  : "bg-white border-gray-300 text-gray-700 hover:border-emerald-400"
+                  ? "bg-emerald-700 border-emerald-700 text-white"
+                  : "bg-white border-stone-300 text-stone-700 hover:border-emerald-400"
               }`}
             >
               {chip}
@@ -428,8 +428,8 @@ export default function IntakePage() {
     <AuthSplitShell>
       <div className="bg-white rounded-2xl border border-stone-200 shadow-sm max-w-lg w-full">
         <div className="px-6 py-5 border-b border-stone-200">
-          <h1 className="text-xl font-bold text-gray-900">Create your account</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-xl font-bold text-stone-900">Create your account</h1>
+          <p className="text-sm text-stone-500 mt-1">
             Tell us a bit about yourself so we can build the perfect meal plan
             for you. Fields marked * are required.
           </p>
@@ -441,10 +441,10 @@ export default function IntakePage() {
                 <span
                   className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${
                     done
-                      ? "bg-emerald-600 text-white"
+                      ? "bg-emerald-700 text-white"
                       : current
-                        ? "border-2 border-emerald-600 text-emerald-700"
-                        : "border border-gray-300 text-gray-400"
+                        ? "border-2 border-emerald-700 text-emerald-700"
+                        : "border border-stone-300 text-stone-500"
                   }`}
                 >
                   {done ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : n}
@@ -452,7 +452,7 @@ export default function IntakePage() {
               );
               const text = (
                 <span
-                  className={`text-xs sm:text-sm ${current ? "font-semibold text-gray-900" : "text-gray-500"}`}
+                  className={`text-xs sm:text-sm ${current ? "font-semibold text-stone-900" : "text-stone-500"}`}
                 >
                   {label}
                 </span>
@@ -478,7 +478,7 @@ export default function IntakePage() {
                       {text}
                     </span>
                   )}
-                  {idx < STEPS.length - 1 && <span className="w-4 sm:w-8 h-px bg-gray-300" aria-hidden="true" />}
+                  {idx < STEPS.length - 1 && <span className="w-4 sm:w-8 h-px bg-stone-300" aria-hidden="true" />}
                 </li>
               );
             })}
@@ -527,12 +527,12 @@ export default function IntakePage() {
 
           {/* ---------------- Step 1: Account ---------------- */}
           <section aria-labelledby="intake-section-account" className={panel(1)}>
-            <h2 id="intake-section-account" className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <h2 id="intake-section-account" className="text-xs font-semibold uppercase tracking-wide text-stone-500">
               Account
             </h2>
 
             <div>
-              <label htmlFor="intake-email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-email" className="block text-sm font-medium text-stone-700 mb-1">
                 Email *
               </label>
               <input
@@ -553,7 +553,7 @@ export default function IntakePage() {
             </div>
 
             <div>
-              <label htmlFor="intake-password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-password" className="block text-sm font-medium text-stone-700 mb-1">
                 Password *
               </label>
               <div className="relative">
@@ -573,7 +573,7 @@ export default function IntakePage() {
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute inset-y-0 right-0 px-3 text-gray-500 hover:text-gray-700 rounded-r-lg focus-visible:outline-2 focus-visible:outline-emerald-500"
+                  className="absolute inset-y-0 right-0 px-3 text-stone-500 hover:text-stone-700 rounded-r-lg focus-visible:outline-2 focus-visible:outline-emerald-500"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -582,14 +582,14 @@ export default function IntakePage() {
                   )}
                 </button>
               </div>
-              <p id="intake-password-hint" className="text-xs text-gray-500 mt-1">
+              <p id="intake-password-hint" className="text-xs text-stone-500 mt-1">
                 At least 8 characters.
               </p>
               {renderError("password")}
             </div>
 
             <div>
-              <label htmlFor="intake-name" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-name" className="block text-sm font-medium text-stone-700 mb-1">
                 Your name *
               </label>
               <input
@@ -607,7 +607,7 @@ export default function IntakePage() {
             </div>
 
             <div>
-              <label htmlFor="intake-phone" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-phone" className="block text-sm font-medium text-stone-700 mb-1">
                 Phone
               </label>
               <input
@@ -624,7 +624,7 @@ export default function IntakePage() {
             <button
               type="button"
               onClick={() => continueFrom(1)}
-              className="w-full py-2.5 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm transition-colors"
+              className="w-full py-2.5 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm transition-colors"
             >
               Continue →
             </button>
@@ -632,13 +632,13 @@ export default function IntakePage() {
 
           {/* ---------------- Step 2: Body & Goals ---------------- */}
           <section aria-labelledby="intake-section-about" className={panel(2)}>
-            <h2 id="intake-section-about" className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <h2 id="intake-section-about" className="text-xs font-semibold uppercase tracking-wide text-stone-500">
               Body &amp; Goals
             </h2>
 
             <div>
-              <p className="block text-sm font-medium text-gray-700 mb-2">
-                What&apos;s your main goal? <span className="text-gray-400 font-normal">Optional</span>
+              <p className="block text-sm font-medium text-stone-700 mb-2">
+                What&apos;s your main goal? <span className="text-stone-500 font-normal">Optional</span>
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {GOALS.map(({ id, label, Icon }) => {
@@ -651,8 +651,8 @@ export default function IntakePage() {
                       onClick={() => setGoalChoice(on ? null : id)}
                       className={`flex flex-col items-center gap-1.5 px-2 py-3 rounded-xl border text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                         on
-                          ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                          : "border-gray-300 bg-white text-gray-700 hover:border-emerald-400"
+                          ? "border-emerald-700 bg-emerald-50 text-emerald-800"
+                          : "border-stone-300 bg-white text-stone-700 hover:border-emerald-400"
                       }`}
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
@@ -665,7 +665,7 @@ export default function IntakePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="intake-weight_kg" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="intake-weight_kg" className="block text-sm font-medium text-stone-700 mb-1">
                   Weight (kg)
                 </label>
                 <input
@@ -680,13 +680,13 @@ export default function IntakePage() {
                   aria-describedby={describedBy("weight_kg", true)}
                   className={inputClass(!!fieldErrors.weight_kg)}
                 />
-                <p id="intake-weight_kg-hint" className="text-xs text-gray-500 mt-1">
+                <p id="intake-weight_kg-hint" className="text-xs text-stone-500 mt-1">
                   Optional · {WEIGHT_MIN}–{WEIGHT_MAX} kg
                 </p>
                 {renderError("weight_kg")}
               </div>
               <div>
-                <label htmlFor="intake-target_weight_kg" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="intake-target_weight_kg" className="block text-sm font-medium text-stone-700 mb-1">
                   Goal weight (kg)
                 </label>
                 <input
@@ -701,7 +701,7 @@ export default function IntakePage() {
                   aria-describedby={describedBy("target_weight_kg", true)}
                   className={inputClass(!!fieldErrors.target_weight_kg)}
                 />
-                <p id="intake-target_weight_kg-hint" className="text-xs text-gray-500 mt-1">
+                <p id="intake-target_weight_kg-hint" className="text-xs text-stone-500 mt-1">
                   Optional · {TARGET_WEIGHT_MIN}–{WEIGHT_MAX} kg
                 </p>
                 {renderError("target_weight_kg")}
@@ -709,7 +709,7 @@ export default function IntakePage() {
             </div>
 
             <div>
-              <label htmlFor="intake-calorie_target" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-calorie_target" className="block text-sm font-medium text-stone-700 mb-1">
                 Daily calorie target
               </label>
               <input
@@ -724,7 +724,7 @@ export default function IntakePage() {
                 aria-describedby={describedBy("calorie_target", true)}
                 className={inputClass(!!fieldErrors.calorie_target)}
               />
-              <p id="intake-calorie_target-hint" className="text-xs text-gray-500 mt-1">
+              <p id="intake-calorie_target-hint" className="text-xs text-stone-500 mt-1">
                 Leave blank if you&apos;re not sure. We&apos;ll help you figure it out.
               </p>
               {renderError("calorie_target")}
@@ -734,14 +734,14 @@ export default function IntakePage() {
               <button
                 type="button"
                 onClick={goBack}
-                className="flex-1 py-2.5 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm transition-colors"
+                className="flex-1 py-2.5 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm transition-colors"
               >
                 ← Back
               </button>
               <button
                 type="button"
                 onClick={() => continueFrom(2)}
-                className="flex-1 py-2.5 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm transition-colors"
+                className="flex-1 py-2.5 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm transition-colors"
               >
                 Continue →
               </button>
@@ -750,12 +750,12 @@ export default function IntakePage() {
 
           {/* ---------------- Step 3: Dietary Profile ---------------- */}
           <section aria-labelledby="intake-section-food" className={panel(3)}>
-            <h2 id="intake-section-food" className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <h2 id="intake-section-food" className="text-xs font-semibold uppercase tracking-wide text-stone-500">
               Dietary Profile
             </h2>
 
             <div>
-              <label htmlFor="intake-restrictions" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-restrictions" className="block text-sm font-medium text-stone-700 mb-1">
                 Dietary restrictions
               </label>
               {renderChips("restrictions", RESTRICTION_CHIPS)}
@@ -770,7 +770,7 @@ export default function IntakePage() {
             </div>
 
             <div>
-              <label htmlFor="intake-allergies" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-allergies" className="block text-sm font-medium text-stone-700 mb-1">
                 Allergies
               </label>
               {renderChips("allergies", ALLERGY_CHIPS)}
@@ -785,7 +785,7 @@ export default function IntakePage() {
             </div>
 
             <div>
-              <label htmlFor="intake-preferences" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-preferences" className="block text-sm font-medium text-stone-700 mb-1">
                 Favorite foods &amp; dislikes
               </label>
               <textarea
@@ -799,7 +799,7 @@ export default function IntakePage() {
             </div>
 
             <div>
-              <label htmlFor="intake-notes" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="intake-notes" className="block text-sm font-medium text-stone-700 mb-1">
                 Anything else we should know?
               </label>
               <textarea
@@ -812,7 +812,7 @@ export default function IntakePage() {
               />
             </div>
 
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone-500">
               We use your weight, calorie target, restrictions and allergies only to
               plan and prepare your meals. Only our team can see them.
             </p>
@@ -821,7 +821,7 @@ export default function IntakePage() {
               <button
                 type="button"
                 onClick={goBack}
-                className="flex-1 py-2.5 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm transition-colors"
+                className="flex-1 py-2.5 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm transition-colors"
               >
                 ← Back
               </button>
@@ -829,14 +829,14 @@ export default function IntakePage() {
                 type="submit"
                 disabled={saving}
                 aria-busy={saving}
-                className="flex-[2] py-2.5 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm transition-colors"
+                className="flex-[2] py-2.5 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm transition-colors"
               >
                 {saving ? "Creating account..." : "Create account"}
               </button>
             </div>
           </section>
 
-          <p className="text-center text-sm text-gray-500">
+          <p className="text-center text-sm text-stone-500">
             Already have an account?{" "}
             <Link href="/login" className="text-emerald-700 hover:underline">
               Sign in

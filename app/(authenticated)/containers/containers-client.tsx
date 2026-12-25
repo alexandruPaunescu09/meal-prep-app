@@ -36,7 +36,7 @@ export default function ContainersClient({
   const [editContainer, setEditContainer] = useState<ContainerType | undefined>();
 
   // Flagged clients first, then by outstanding count, then by name.
-  const sortedBalances = [...balances].sort(
+  const sortedBalances = balances.toSorted(
     (a, b) =>
       Number(b.flagged) - Number(a.flagged) ||
       b.totalOutstanding - a.totalOutstanding ||
@@ -107,14 +107,14 @@ export default function ContainersClient({
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Containers</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-stone-900">Containers</h1>
+          <p className="text-sm text-stone-500 mt-1">
             {containers.length} container type{containers.length !== 1 ? "s" : ""}
           </p>
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+          className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
         >
           <Plus className="w-4 h-4" />
           Add Container
@@ -124,7 +124,7 @@ export default function ContainersClient({
       {/* Client Container Balances */}
       {sortedBalances.length > 0 && (
         <section className="mb-8">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Client Balances</h2>
+          <h2 className="text-lg font-bold text-stone-900 mb-4">Client Balances</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {sortedBalances.map((balance) => {
               const tolerance = balance.client.container_tolerance;
@@ -141,7 +141,7 @@ export default function ContainersClient({
                   <div className="flex items-center justify-between mb-2">
                     <Link
                       href={`/clients#client-${balance.client.id}`}
-                      className="font-semibold text-gray-900 hover:text-emerald-700 hover:underline"
+                      className="font-semibold text-stone-900 hover:text-emerald-700 hover:underline"
                     >
                       {balance.client.name}
                     </Link>
@@ -151,20 +151,20 @@ export default function ContainersClient({
                   </div>
                   <div className="space-y-1">
                     {balance.balances.length === 0 && (
-                      <p className="text-sm text-gray-500">No containers out.</p>
+                      <p className="text-sm text-stone-500">No containers out.</p>
                     )}
                     {balance.balances.map((b) => (
                       <div
                         key={b.containerType.id}
                         className="flex items-center justify-between text-sm"
                       >
-                        <span className="text-gray-600">{b.containerType.name}</span>
-                        <span className="font-medium text-gray-900">{b.outstanding} out</span>
+                        <span className="text-stone-600">{b.containerType.name}</span>
+                        <span className="font-medium text-stone-900">{b.outstanding} out</span>
                       </div>
                     ))}
                   </div>
                   <div className="mt-2 pt-2 border-t flex items-center justify-between gap-2">
-                    <span className="text-xs text-gray-600">
+                    <span className="text-xs text-stone-600">
                       {balance.totalOutstanding} out · tolerance {tolerance}
                       {balance.flagged && ` · ${over} over`}
                     </span>
@@ -181,7 +181,7 @@ export default function ContainersClient({
                         {history.map((d) => (
                           <li
                             key={d.id}
-                            className="flex items-center justify-between text-xs text-gray-600"
+                            className="flex items-center justify-between text-xs text-stone-600"
                           >
                             <span>{formatDate(d.delivery_date)}</span>
                             <span>
@@ -202,8 +202,8 @@ export default function ContainersClient({
       {/* Container type catalog */}
       {containers.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border">
-          <Package className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-          <p className="text-gray-500">No container types yet.</p>
+          <Package className="w-10 h-10 text-stone-300 mx-auto mb-3" />
+          <p className="text-stone-500">No container types yet.</p>
           <button
             onClick={() => setShowForm(true)}
             className="mt-3 text-sm text-emerald-600 hover:text-emerald-700 font-medium"
@@ -213,7 +213,7 @@ export default function ContainersClient({
         </div>
       ) : (
         <section>
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Container Types</h2>
+          <h2 className="text-lg font-bold text-stone-900 mb-4">Container Types</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {containers.map((container) => (
               <div
@@ -223,7 +223,7 @@ export default function ContainersClient({
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <Package className="w-4 h-4 text-emerald-600" />
-                    <h3 className="font-semibold text-gray-900">{container.name}</h3>
+                    <h3 className="font-semibold text-stone-900">{container.name}</h3>
                   </div>
                   <div className="flex items-center gap-1">
                     <IconButton label={`Edit ${container.name}`} onClick={() => openEdit(container)}>
@@ -239,9 +239,9 @@ export default function ContainersClient({
                   </div>
                 </div>
                 {container.volume_ml != null && (
-                  <p className="text-sm text-gray-600">{container.volume_ml} ml</p>
+                  <p className="text-sm text-stone-600">{container.volume_ml} ml</p>
                 )}
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-stone-600 mt-1">
                   Cost: {formatLei(container.cost)}
                 </p>
               </div>
@@ -332,7 +332,7 @@ function ContainerForm({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="flex-1 py-2 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -340,7 +340,7 @@ function ContainerForm({
             type="submit"
             form="container-form"
             disabled={saving}
-            className="flex-1 py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="flex-1 py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             {saving ? "Saving..." : container ? "Update" : "Add Container"}
           </button>
@@ -349,7 +349,7 @@ function ContainerForm({
     >
       <form id="container-form" onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="container-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="container-name" className="block text-sm font-medium text-stone-700 mb-1">
             Name *
           </label>
           <input
@@ -358,12 +358,12 @@ function ContainerForm({
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder='e.g. "500ml round", "1L rectangular"'
-            className="w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+            className="w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
             required
           />
         </div>
         <div>
-          <label htmlFor="container-volume" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="container-volume" className="block text-sm font-medium text-stone-700 mb-1">
             Volume (ml)
           </label>
           <input
@@ -376,11 +376,11 @@ function ContainerForm({
                 volume_ml: e.target.value ? parseInt(e.target.value) : null,
               })
             }
-            className="w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+            className="w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
           />
         </div>
         <div>
-          <label htmlFor="container-cost" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="container-cost" className="block text-sm font-medium text-stone-700 mb-1">
             Replacement Cost (lei) *
           </label>
           <input
@@ -395,7 +395,7 @@ function ContainerForm({
                 cost: e.target.value === "" ? null : parseFloat(e.target.value),
               })
             }
-            className="w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+            className="w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
             required
           />
         </div>

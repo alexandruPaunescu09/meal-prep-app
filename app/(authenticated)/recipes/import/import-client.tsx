@@ -61,7 +61,7 @@ import { createSaveAttempt } from "@/lib/recipes/import/save-attempt";
 type Tab = "url" | "text" | "images";
 
 const INPUT =
-  "w-full px-3 py-2 border border-gray-300 rounded-lg text-base md:text-sm text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none";
+  "w-full px-3 py-2 border border-stone-300 rounded-lg text-base md:text-sm text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none";
 const MIN_TEXT = 20;
 const MAX_TEXT = 30_000;
 
@@ -494,7 +494,7 @@ export default function RecipeImportClient({
     const problem = lineProblem(l, ing);
     return (
       <div>
-        <label htmlFor={id} className={mobile ? "block text-xs text-gray-500 mb-0.5" : "sr-only"}>
+        <label htmlFor={id} className={mobile ? "block text-xs text-stone-500 mb-0.5" : "sr-only"}>
           Amount ({unit})
         </label>
         <div className="flex items-center gap-1">
@@ -506,9 +506,9 @@ export default function RecipeImportClient({
             placeholder={l.toTaste ? "to taste" : undefined}
             aria-invalid={problem && l.ingredient_id ? true : undefined}
             onChange={(e) => patch(l.uid, { qty: e.target.value, qtyUnit: ing ? ing.unit : l.qtyUnit })}
-            className="w-24 px-2 py-1 border border-gray-300 rounded text-base md:text-sm disabled:bg-gray-50 disabled:text-gray-400"
+            className="w-24 px-2 py-1 border border-stone-300 rounded text-base md:text-sm disabled:bg-stone-50 disabled:text-stone-400"
           />
-          <span className="text-xs text-gray-500 w-8">{unit}</span>
+          <span className="text-xs text-stone-500 w-8">{unit}</span>
         </div>
         {ing && ing.unit !== l.qtyUnit && (
           <p className="text-xs text-amber-700 mt-0.5">
@@ -535,13 +535,13 @@ export default function RecipeImportClient({
           value={l.role}
           disabled={!l.include}
           onChange={(e) => patch(l.uid, setLineRole(l, e.target.value === "seasoning" ? "seasoning" : "main"))}
-          className="px-2 py-1 border border-gray-300 rounded text-base md:text-sm bg-white disabled:bg-gray-50 disabled:text-gray-400"
+          className="px-2 py-1 border border-stone-300 rounded text-base md:text-sm bg-white disabled:bg-stone-50 disabled:text-stone-400"
         >
           <option value="main">Ingredient</option>
           <option value="seasoning">Seasoning</option>
         </select>
         {l.role === "seasoning" && (
-          <label className="inline-flex items-center gap-1.5 text-sm text-gray-700">
+          <label className="inline-flex items-center gap-1.5 text-sm text-stone-700">
             <input
               type="checkbox"
               checked={l.toTaste}
@@ -558,17 +558,17 @@ export default function RecipeImportClient({
 
   const originalCell = (l: ReviewLine) => (
     <div className="space-y-0.5">
-      <p className="text-sm text-gray-900 break-words">{l.base.raw_text}</p>
-      {l.base.conversion_note && <p className="text-xs text-gray-500">{l.base.conversion_note}</p>}
+      <p className="text-sm text-stone-900 break-words">{l.base.raw_text}</p>
+      {l.base.conversion_note && <p className="text-xs text-stone-500">{l.base.conversion_note}</p>}
       <div className="flex flex-wrap gap-1">
         {l.base.is_estimate && (
-          <span className="px-1.5 py-0.5 text-[11px] font-medium rounded bg-amber-100 text-amber-800">Estimate</span>
+          <span className="px-1.5 py-0.5 text-xs font-medium rounded bg-amber-100 text-amber-800">Estimate</span>
         )}
         {l.base.to_taste && (
-          <span className="px-1.5 py-0.5 text-[11px] font-medium rounded bg-gray-100 text-gray-600">To taste</span>
+          <span className="px-1.5 py-0.5 text-xs font-medium rounded bg-stone-100 text-stone-600">To taste</span>
         )}
         {l.base.optional && (
-          <span className="px-1.5 py-0.5 text-[11px] font-medium rounded bg-gray-100 text-gray-600">Optional</span>
+          <span className="px-1.5 py-0.5 text-xs font-medium rounded bg-stone-100 text-stone-600">Optional</span>
         )}
       </div>
       {l.base.note && <p className="text-xs text-amber-700">{l.base.note}</p>}
@@ -576,7 +576,7 @@ export default function RecipeImportClient({
   );
 
   const includeToggle = (l: ReviewLine, mobile: boolean) => (
-    <label className="inline-flex items-center gap-2 text-sm text-gray-700">
+    <label className="inline-flex items-center gap-2 text-sm text-stone-700">
       <input
         type="checkbox"
         checked={l.include}
@@ -588,7 +588,7 @@ export default function RecipeImportClient({
     </label>
   );
 
-  if (!sessionReady) return <p className="text-sm text-gray-500">Restoring import…</p>;
+  if (!sessionReady) return <p className="text-sm text-stone-500">Restoring import…</p>;
 
   // ============================================================ RENDER: input stage
   if (!draft) {
@@ -605,17 +605,17 @@ export default function RecipeImportClient({
     ];
     return (
       <div className="max-w-3xl mx-auto">
-        <Link href="/recipes" className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900 mb-4">
+        <Link href="/recipes" className="inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-900 mb-4">
           <ArrowLeft className="w-4 h-4" /> Recipes
         </Link>
         <div className="flex items-center gap-2 mb-1">
           <CookingPot className="w-6 h-6 text-emerald-600" />
-          <h1 className="text-2xl font-bold text-gray-900">Import recipe</h1>
+          <h1 className="text-2xl font-bold text-stone-900">Import recipe</h1>
         </div>
-        <p className="text-sm text-gray-500 mb-5">
+        <p className="text-sm text-stone-500 mb-5">
           Read a recipe from a web page, pasted text or screenshots. You review everything before anything is saved.
         </p>
-        <details className="text-xs text-gray-500 mb-5 -mt-3">
+        <details className="text-xs text-stone-500 mb-5 -mt-3">
           <summary className="cursor-pointer text-emerald-700 hover:underline w-fit">Share from your phone</summary>
           <p className="mt-1.5 max-w-prose">
             Android: install the app, then share a recipe link to Meal Prep. iPhone: add a small Shortcut to the share
@@ -635,7 +635,7 @@ export default function RecipeImportClient({
                 setError(null);
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium -mb-px border-b-2 ${
-                tab === t.id ? "border-emerald-600 text-emerald-700" : "border-transparent text-gray-500 hover:text-gray-800"
+                tab === t.id ? "border-emerald-700 text-emerald-700" : "border-transparent text-stone-500 hover:text-stone-800"
               }`}
             >
               {t.icon}
@@ -652,7 +652,7 @@ export default function RecipeImportClient({
             }}
             className="space-y-2"
           >
-            <label htmlFor="ri-url" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="ri-url" className="block text-sm font-medium text-stone-700">
               Recipe link
             </label>
             <input
@@ -664,13 +664,13 @@ export default function RecipeImportClient({
               placeholder="https://…"
               className={INPUT}
             />
-            <p className="text-xs text-gray-500">The link is saved on the recipe as its source.</p>
+            <p className="text-xs text-stone-500">The link is saved on the recipe as its source.</p>
           </form>
         )}
 
         {tab === "text" && (
           <div className="space-y-2">
-            <label htmlFor="ri-text" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="ri-text" className="block text-sm font-medium text-stone-700">
               Recipe text
             </label>
             <textarea
@@ -681,7 +681,7 @@ export default function RecipeImportClient({
               placeholder="Paste the ingredients and the steps…"
               className={`${INPUT} resize-y`}
             />
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone-500">
               {textInput.trim().length < MIN_TEXT
                 ? `At least ${MIN_TEXT} characters.`
                 : textInput.length > MAX_TEXT
@@ -705,10 +705,10 @@ export default function RecipeImportClient({
                 void addFiles(e.dataTransfer.files);
               }}
               className={`border-2 border-dashed rounded-xl p-6 text-center ${
-                dragOver ? "border-emerald-500 bg-emerald-50" : "border-gray-300"
+                dragOver ? "border-emerald-500 bg-emerald-50" : "border-stone-300"
               }`}
             >
-              <Upload className="w-6 h-6 mx-auto text-gray-400 mb-2" />
+              <Upload className="w-6 h-6 mx-auto text-stone-500 mb-2" />
               <label className="inline-block cursor-pointer text-sm font-medium text-emerald-700 hover:underline">
                 Choose screenshots or photos
                 <input
@@ -722,10 +722,10 @@ export default function RecipeImportClient({
                   }}
                 />
               </label>
-              <p className="text-xs text-gray-500 mt-1">or drop them here. Images, up to 4 MB in total.</p>
+              <p className="text-xs text-stone-500 mt-1">or drop them here. Images, up to 4 MB in total.</p>
             </div>
             {preparing && (
-              <p className="text-sm text-gray-500 inline-flex items-center gap-2">
+              <p className="text-sm text-stone-500 inline-flex items-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin" /> Preparing images…
               </p>
             )}
@@ -735,7 +735,7 @@ export default function RecipeImportClient({
                   <li key={`${u.file.name}-${i}`} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
                     <span className="truncate">
                       {u.file.name}
-                      {u.parts.length > 1 && <span className="text-gray-500"> · {u.parts.length} parts</span>}
+                      {u.parts.length > 1 && <span className="text-stone-500"> · {u.parts.length} parts</span>}
                     </span>
                     <IconButton
                       label={`Remove ${u.file.name}`}
@@ -808,13 +808,13 @@ export default function RecipeImportClient({
               else if (tab === "text") void parse({ text: textInput.trim() });
               else void parse({ files: parts });
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm disabled:opacity-50"
           >
             {parsing && <Loader2 className="w-4 h-4 animate-spin" />}
             {parsing ? "Reading recipe…" : "Read recipe"}
           </button>
           {parsing && (
-            <p className="text-xs text-gray-500 mt-2" aria-live="polite">
+            <p className="text-xs text-stone-500 mt-2" aria-live="polite">
               This takes up to a minute. Nothing is saved yet.
             </p>
           )}
@@ -831,18 +831,18 @@ export default function RecipeImportClient({
       <button
         type="button"
         onClick={() => void discard()}
-        className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900 mb-4"
+        className="inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-900 mb-4"
       >
         <ArrowLeft className="w-4 h-4" /> Discard and start over
       </button>
-      <h1 className="text-2xl font-bold text-gray-900 mb-1">Review imported recipe</h1>
-      <p className="text-sm text-gray-500 mb-4">
+      <h1 className="text-2xl font-bold text-stone-900 mb-1">Review imported recipe</h1>
+      <p className="text-sm text-stone-500 mb-4">
         Check the matches and amounts, then approve. Nothing is saved until you do.
-        {model && <span className="text-gray-400"> Read with {model}.</span>}
+        {model && <span className="text-stone-500"> Read with {model}.</span>}
       </p>
 
       {draft.source.via && (
-        <p role="status" className="mb-4 text-sm text-gray-600">
+        <p role="status" className="mb-4 text-sm text-stone-600">
           Found the recipe on {draft.source.siteName || hostOf(draft.source.url)}, linked from the{" "}
           {draft.source.via.kind === "tiktok" ? "TikTok" : "YouTube"} video.
         </p>
@@ -865,13 +865,13 @@ export default function RecipeImportClient({
       <section className="bg-white border rounded-xl p-4 mb-5 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-6 gap-3">
           <div className="sm:col-span-4">
-            <label htmlFor="ri-name" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="ri-name" className="block text-sm font-medium text-stone-700 mb-1">
               Recipe name
             </label>
             <input id="ri-name" value={name} onChange={(e) => setName(e.target.value)} className={INPUT} />
           </div>
           <div className="sm:col-span-1">
-            <label htmlFor="ri-portions" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="ri-portions" className="block text-sm font-medium text-stone-700 mb-1">
               Portions
             </label>
             <input
@@ -885,7 +885,7 @@ export default function RecipeImportClient({
           </div>
           {containerTypes.length > 0 && (
             <div className="sm:col-span-1">
-              <label htmlFor="ri-container" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="ri-container" className="block text-sm font-medium text-stone-700 mb-1">
                 Container
               </label>
               <select
@@ -906,7 +906,7 @@ export default function RecipeImportClient({
         </div>
         {!portionsValid && <p className="text-xs text-red-600">Portions must be a whole number, 1 or more.</p>}
         <div>
-          <label htmlFor="ri-source" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="ri-source" className="block text-sm font-medium text-stone-700 mb-1">
             Source link
           </label>
           <input
@@ -936,9 +936,9 @@ export default function RecipeImportClient({
       {/* Lines */}
       <section className="mb-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <h2 className="text-lg font-semibold text-gray-900">
+          <h2 className="text-lg font-semibold text-stone-900">
             Ingredients{" "}
-            <span className="text-sm font-normal text-gray-500">
+            <span className="text-sm font-normal text-stone-500">
               {inc.length} included
               {unmatchedIncluded > 0 && ` · ${unmatchedIncluded} unmatched`}
             </span>
@@ -949,7 +949,7 @@ export default function RecipeImportClient({
               disabled={!scalable}
               title={scaleHint}
               onClick={() => setScaleOpen(true)}
-              className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-40"
+              className="px-3 py-1.5 text-sm border border-stone-300 rounded-lg hover:bg-stone-50 disabled:opacity-40"
             >
               Scale
             </button>
@@ -959,7 +959,7 @@ export default function RecipeImportClient({
               onClick={() =>
                 setLines((ls) => ls.map((l) => (!l.base.is_section_header && !l.ingredient_id ? { ...l, include: false } : l)))
               }
-              className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-40"
+              className="px-3 py-1.5 text-sm border border-stone-300 rounded-lg hover:bg-stone-50 disabled:opacity-40"
             >
               Skip all unmatched
             </button>
@@ -976,7 +976,7 @@ export default function RecipeImportClient({
         <div className="hidden md:block bg-white border rounded-xl">
           <table className="w-full text-left">
             <thead>
-              <tr className="text-xs text-gray-500 border-b">
+              <tr className="text-xs text-stone-500 border-b">
                 <th className="px-3 py-2 w-16 font-medium">Use</th>
                 <th className="px-3 py-2 font-medium">From the recipe</th>
                 <th className="px-3 py-2 w-72 font-medium">Ingredient</th>
@@ -986,8 +986,8 @@ export default function RecipeImportClient({
             <tbody className="divide-y">
               {ordered.map((l) =>
                 l.base.is_section_header ? (
-                  <tr key={l.uid} className="bg-gray-50">
-                    <td colSpan={4} className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <tr key={l.uid} className="bg-stone-50">
+                    <td colSpan={4} className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">
                       {l.base.raw_text}
                     </td>
                   </tr>
@@ -1022,7 +1022,7 @@ export default function RecipeImportClient({
         <ul className="md:hidden space-y-2">
           {ordered.map((l) =>
             l.base.is_section_header ? (
-              <li key={l.uid} className="px-1 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <li key={l.uid} className="px-1 pt-2 text-xs font-semibold uppercase tracking-wide text-stone-500">
                 {l.base.raw_text}
               </li>
             ) : (
@@ -1059,10 +1059,10 @@ export default function RecipeImportClient({
 
       {/* Totals */}
       <section className="bg-white border rounded-xl p-4 mb-5">
-        <h2 className="text-sm font-semibold text-gray-700 mb-2">Per portion (live)</h2>
+        <h2 className="text-sm font-semibold text-stone-700 mb-2">Per portion (live)</h2>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           <div className="bg-emerald-50 rounded-lg p-2 text-center">
-            <p className="text-xs text-gray-500">Cost</p>
+            <p className="text-xs text-stone-500">Cost</p>
             <p className={`font-bold text-emerald-700 ${costPending > 0 ? "text-xs leading-tight" : "text-sm"}`}>
               {formatCost(calc.calc.costPerPortion, costPending)}
             </p>
@@ -1073,16 +1073,16 @@ export default function RecipeImportClient({
             ["Carbs", Math.round(calc.calc.perPortion.carbs * 10) / 10, "g"],
             ["Fat", Math.round(calc.calc.perPortion.fat * 10) / 10, "g"],
           ].map(([label, value, unit]) => (
-            <div key={label as string} className="bg-gray-50 rounded-lg p-2 text-center">
-              <p className="text-xs text-gray-500">{label}</p>
-              <p className="text-sm font-bold text-gray-900">
-                {value} <span className="text-xs font-normal text-gray-500">{unit}</span>
+            <div key={label as string} className="bg-stone-50 rounded-lg p-2 text-center">
+              <p className="text-xs text-stone-500">{label}</p>
+              <p className="text-sm font-bold text-stone-900">
+                {value} <span className="text-xs font-normal text-stone-500">{unit}</span>
               </p>
             </div>
           ))}
         </div>
         {costPending > 0 && (
-          <p className="text-xs text-gray-500 mt-2">
+          <p className="text-xs text-stone-500 mt-2">
             Without a price: {calc.calc.unpricedNames.join(", ")}. The cost is a lower bound until prices are filled in
             (the next receipt import does it).
           </p>
@@ -1093,7 +1093,7 @@ export default function RecipeImportClient({
           </p>
         )}
         {siteKcal != null && (
-          <p className="text-xs text-gray-600 mt-1">
+          <p className="text-xs text-stone-600 mt-1">
             Site says {formatNumber(siteKcal, 0)} kcal per portion · calculated {Math.round(calc.calc.perPortion.calories)}
           </p>
         )}
@@ -1103,8 +1103,8 @@ export default function RecipeImportClient({
       <section className="bg-white border rounded-xl p-4 mb-5 space-y-4">
         <RecipeStepsEditor steps={steps} setSteps={setSteps} error={stepsError ?? undefined} />
         <div>
-          <label htmlFor="ri-desc" className="block text-sm font-medium text-gray-700 mb-1">
-            Customer description <span className="text-gray-400 font-normal">(optional)</span>
+          <label htmlFor="ri-desc" className="block text-sm font-medium text-stone-700 mb-1">
+            Customer description <span className="text-stone-500 font-normal">(optional)</span>
           </label>
           <textarea
             id="ri-desc"
@@ -1115,8 +1115,8 @@ export default function RecipeImportClient({
           />
         </div>
         <div>
-          <label htmlFor="ri-notes" className="block text-sm font-medium text-gray-700 mb-1">
-            Notes <span className="text-gray-400 font-normal">(optional, admin only)</span>
+          <label htmlFor="ri-notes" className="block text-sm font-medium text-stone-700 mb-1">
+            Notes <span className="text-stone-500 font-normal">(optional, admin only)</span>
           </label>
           <textarea
             id="ri-notes"
@@ -1131,7 +1131,7 @@ export default function RecipeImportClient({
       {/* Footer */}
       <div className="fixed bottom-0 inset-x-0 z-20 border-t bg-white/95 backdrop-blur px-4 py-3 lg:pl-64">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-gray-600" aria-live="polite">
+          <p className="text-xs text-stone-600" aria-live="polite">
             {blocking > 0 ? (
               <span className="text-red-600">
                 {blocking} included line{blocking === 1 ? "" : "s"} still need an ingredient or an amount
@@ -1149,7 +1149,7 @@ export default function RecipeImportClient({
               type="button"
               onClick={() => void discard()}
               disabled={saving}
-              className="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+              className="px-4 py-2 text-sm border border-stone-300 rounded-lg hover:bg-stone-50 disabled:opacity-50"
             >
               Discard
             </button>
@@ -1157,7 +1157,7 @@ export default function RecipeImportClient({
               type="button"
               onClick={() => void approve()}
               disabled={!approvable}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm disabled:opacity-50"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               Approve

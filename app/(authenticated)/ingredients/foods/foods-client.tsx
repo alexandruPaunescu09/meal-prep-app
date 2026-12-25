@@ -43,11 +43,11 @@ const SOURCE_LABEL: Record<FoodSource, string> = {
 const STATUS_STYLE: Record<FoodStatus, string> = {
   pending: "bg-amber-100 text-amber-800",
   active: "bg-emerald-100 text-emerald-800",
-  hidden: "bg-gray-200 text-gray-700",
+  hidden: "bg-stone-200 text-stone-700",
 };
 
 const BTN =
-  "px-2.5 py-1.5 text-xs font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50";
+  "px-2.5 py-1.5 text-xs font-medium border border-stone-300 rounded-lg text-stone-700 hover:bg-stone-50 disabled:opacity-50";
 
 const n1 = (v: number | null) => (v == null ? "—" : formatNumber(v, 1));
 
@@ -155,7 +155,7 @@ export default function FoodsClient({
             type="button"
             disabled={busy}
             onClick={() => void setStatus(food, "active", "Food verified")}
-            className="px-2.5 py-1.5 text-xs font-medium text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 disabled:opacity-50"
+            className="px-2.5 py-1.5 text-xs font-medium text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 disabled:opacity-50"
           >
             Verify
           </button>
@@ -198,7 +198,7 @@ export default function FoodsClient({
   }
 
   function Creator({ food }: { food: AdminFood }) {
-    if (!food.created_by_client_id) return <span className="text-gray-400">—</span>;
+    if (!food.created_by_client_id) return <span className="text-stone-500">—</span>;
     return (
       <Link href={`/clients#client-${food.created_by_client_id}`} className="text-emerald-700 hover:underline">
         {food.creator_name ?? "Client"}
@@ -212,8 +212,8 @@ export default function FoodsClient({
   return (
     <div>
       <div className="mb-5">
-        <h1 className="text-2xl font-bold text-gray-900">Customer foods</h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <h1 className="text-2xl font-bold text-stone-900">Customer foods</h1>
+        <p className="text-sm text-stone-500 mt-1">
           Products customers added by scanning a barcode or photographing a label. Values are per 100 g / ml.
         </p>
       </div>
@@ -228,8 +228,8 @@ export default function FoodsClient({
               onClick={() => updateFilters({ ...filters, status: s.key })}
               className={`px-3 py-1.5 rounded-full text-sm font-medium border ${
                 filters.status === s.key
-                  ? "bg-emerald-600 text-white border-emerald-600"
-                  : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+                  ? "bg-emerald-700 text-white border-emerald-700"
+                  : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50"
               }`}
             >
               {s.label} ({counts[s.key]})
@@ -240,7 +240,7 @@ export default function FoodsClient({
           aria-label="Source"
           value={filters.source}
           onChange={(e) => updateFilters({ ...filters, source: e.target.value as FoodFilters["source"] })}
-          className="px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white text-gray-700"
+          className="px-3 py-1.5 border border-stone-300 rounded-lg text-sm bg-white text-stone-700"
         >
           <option value="all">All sources</option>
           <option value="off">Open Food Facts</option>
@@ -251,7 +251,7 @@ export default function FoodsClient({
           aria-label="Creator"
           value={filters.creator}
           onChange={(e) => updateFilters({ ...filters, creator: e.target.value })}
-          className="px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white text-gray-700"
+          className="px-3 py-1.5 border border-stone-300 rounded-lg text-sm bg-white text-stone-700"
         >
           <option value="all">All creators</option>
           <option value="none">No creator</option>
@@ -264,7 +264,7 @@ export default function FoodsClient({
       </div>
 
       {visible.length === 0 ? (
-        <div className="bg-white rounded-xl border p-8 text-center text-sm text-gray-500">
+        <div className="bg-white rounded-xl border p-8 text-center text-sm text-stone-500">
           No {filters.status} foods match these filters.
         </div>
       ) : (
@@ -275,29 +275,29 @@ export default function FoodsClient({
               <li key={f.id} className="bg-white rounded-xl border p-4 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-medium text-gray-900">{f.name}</p>
-                    {f.brand && <p className="text-sm text-gray-500">{f.brand}</p>}
+                    <p className="font-medium text-stone-900">{f.name}</p>
+                    {f.brand && <p className="text-sm text-stone-500">{f.brand}</p>}
                   </div>
                   <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${STATUS_STYLE[f.status]}`}>
                     {f.status}
                   </span>
                 </div>
-                <p className="text-sm text-gray-700">
-                  {nutrition(f)} <span className="text-gray-400">/ 100 {f.unit}</span>
+                <p className="text-sm text-stone-700">
+                  {nutrition(f)} <span className="text-stone-500">/ 100 {f.unit}</span>
                 </p>
-                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-gray-500">
+                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-stone-500">
                   <dt>Barcode</dt>
-                  <dd className="text-gray-800 break-all">{f.barcode ?? "—"}</dd>
+                  <dd className="text-stone-800 break-all">{f.barcode ?? "—"}</dd>
                   <dt>Source</dt>
-                  <dd className="text-gray-800">{SOURCE_LABEL[f.source]}</dd>
+                  <dd className="text-stone-800">{SOURCE_LABEL[f.source]}</dd>
                   <dt>Added by</dt>
-                  <dd className="text-gray-800">
+                  <dd className="text-stone-800">
                     <Creator food={f} />
                   </dd>
                   <dt>Created</dt>
-                  <dd className="text-gray-800">{formatDate(f.created_at)}</dd>
+                  <dd className="text-stone-800">{formatDate(f.created_at)}</dd>
                   <dt>Logged</dt>
-                  <dd className="text-gray-800">{f.usage_count}×</dd>
+                  <dd className="text-stone-800">{f.usage_count}×</dd>
                 </dl>
                 <Actions food={f} />
               </li>
@@ -307,7 +307,7 @@ export default function FoodsClient({
           {/* Desktop table */}
           <div className="hidden xl:block bg-white rounded-xl border overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+              <thead className="bg-stone-50 text-left text-xs uppercase tracking-wide text-stone-500">
                 <tr>
                   <th scope="col" className="px-4 py-3">Food</th>
                   <th scope="col" className="px-3 py-3">Barcode</th>
@@ -327,13 +327,13 @@ export default function FoodsClient({
                 {visible.map((f) => (
                   <tr key={f.id} className="align-top">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-gray-900">{f.name}</p>
-                      {f.brand && <p className="text-xs text-gray-500">{f.brand}</p>}
+                      <p className="font-medium text-stone-900">{f.name}</p>
+                      {f.brand && <p className="text-xs text-stone-500">{f.brand}</p>}
                     </td>
-                    <td className="px-3 py-3 text-gray-600 whitespace-nowrap">{f.barcode ?? "—"}</td>
-                    <td className="px-3 py-3 text-gray-600">{f.unit}</td>
-                    <td className="px-3 py-3 text-gray-700 whitespace-nowrap">{nutrition(f)}</td>
-                    <td className="px-3 py-3 text-gray-600">{SOURCE_LABEL[f.source]}</td>
+                    <td className="px-3 py-3 text-stone-600 whitespace-nowrap">{f.barcode ?? "—"}</td>
+                    <td className="px-3 py-3 text-stone-600">{f.unit}</td>
+                    <td className="px-3 py-3 text-stone-700 whitespace-nowrap">{nutrition(f)}</td>
+                    <td className="px-3 py-3 text-stone-600">{SOURCE_LABEL[f.source]}</td>
                     <td className="px-3 py-3">
                       <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${STATUS_STYLE[f.status]}`}>
                         {f.status}
@@ -342,8 +342,8 @@ export default function FoodsClient({
                     <td className="px-3 py-3">
                       <Creator food={f} />
                     </td>
-                    <td className="px-3 py-3 text-gray-600 whitespace-nowrap">{formatDate(f.created_at)}</td>
-                    <td className="px-3 py-3 text-right text-gray-700">{f.usage_count}</td>
+                    <td className="px-3 py-3 text-stone-600 whitespace-nowrap">{formatDate(f.created_at)}</td>
+                    <td className="px-3 py-3 text-right text-stone-700">{f.usage_count}</td>
                     <td className="px-3 py-3 max-w-[16rem]">
                       <Actions food={f} />
                     </td>
@@ -400,18 +400,18 @@ export default function FoodsClient({
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
                 <img src={photos[viewing.id].label} alt="Nutrition label" className="w-full rounded-lg border" />
-                <figcaption className="mt-1 text-xs text-gray-500">Nutrition label</figcaption>
+                <figcaption className="mt-1 text-xs text-stone-500">Nutrition label</figcaption>
               </figure>
             )}
             {photos[viewing.id]?.front && (
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
                 <img src={photos[viewing.id].front} alt="Product front" className="w-full rounded-lg border" />
-                <figcaption className="mt-1 text-xs text-gray-500">Front of pack</figcaption>
+                <figcaption className="mt-1 text-xs text-stone-500">Front of pack</figcaption>
               </figure>
             )}
           </div>
-          <p className="mt-3 text-xs text-gray-500">Links expire after 10 minutes; reload the page for fresh ones.</p>
+          <p className="mt-3 text-xs text-stone-500">Links expire after 10 minutes; reload the page for fresh ones.</p>
         </Modal>
       )}
     </div>

@@ -25,7 +25,7 @@ export default function FavoriteList({
   }
   if (favorites.status === "loading") {
     return (
-      <p className="flex items-center gap-2 text-sm text-gray-500">
+      <p className="flex items-center gap-2 text-sm text-stone-500">
         <Loader2 className="w-4 h-4 animate-spin" />
         Loading favorites…
       </p>
@@ -43,7 +43,7 @@ export default function FavoriteList({
   }
   if (favorites.items.length === 0) {
     return (
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-stone-600">
         No favorites yet. Tap the <Star className="inline w-4 h-4 -mt-0.5" aria-hidden /> on a food to keep it
         here.
       </p>

@@ -71,7 +71,7 @@ export default function PhotoUpload({
             type="button"
             onClick={onRemove}
             disabled={disabled}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-stone-300 bg-white text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
           >
             <X className="w-4 h-4" />
             Remove photo
@@ -82,7 +82,7 @@ export default function PhotoUpload({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled}
-          className="flex items-center gap-2 px-4 py-3 min-h-[44px] bg-white border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-600 hover:border-emerald-400 hover:text-emerald-700 disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-3 min-h-[44px] bg-white border-2 border-dashed border-stone-300 rounded-xl text-sm font-medium text-stone-600 hover:border-emerald-400 hover:text-emerald-700 disabled:opacity-50"
         >
           <Camera className="w-5 h-5" />
           Add photo

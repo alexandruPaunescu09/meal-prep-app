@@ -36,23 +36,23 @@ export default async function PortalProfilePage() {
     : null;
 
   return (
-    <div className="space-y-4">
+    <div className="max-w-3xl mx-auto space-y-4">
       <header>
-        <h1 className="text-xl font-bold text-gray-900">Your profile</h1>
-        <p className="text-sm text-gray-500 mt-0.5">
+        <h1 className="text-xl font-bold text-stone-900">Your profile</h1>
+        <p className="text-sm text-stone-500 mt-0.5">
           Your trainer keeps these details up to date.
         </p>
       </header>
 
       <section className="bg-white rounded-2xl border p-4 space-y-3">
-        <h2 className="text-sm font-semibold text-gray-900">Contact</h2>
+        <h2 className="text-sm font-semibold text-stone-900">Contact</h2>
         <Row icon={<User className="w-4 h-4" />} label="Name" value={client.name} />
         <Row icon={<Mail className="w-4 h-4" />} label="Email" value={client.email ?? user.email ?? "—"} />
         {client.phone && <Row icon={<Phone className="w-4 h-4" />} label="Phone" value={client.phone} />}
       </section>
 
       <section className="bg-white rounded-2xl border p-4 space-y-3">
-        <h2 className="text-sm font-semibold text-gray-900">Targets</h2>
+        <h2 className="text-sm font-semibold text-stone-900">Targets</h2>
         {(client.weight_kg != null || client.target_weight_kg != null) && (
           <Row
             icon={<Scale className="w-4 h-4" />}
@@ -86,31 +86,31 @@ export default async function PortalProfilePage() {
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </a>
           ) : (
-            <p className="text-gray-600">To change these details, contact us.</p>
+            <p className="text-stone-600">To change these details, contact us.</p>
           )}
         </div>
       </section>
 
       <section className="bg-white rounded-2xl border p-4 space-y-2">
-        <h2 className="text-sm font-semibold text-gray-900">Account</h2>
+        <h2 className="text-sm font-semibold text-stone-900">Account</h2>
         <Link
           href="/portal/set-password"
-          className="flex items-center gap-3 min-h-[44px] text-sm font-medium text-gray-900 hover:text-emerald-700"
+          className="flex items-center gap-3 min-h-[44px] text-sm font-medium text-stone-900 hover:text-emerald-700"
         >
-          <KeyRound className="w-4 h-4 text-gray-400" aria-hidden="true" />
+          <KeyRound className="w-4 h-4 text-stone-500" aria-hidden="true" />
           <span className="flex-1">Change password</span>
-          <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+          <ChevronRight className="w-4 h-4 text-stone-500" aria-hidden="true" />
         </Link>
         <WhatsNewRow />
         {isAdmin && <RostConnectRow />}
         {isAdmin && (
           <Link
             href="/"
-            className="flex items-center gap-3 min-h-[44px] text-sm font-medium text-gray-900 hover:text-emerald-700"
+            className="flex items-center gap-3 min-h-[44px] text-sm font-medium text-stone-900 hover:text-emerald-700"
           >
-            <LayoutDashboard className="w-4 h-4 text-gray-400" aria-hidden="true" />
+            <LayoutDashboard className="w-4 h-4 text-stone-500" aria-hidden="true" />
             <span className="flex-1">Coach view</span>
-            <ChevronRight className="w-4 h-4 text-gray-400" aria-hidden="true" />
+            <ChevronRight className="w-4 h-4 text-stone-500" aria-hidden="true" />
           </Link>
         )}
         <div className="pt-2">
@@ -118,7 +118,7 @@ export default async function PortalProfilePage() {
         </div>
       </section>
 
-      <footer className="text-xs text-gray-500 px-1">Meal Prep Portal · v1.0</footer>
+      <footer className="text-xs text-stone-500 px-1">Meal Prep Portal · v1.0</footer>
     </div>
   );
 }
@@ -126,10 +126,10 @@ export default async function PortalProfilePage() {
 function Row({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="text-gray-400 mt-0.5" aria-hidden="true">{icon}</div>
+      <div className="text-stone-500 mt-0.5" aria-hidden="true">{icon}</div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs text-gray-500">{label}</p>
-        <p className="text-sm text-gray-900 break-words">{value}</p>
+        <p className="text-xs text-stone-500">{label}</p>
+        <p className="text-sm text-stone-900 break-words">{value}</p>
       </div>
     </div>
   );

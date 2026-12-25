@@ -62,7 +62,7 @@ export default async function PortalLayout({
       <AuthWatcher />
       <TopBar greeting={greeting} isAdmin={access.isAdmin} />
       <TopNav isAdmin={access.isAdmin} />
-      <main className="max-w-3xl mx-auto px-4 py-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-6">
+      <main className="max-w-5xl mx-auto px-4 py-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-8">
         <div className="space-y-3">
           <OfflineBanner />
           <InstallBanner />

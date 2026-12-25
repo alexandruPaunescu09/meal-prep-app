@@ -567,19 +567,19 @@ export default function MealPlanGrid({
           href="/meal-plans"
           aria-label="Back to meal plans"
           title="Back to meal plans"
-          className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          className="p-2 rounded-lg hover:bg-stone-100 transition-colors"
         >
-          <ArrowLeft className="w-5 h-5 text-gray-600" />
+          <ArrowLeft className="w-5 h-5 text-stone-600" />
         </Link>
         <div className="flex-1 min-w-[12rem]">
-          <h1 className="text-xl md:text-2xl font-bold text-gray-900 truncate">{plan.name}</h1>
-          <p className="text-sm text-gray-500 flex flex-wrap items-center gap-x-1">
+          <h1 className="text-xl md:text-2xl font-bold text-stone-900 truncate">{plan.name}</h1>
+          <p className="text-sm text-stone-500 flex flex-wrap items-center gap-x-1">
             {siblings.prev && (
               <Link
                 href={`/meal-plans/${siblings.prev.id}`}
                 aria-label={`Previous plan: week of ${formatWeekRange(siblings.prev.week_start)}`}
                 title={`Previous plan: ${formatWeekRange(siblings.prev.week_start)}`}
-                className="inline-flex items-center rounded p-0.5 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+                className="inline-flex items-center rounded p-0.5 text-stone-500 hover:bg-stone-100 hover:text-stone-800"
               >
                 <ChevronLeft className="w-4 h-4" />
               </Link>
@@ -590,7 +590,7 @@ export default function MealPlanGrid({
                 href={`/meal-plans/${siblings.next.id}`}
                 aria-label={`Next plan: week of ${formatWeekRange(siblings.next.week_start)}`}
                 title={`Next plan: ${formatWeekRange(siblings.next.week_start)}`}
-                className="inline-flex items-center rounded p-0.5 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+                className="inline-flex items-center rounded p-0.5 text-stone-500 hover:bg-stone-100 hover:text-stone-800"
               >
                 <ChevronRight className="w-4 h-4" />
               </Link>
@@ -661,19 +661,19 @@ export default function MealPlanGrid({
         )}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 tabular-nums">
           <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
-            <p className="text-[11px] text-stone-500">Weekly Cost</p>
+            <p className="text-xs text-stone-500">Weekly Cost</p>
             <p
               className="text-base font-bold text-stone-900"
               title={weekTotals.unpricedCount > 0 ? `No price yet: ${weekTotals.unpricedNames.join(", ")}` : undefined}
             >
               {formatCost(weekTotals.totalCost, weekTotals.unpricedCount)}
             </p>
-            <p className="text-[11px] text-stone-500">
+            <p className="text-xs text-stone-500">
               {weekTotals.unpricedCount > 0 ? `${weekTotals.unpricedCount} unpriced` : "All priced"}
             </p>
           </div>
           <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
-            <p className="text-[11px] text-stone-500">Selling Price ({plan.markup_multiplier}×)</p>
+            <p className="text-xs text-stone-500">Selling Price ({plan.markup_multiplier}×)</p>
             <p
               className="text-base font-bold text-emerald-700"
               title={weekTotals.unpricedCount > 0 ? `No price yet: ${weekTotals.unpricedNames.join(", ")}` : undefined}
@@ -681,13 +681,13 @@ export default function MealPlanGrid({
               {formatCost(weekTotals.sellingPrice, weekTotals.unpricedCount)}
             </p>
             {weekTotals.unpricedCount === 0 && (
-              <span className="inline-block rounded-full bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-[11px] font-medium">
+              <span className="inline-block rounded-full bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-xs font-medium">
                 +{formatCost(weekTotals.sellingPrice - weekTotals.totalCost, 0)}
               </span>
             )}
           </div>
           <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
-            <p className="text-[11px] text-stone-500">Avg Daily Energy</p>
+            <p className="text-xs text-stone-500">Avg Daily Energy</p>
             <p className="text-base font-bold text-stone-900">
               {Math.round(weekTotals.averageDaily.calories)}
               <span className="text-xs font-normal text-stone-500">
@@ -697,14 +697,14 @@ export default function MealPlanGrid({
             {(() => {
               const b = calorieBadge(weekTotals.averageDaily.calories, targets.calories);
               return b ? (
-                <span title={b.title} className={`inline-block rounded px-1.5 py-0.5 text-[11px] ${b.cls}`}>
+                <span title={b.title} className={`inline-block rounded px-1.5 py-0.5 text-xs ${b.cls}`}>
                   {b.text}
                 </span>
               ) : null;
             })()}
           </div>
           <div className="bg-white rounded-lg border border-stone-200 px-3 py-2">
-            <p className="text-[11px] text-stone-500">
+            <p className="text-xs text-stone-500">
               Avg Macros ({targets.weightBasis ? `${formatKg(targets.weightBasis.kg)} kg` : "daily"})
             </p>
             <div className="h-2 rounded-full overflow-hidden flex bg-stone-100 my-1.5" aria-hidden="true">
@@ -712,7 +712,7 @@ export default function MealPlanGrid({
               <div className={MACRO_BG.carbs} style={{ width: `${macroPcts(weekTotals.averageDaily).c}%` }} />
               <div className={MACRO_BG.fat} style={{ width: `${macroPcts(weekTotals.averageDaily).f}%` }} />
             </div>
-            <p className="text-[11px]">
+            <p className="text-xs">
               <span className={MACRO_TEXT.protein}>P {weekTotals.averageDaily.protein.toFixed(0)}g</span>
               {" · "}
               <span className={MACRO_TEXT.carbs}>C {weekTotals.averageDaily.carbs.toFixed(0)}g</span>
@@ -722,7 +722,7 @@ export default function MealPlanGrid({
               <span className="text-stone-600">Fi {weekTotals.averageDaily.fiber.toFixed(0)}g</span>
             </p>
             {targets.carbsOverAllocated && (
-              <p className="text-[11px] text-amber-700">protein + fat exceed calories</p>
+              <p className="text-xs text-amber-700">protein + fat exceed calories</p>
             )}
           </div>
         </div>
@@ -744,17 +744,17 @@ export default function MealPlanGrid({
                 isToday ? "ring-2 ring-emerald-500" : ""
               }`}
             >
-              <div className={`flex items-center justify-between gap-2 px-4 py-2 border-b ${isToday ? "bg-emerald-50" : "bg-gray-50"}`}>
-                <span className="text-sm font-semibold text-gray-700">
+              <div className={`flex items-center justify-between gap-2 px-4 py-2 border-b ${isToday ? "bg-emerald-50" : "bg-stone-50"}`}>
+                <span className="text-sm font-semibold text-stone-700">
                   {dayLabel}
                   {isToday && (
-                    <span className="ml-2 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                    <span className="ml-2 rounded bg-emerald-700 px-1.5 py-0.5 text-xs font-medium text-white">
                       Today
                     </span>
                   )}
                 </span>
                 {hasEntries && (
-                  <span className="flex flex-wrap items-center justify-end gap-1.5 text-[11px] text-gray-500">
+                  <span className="flex flex-wrap items-center justify-end gap-1.5 text-xs text-stone-500">
                     {Math.round(dayTotals.calories)} kcal • {formatCost(dayTotals.cost, dayTotals.unpricedNames.length)}
                     {badge && (
                       <span title={badge.title} className={`rounded px-1.5 py-0.5 ${badge.cls}`}>
@@ -770,7 +770,7 @@ export default function MealPlanGrid({
                   return (
                     <div key={mealType} className="px-4 py-2">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-medium text-gray-500">
+                        <span className="text-xs font-medium text-stone-500">
                           {MEAL_LABELS[mealType]}
                         </span>
                         <IconButton
@@ -781,7 +781,7 @@ export default function MealPlanGrid({
                         </IconButton>
                       </div>
                       {slotEntries.length === 0 ? (
-                        <p className="text-xs text-gray-400 italic">Empty</p>
+                        <p className="text-xs text-stone-500 italic">Empty</p>
                       ) : (
                         <div className="space-y-1">
                           {slotEntries.map((entry) => {
@@ -817,24 +817,24 @@ export default function MealPlanGrid({
                               }`}
                             >
                               <div className="min-w-0 flex-1">
-                                <p className="text-xs font-medium text-gray-900 truncate flex items-center gap-1">
+                                <p className="text-xs font-medium text-stone-900 truncate flex items-center gap-1">
                                   {status === "eaten" && (
                                     <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" aria-label="Eaten" />
                                   )}
                                   {status === "skipped" && (
-                                    <MinusCircle className="w-3 h-3 text-gray-400 flex-shrink-0" aria-label="Skipped" />
+                                    <MinusCircle className="w-3 h-3 text-stone-500 flex-shrink-0" aria-label="Skipped" />
                                   )}
                                   <span className="truncate">{entryName(entry)}</span>
                                   {review && (
-                                    <span className="text-[10px] text-amber-600 flex items-center gap-0.5 flex-shrink-0">
+                                    <span className="text-xs text-amber-600 flex items-center gap-0.5 flex-shrink-0">
                                       <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
                                       {review.rating}
                                     </span>
                                   )}
                                 </p>
-                                <p className="text-[11px] text-gray-500 flex items-center gap-1">
+                                <p className="text-xs text-stone-500 flex items-center gap-1">
                                   {entryQty(entry)}
-                                  <Pencil className="w-2.5 h-2.5 text-gray-400" aria-hidden="true" />
+                                  <Pencil className="w-2.5 h-2.5 text-stone-500" aria-hidden="true" />
                                 </p>
                               </div>
                               <IconButton
@@ -872,18 +872,18 @@ export default function MealPlanGrid({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1040px] table-fixed text-sm">
             <thead>
-              <tr className="bg-gray-50 border-b">
-                <th className="text-left px-3 py-2 font-medium text-gray-600 w-20"></th>
+              <tr className="bg-stone-50 border-b">
+                <th className="text-left px-3 py-2 font-medium text-stone-600 w-20"></th>
                 {WEEKDAYS_SHORT.map((day, idx) => (
                   <th
                     key={day}
                     className={`text-center px-2 py-2 font-medium min-w-[130px] ${
-                      todayDay === idx + 1 ? "text-emerald-700 bg-emerald-50" : "text-gray-600"
+                      todayDay === idx + 1 ? "text-emerald-700 bg-emerald-50" : "text-stone-600"
                     }`}
                   >
                     {day}
                     {todayDay === idx + 1 && (
-                      <span className="ml-1 text-[10px] font-normal">(today)</span>
+                      <span className="ml-1 text-xs font-normal">(today)</span>
                     )}
                     {(() => {
                       const dt = weekTotals.days[idx + 1];
@@ -891,7 +891,7 @@ export default function MealPlanGrid({
                       return b ? (
                         <span
                           title={b.title}
-                          className={`ml-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-medium ${b.cls}`}
+                          className={`ml-1.5 inline-block rounded px-1.5 py-0.5 text-xs font-medium ${b.cls}`}
                         >
                           {b.text}
                         </span>
@@ -904,7 +904,7 @@ export default function MealPlanGrid({
             <tbody>
               {MEAL_TYPES.map((mealType) => (
                 <tr key={mealType} className="border-b last:border-0">
-                  <td className="px-3 py-2 font-medium text-gray-700 text-xs bg-gray-50 border-r">
+                  <td className="px-3 py-2 font-medium text-stone-700 text-xs bg-stone-50 border-r">
                     {MEAL_LABELS[mealType]}
                   </td>
                   {WEEKDAYS_SHORT.map((dayLabel, dayIdx) => {
@@ -943,7 +943,7 @@ export default function MealPlanGrid({
                             onClick={() => setSlotPicker({ day, mealType })}
                             aria-label={`Add to ${dayLabel} ${MEAL_LABELS[mealType].toLowerCase()}`}
                             title={`Add to ${dayLabel} ${MEAL_LABELS[mealType].toLowerCase()}`}
-                            className="w-full flex items-center justify-center gap-1 py-1 rounded border border-dashed border-gray-300 text-gray-500 hover:border-emerald-400 hover:text-emerald-600 transition-colors"
+                            className="w-full flex items-center justify-center gap-1 py-1 rounded border border-dashed border-stone-300 text-stone-500 hover:border-emerald-400 hover:text-emerald-600 transition-colors"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
@@ -954,8 +954,8 @@ export default function MealPlanGrid({
                 </tr>
               ))}
               {/* Daily totals row */}
-              <tr className="bg-gray-50 border-t">
-                <td className="px-3 py-2 font-medium text-gray-600 text-xs border-r">
+              <tr className="bg-stone-50 border-t">
+                <td className="px-3 py-2 font-medium text-stone-600 text-xs border-r">
                   Daily
                 </td>
                 {WEEKDAYS_SHORT.map((_, dayIdx) => {
@@ -969,8 +969,8 @@ export default function MealPlanGrid({
                       className="px-2 py-2 text-center border-r last:border-r-0 tabular-nums"
                     >
                       {hasEntries ? (
-                        <div className="text-[11px] space-y-0.5">
-                          <p className="font-semibold text-gray-900">
+                        <div className="text-xs space-y-0.5">
+                          <p className="font-semibold text-stone-900">
                             {Math.round(dayTotals.calories)} kcal
                           </p>
                           {badge && (
@@ -1006,7 +1006,7 @@ export default function MealPlanGrid({
                           </p>
                         </div>
                       ) : (
-                        <span className="text-[11px] text-gray-400">—</span>
+                        <span className="text-xs text-stone-500">—</span>
                       )}
                     </td>
                   );
@@ -1019,17 +1019,17 @@ export default function MealPlanGrid({
       <DragOverlay>
         {activeEntry && (
           <div className="bg-emerald-100 rounded px-2 py-1 shadow-lg border border-emerald-300 max-w-[140px]">
-            <p className="text-xs font-medium text-gray-900 truncate">
+            <p className="text-xs font-medium text-stone-900 truncate">
               {entryName(activeEntry)}
             </p>
-            <p className="text-[10px] text-gray-500">{entryQty(activeEntry)}</p>
+            <p className="text-xs text-stone-500">{entryQty(activeEntry)}</p>
           </div>
         )}
       </DragOverlay>
       </DndContext>
 
       {/* Target legend / nudge */}
-      <p className="hidden md:block text-xs text-gray-500 mb-6">
+      <p className="hidden md:block text-xs text-stone-500 mb-6">
         {targets.calories != null ? (
           <>
             Daily kcal vs your {Math.round(targets.calories)} kcal target. {TARGET_LEGEND}
@@ -1050,7 +1050,7 @@ export default function MealPlanGrid({
       </p>
       <div className="md:hidden mb-6 -mt-3">
         {targets.calories == null && (
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-stone-500">
             No calorie target set.{" "}
             <button
               type="button"
@@ -1065,29 +1065,29 @@ export default function MealPlanGrid({
 
       {/* Weekly summary */}
       <details className="bg-white rounded-xl border border-stone-200 p-4 group/summary">
-        <summary className="cursor-pointer text-sm font-semibold text-gray-700 select-none">
+        <summary className="cursor-pointer text-sm font-semibold text-stone-700 select-none">
           Detailed target breakdown
         </summary>
         <h3 className="sr-only">Weekly Summary</h3>
         <div className="mt-3" />
         {targets.weightBasis && (
-          <p className="mb-3 text-xs text-gray-500">
+          <p className="mb-3 text-xs text-stone-500">
             Macros on {formatKg(targets.weightBasis.kg)} kg{" "}
             {targets.weightBasis.source === "target" ? "goal" : "current"} weight
           </p>
         )}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
           <div>
-            <p className="text-xs text-gray-500">Ingredient Cost</p>
+            <p className="text-xs text-stone-500">Ingredient Cost</p>
             <p
-              className={`font-bold text-gray-900 ${weekTotals.unpricedCount > 0 ? "text-sm" : "text-lg"}`}
+              className={`font-bold text-stone-900 ${weekTotals.unpricedCount > 0 ? "text-sm" : "text-lg"}`}
               title={weekTotals.unpricedCount > 0 ? `No price yet: ${weekTotals.unpricedNames.join(", ")}` : undefined}
             >
               {formatCost(weekTotals.totalCost, weekTotals.unpricedCount)}
             </p>
           </div>
           <div>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone-500">
               Selling Price ({plan.markup_multiplier}×)
             </p>
             <p
@@ -1134,7 +1134,7 @@ export default function MealPlanGrid({
             unit="g"
           />
         </div>
-        <p className="mt-3 text-[11px] text-gray-500">{TARGET_LEGEND} Fiber is in range at 10–14 g per 1000 kcal.</p>
+        <p className="mt-3 text-xs text-stone-500">{TARGET_LEGEND} Fiber is in range at 10–14 g per 1000 kcal.</p>
       </details>
 
       {/* Slot picker modal */}
@@ -1258,7 +1258,7 @@ function MoreMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+        className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-stone-100 text-stone-700 rounded-lg hover:bg-stone-200 transition-colors"
       >
         <MoreHorizontal className="w-3.5 h-3.5" />
         More
@@ -1277,7 +1277,7 @@ function MoreMenu({
                 setOpen(false);
                 item.onClick();
               }}
-              className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
+              className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-stone-700 hover:bg-stone-50"
             >
               {item.icon}
               {item.label}
@@ -1355,10 +1355,10 @@ function InlineQuantityEditor({
       <button
         type="button"
         onMouseDown={noBlur(() => nudge(-1))}
-        className="p-0.5 rounded bg-white border hover:bg-gray-100"
+        className="p-0.5 rounded bg-white border hover:bg-stone-100"
         aria-label={kind === "portions" ? "Decrease portions" : "Decrease quantity"}
       >
-        <Minus className="w-3 h-3 text-gray-600" />
+        <Minus className="w-3 h-3 text-stone-600" />
       </button>
       <input
         type="number"
@@ -1370,6 +1370,7 @@ function InlineQuantityEditor({
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
+            if (e.nativeEvent.isComposing || e.keyCode === 229) return;
             e.preventDefault();
             commit();
           } else if (e.key === "Escape") {
@@ -1382,15 +1383,15 @@ function InlineQuantityEditor({
         // inside the input doesn't initiate a drag.
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
-        className="w-12 px-1 py-0 text-[11px] border rounded text-gray-900 text-center focus:ring-1 focus:ring-emerald-500 outline-none"
+        className="w-12 px-1 py-0 text-xs border rounded text-stone-900 text-center focus:ring-1 focus:ring-emerald-500 outline-none"
       />
       <button
         type="button"
         onMouseDown={noBlur(() => nudge(1))}
-        className="p-0.5 rounded bg-white border hover:bg-gray-100"
+        className="p-0.5 rounded bg-white border hover:bg-stone-100"
         aria-label={kind === "portions" ? "Increase portions" : "Increase quantity"}
       >
-        <Plus className="w-3 h-3 text-gray-600" />
+        <Plus className="w-3 h-3 text-stone-600" />
       </button>
       <button
         type="button"
@@ -1466,7 +1467,7 @@ function MobileQuantityPopover({
   }
 
   const inputCls =
-    "w-full px-3 py-2 border rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none";
+    "w-full px-3 py-2 border rounded-lg text-stone-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none";
 
   return (
     <Modal
@@ -1479,7 +1480,7 @@ function MobileQuantityPopover({
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -1487,7 +1488,7 @@ function MobileQuantityPopover({
             type="button"
             onClick={submit}
             disabled={!valid}
-            className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             Save
           </button>
@@ -1497,7 +1498,7 @@ function MobileQuantityPopover({
       <div className="space-y-3">
         {!isRecipe && (
           <div>
-            <label htmlFor="mq-quantity" className="block text-xs text-gray-500 mb-1">
+            <label htmlFor="mq-quantity" className="block text-xs text-stone-500 mb-1">
               Quantity (g)
             </label>
             <input
@@ -1512,7 +1513,7 @@ function MobileQuantityPopover({
           </div>
         )}
         <div>
-          <label htmlFor="mq-portions" className="block text-xs text-gray-500 mb-1">Portions</label>
+          <label htmlFor="mq-portions" className="block text-xs text-stone-500 mb-1">Portions</label>
           <input
             id="mq-portions"
             type="number"
@@ -1524,7 +1525,7 @@ function MobileQuantityPopover({
           />
         </div>
         <div className="border-t pt-3">
-          <p className="text-xs font-medium text-gray-700 mb-2">Move to…</p>
+          <p className="text-xs font-medium text-stone-700 mb-2">Move to…</p>
           <div className="flex gap-2">
             <select
               aria-label="Day"
@@ -1551,7 +1552,7 @@ function MobileQuantityPopover({
             type="button"
             disabled={!moved}
             onClick={() => onMove(moveDay, moveMeal)}
-            className="mt-2 w-full px-3 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 disabled:opacity-50 text-sm"
+            className="mt-2 w-full px-3 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 disabled:opacity-50 text-sm"
           >
             Move to {WEEKDAYS_SHORT[moveDay - 1]} {MEAL_LABELS[moveMeal].toLowerCase()}
           </button>
@@ -1613,19 +1614,19 @@ function DraggableEntry({
           title="Drag to move"
           className="p-0.5 cursor-grab active:cursor-grabbing opacity-40 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity touch-none"
         >
-          <GripVertical className="w-3.5 h-3.5 text-gray-500" />
+          <GripVertical className="w-3.5 h-3.5 text-stone-500" />
         </button>
         <div className="min-w-0">
-          <p className="text-xs font-medium text-gray-900 truncate flex items-center gap-1">
+          <p className="text-xs font-medium text-stone-900 truncate flex items-center gap-1">
             {status === "eaten" && (
               <CheckCircle2 className="w-3 h-3 text-emerald-600 flex-shrink-0" aria-label="Eaten" />
             )}
             {status === "skipped" && (
-              <MinusCircle className="w-3 h-3 text-gray-400 flex-shrink-0" aria-label="Skipped" />
+              <MinusCircle className="w-3 h-3 text-stone-500 flex-shrink-0" aria-label="Skipped" />
             )}
             <span className="truncate">{name}</span>
             {review && (
-              <span className="text-[10px] text-amber-600 flex items-center gap-0.5 flex-shrink-0">
+              <span className="text-xs text-amber-600 flex items-center gap-0.5 flex-shrink-0">
                 <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
                 {review.rating}
               </span>
@@ -1646,14 +1647,14 @@ function DraggableEntry({
                 e.stopPropagation();
                 if (editable) onStartEdit(entry.id);
               }}
-              className={`inline-flex items-center gap-1 text-[11px] text-gray-600 text-left ${
+              className={`inline-flex items-center gap-1 text-xs text-stone-600 text-left ${
                 editable ? "underline decoration-dotted underline-offset-2 hover:text-emerald-700 cursor-text" : "cursor-default"
               }`}
               aria-label={editable ? `Edit quantity of ${name}` : undefined}
               title={editable ? "Edit quantity" : undefined}
             >
               {entryQty(entry)}
-              {editable && <Pencil className="w-2.5 h-2.5 text-gray-400" aria-hidden="true" />}
+              {editable && <Pencil className="w-2.5 h-2.5 text-stone-500" aria-hidden="true" />}
             </button>
           )}
         </div>
@@ -1667,7 +1668,7 @@ function DraggableEntry({
         className="p-1 rounded opacity-40 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-red-100 transition-opacity"
       >
         {removingEntry === entry.id ? (
-          <Loader2 className="w-3.5 h-3.5 text-gray-400 animate-spin" />
+          <Loader2 className="w-3.5 h-3.5 text-stone-500 animate-spin" />
         ) : (
           <X className="w-3.5 h-3.5 text-red-500" />
         )}
@@ -1696,11 +1697,11 @@ function TargetCell({
   if (target == null) {
     return (
       <div>
-        <p className="text-xs text-gray-500">{label}</p>
-        <p className="text-lg font-bold text-gray-900 tabular-nums">
+        <p className="text-xs text-stone-500">{label}</p>
+        <p className="text-lg font-bold text-stone-900 tabular-nums">
           {fmt(actual)}{unit}
         </p>
-        <p className="text-[11px] text-gray-500 mt-0.5">
+        <p className="text-xs text-stone-500 mt-0.5">
           {hint ?? "no target set"}
         </p>
       </div>
@@ -1718,21 +1719,21 @@ function TargetCell({
 
   return (
     <div>
-      <p className="text-xs text-gray-500">{label}</p>
-      <p className="text-lg font-bold text-gray-900 tabular-nums">
+      <p className="text-xs text-stone-500">{label}</p>
+      <p className="text-lg font-bold text-stone-900 tabular-nums">
         {fmt(actual)}{unit}
-        <span className="text-xs font-normal text-gray-500">
+        <span className="text-xs font-normal text-stone-500">
           {" "}/ {fmt(target)}{unit}
         </span>
       </p>
       <span
         title={TARGET_LEGEND}
-        className={`inline-block mt-0.5 text-[11px] px-1.5 py-0.5 rounded ${badgeClass}`}
+        className={`inline-block mt-0.5 text-xs px-1.5 py-0.5 rounded ${badgeClass}`}
       >
         {sign}{fmt(delta)}{unit} ({Math.round(pct)}%)
       </span>
       {hint && (
-        <p className="text-[11px] text-amber-700 mt-0.5">{hint}</p>
+        <p className="text-xs text-amber-700 mt-0.5">{hint}</p>
       )}
     </div>
   );
@@ -1754,11 +1755,11 @@ function RangeTargetCell({
   if (range == null) {
     return (
       <div>
-        <p className="text-xs text-gray-500">{label}</p>
-        <p className="text-lg font-bold text-gray-900 tabular-nums">
+        <p className="text-xs text-stone-500">{label}</p>
+        <p className="text-lg font-bold text-stone-900 tabular-nums">
           {fmt(actual)}{unit}
         </p>
-        <p className="text-[11px] text-gray-500 mt-0.5">no target set</p>
+        <p className="text-xs text-stone-500 mt-0.5">no target set</p>
       </div>
     );
   }
@@ -1780,16 +1781,16 @@ function RangeTargetCell({
 
   return (
     <div>
-      <p className="text-xs text-gray-500">{label}</p>
-      <p className="text-lg font-bold text-gray-900 tabular-nums">
+      <p className="text-xs text-stone-500">{label}</p>
+      <p className="text-lg font-bold text-stone-900 tabular-nums">
         {fmt(actual)}{unit}
-        <span className="text-xs font-normal text-gray-500">
+        <span className="text-xs font-normal text-stone-500">
           {" "}/ {fmt(range.min)}–{fmt(range.max)}{unit}
         </span>
       </p>
       <span
         title="Green: inside the 10–14 g per 1000 kcal range. Amber: within 20% of it. Red: more than 20% outside."
-        className={`inline-block mt-0.5 text-[11px] px-1.5 py-0.5 rounded ${badgeClass}`}
+        className={`inline-block mt-0.5 text-xs px-1.5 py-0.5 rounded ${badgeClass}`}
       >
         {label2}
       </span>
@@ -1878,7 +1879,7 @@ function SlotPicker({
   }
 
   const tabCls = (t: string) =>
-    `flex-1 px-4 py-2 text-sm font-medium ${tab === t ? "border-b-2 border-emerald-500 text-emerald-700" : "text-gray-500 hover:text-gray-700"}`;
+    `flex-1 px-4 py-2 text-sm font-medium ${tab === t ? "border-b-2 border-emerald-500 text-emerald-700" : "text-stone-500 hover:text-stone-700"}`;
 
   const itemCls = (active: boolean) =>
     `w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center justify-between gap-2 ${
@@ -1901,13 +1902,13 @@ function SlotPicker({
       title={`${WEEKDAYS_SHORT[day - 1]} — ${MEAL_LABELS[mealType]}`}
       footer={
         <>
-          <span className="mr-auto text-xs text-gray-500" aria-live="polite">
+          <span className="mr-auto text-xs text-stone-500" aria-live="polite">
             {addedCount > 0 ? `Added ${addedCount} ✓` : "Pick items to add"}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+            className="px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
           >
             Done
           </button>
@@ -1940,12 +1941,12 @@ function SlotPicker({
           onKeyDown={onSearchKey}
           aria-label={tab === "recipes" ? "Search recipes" : "Search ingredients"}
           placeholder={tab === "recipes" ? "Search recipes… (Enter adds the highlighted one)" : "Search ingredients… (Enter adds the highlighted one)"}
-          className="w-full px-3 py-2 border rounded-lg text-gray-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
+          className="w-full px-3 py-2 border rounded-lg text-stone-900 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none"
           autoFocus
         />
         {tab === "recipes" ? (
           <div className="flex items-center gap-2">
-            <label htmlFor="sp-portions" className="text-xs text-gray-500">Portions:</label>
+            <label htmlFor="sp-portions" className="text-xs text-stone-500">Portions:</label>
             <input
               id="sp-portions"
               type="number"
@@ -1953,13 +1954,13 @@ function SlotPicker({
               step="0.1"
               value={portions}
               onChange={(e) => setPortions(e.target.value)}
-              className="w-16 px-2 py-1 border rounded text-sm text-gray-900 text-center focus:ring-1 focus:ring-emerald-500 outline-none"
+              className="w-16 px-2 py-1 border rounded text-sm text-stone-900 text-center focus:ring-1 focus:ring-emerald-500 outline-none"
             />
             {!portionsValid && <span className="text-xs text-red-600">min 0.1</span>}
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <label htmlFor="sp-quantity" className="text-xs text-gray-500">Quantity (g):</label>
+            <label htmlFor="sp-quantity" className="text-xs text-stone-500">Quantity (g):</label>
             <input
               id="sp-quantity"
               type="number"
@@ -1967,7 +1968,7 @@ function SlotPicker({
               step="1"
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
-              className="w-20 px-2 py-1 border rounded text-sm text-gray-900 text-center focus:ring-1 focus:ring-emerald-500 outline-none"
+              className="w-20 px-2 py-1 border rounded text-sm text-stone-900 text-center focus:ring-1 focus:ring-emerald-500 outline-none"
             />
             {!quantityValid && <span className="text-xs text-red-600">min 1</span>}
           </div>
@@ -1975,7 +1976,7 @@ function SlotPicker({
       </div>
       <div role="listbox" aria-label={tab === "recipes" ? "Recipes" : "Ingredients"} className="space-y-1">
         {list.length === 0 && (
-          <p className="text-sm text-gray-500 text-center py-4">
+          <p className="text-sm text-stone-500 text-center py-4">
             {tab === "recipes" ? "No recipes found." : "No ingredients found."}
           </p>
         )}
@@ -1991,8 +1992,8 @@ function SlotPicker({
                 className={itemCls(i === activeIdx)}
               >
                 <div>
-                  <span className="font-medium text-gray-900">{recipe.name}</span>
-                  <span className="ml-2 text-xs text-gray-500">
+                  <span className="font-medium text-stone-900">{recipe.name}</span>
+                  <span className="ml-2 text-xs text-stone-500">
                     {recipe.portions} portion{recipe.portions > 1 ? "s" : ""}
                   </span>
                 </div>
@@ -2010,8 +2011,8 @@ function SlotPicker({
                 className={itemCls(i === activeIdx)}
               >
                 <div>
-                  <span className="font-medium text-gray-900">{ing.name}</span>
-                  <span className="ml-2 text-xs text-gray-500">
+                  <span className="font-medium text-stone-900">{ing.name}</span>
+                  <span className="ml-2 text-xs text-stone-500">
                     {categoryLabel(ing.category)}
                   </span>
                 </div>
@@ -2084,7 +2085,7 @@ function PlanSettings({
   }
 
   const inputCls =
-    "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
+    "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
 
   return (
     <Modal
@@ -2097,7 +2098,7 @@ function PlanSettings({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -2105,7 +2106,7 @@ function PlanSettings({
             type="submit"
             form="plan-settings-form"
             disabled={saving}
-            className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             {saving ? "Saving..." : "Save Changes"}
           </button>
@@ -2114,7 +2115,7 @@ function PlanSettings({
     >
       <form id="plan-settings-form" onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="ps-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="ps-name" className="block text-sm font-medium text-stone-700 mb-1">
             Plan Name *
           </label>
           <input
@@ -2127,7 +2128,7 @@ function PlanSettings({
           />
         </div>
         <div>
-          <label htmlFor="ps-client" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="ps-client" className="block text-sm font-medium text-stone-700 mb-1">
             Client
           </label>
           <select
@@ -2145,7 +2146,7 @@ function PlanSettings({
           </select>
         </div>
         <div>
-          <label htmlFor="ps-week" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="ps-week" className="block text-sm font-medium text-stone-700 mb-1">
             Week Start (Monday)
           </label>
           <input
@@ -2157,7 +2158,7 @@ function PlanSettings({
           />
         </div>
         <div>
-          <label htmlFor="ps-markup" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="ps-markup" className="block text-sm font-medium text-stone-700 mb-1">
             Markup Multiplier
           </label>
           <input
@@ -2174,23 +2175,23 @@ function PlanSettings({
             }
             className={inputCls}
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-stone-500 mt-1">
             Selling price = ingredient cost × multiplier
           </p>
         </div>
 
         <div className="border-t pt-4">
-          <h3 className="text-sm font-semibold text-gray-700 mb-1">
+          <h3 className="text-sm font-semibold text-stone-700 mb-1">
             Nutrition Targets
           </h3>
-          <p className="text-xs text-gray-500 mb-3">
+          <p className="text-xs text-stone-500 mb-3">
             Protein and fat multiply by client&apos;s weight (kg). Carbs are
             derived from calories − protein − fat. Fiber target is 10–14 g
             per 1000 kcal. All compared against the weekly daily average.
           </p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="ps-cal" className="block text-xs font-medium text-gray-700 mb-1">
+              <label htmlFor="ps-cal" className="block text-xs font-medium text-stone-700 mb-1">
                 Calorie Target (kcal/day)
               </label>
               <input
@@ -2210,7 +2211,7 @@ function PlanSettings({
               />
             </div>
             <div>
-              <label htmlFor="ps-protein" className="block text-xs font-medium text-gray-700 mb-1">
+              <label htmlFor="ps-protein" className="block text-xs font-medium text-stone-700 mb-1">
                 Protein (g/kg)
               </label>
               <input
@@ -2231,7 +2232,7 @@ function PlanSettings({
               />
             </div>
             <div>
-              <label htmlFor="ps-fat" className="block text-xs font-medium text-gray-700 mb-1">
+              <label htmlFor="ps-fat" className="block text-xs font-medium text-stone-700 mb-1">
                 Fat (g/kg)
               </label>
               <input
@@ -2361,7 +2362,7 @@ function DuplicatePlanModal({
   }
 
   const inputCls =
-    "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
+    "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
 
   return (
     <Modal
@@ -2374,7 +2375,7 @@ function DuplicatePlanModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="px-4 py-2 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -2390,11 +2391,11 @@ function DuplicatePlanModal({
       }
     >
       <form id="duplicate-plan-form" onSubmit={handleSubmit} className="space-y-4">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-stone-500">
           Creates a new plan with all {entryCount} meal entries and the nutrition targets copied over.
         </p>
         <div>
-          <label htmlFor="dp-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="dp-name" className="block text-sm font-medium text-stone-700 mb-1">
             Plan Name *
           </label>
           <input
@@ -2410,7 +2411,7 @@ function DuplicatePlanModal({
           />
         </div>
         <div>
-          <label htmlFor="dp-client" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="dp-client" className="block text-sm font-medium text-stone-700 mb-1">
             Client
           </label>
           <select
@@ -2428,7 +2429,7 @@ function DuplicatePlanModal({
           </select>
         </div>
         <div>
-          <label htmlFor="dp-week" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="dp-week" className="block text-sm font-medium text-stone-700 mb-1">
             Week Start (Monday)
           </label>
           <input
@@ -2450,10 +2451,10 @@ function DuplicatePlanModal({
             className={inputCls}
             required
           />
-          <p className="text-xs text-gray-500 mt-1">Defaults to the week after this plan.</p>
+          <p className="text-xs text-stone-500 mt-1">Defaults to the week after this plan.</p>
         </div>
         <div>
-          <label htmlFor="dp-markup" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="dp-markup" className="block text-sm font-medium text-stone-700 mb-1">
             Markup Multiplier
           </label>
           <input
@@ -2545,7 +2546,7 @@ function ExportModal({
       <div className="space-y-3">
         <a
           href={`/api/export/meal-plan?id=${planId}`}
-          className="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+          className="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
         >
           <Download className="w-4 h-4" />
           Download PDF
@@ -2554,7 +2555,7 @@ function ExportModal({
         <button
           onClick={handleEmail}
           disabled={!clientEmail || sending || sent}
-          className="flex items-center justify-center gap-2 w-full py-2.5 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+          className="flex items-center justify-center gap-2 w-full py-2.5 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm"
         >
           {sent ? (
             <>
@@ -2569,7 +2570,7 @@ function ExportModal({
           )}
         </button>
         {!clientEmail && (
-          <p className="text-xs text-gray-500 text-center">
+          <p className="text-xs text-stone-500 text-center">
             No email address on file for this client
           </p>
         )}

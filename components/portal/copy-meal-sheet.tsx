@@ -110,14 +110,14 @@ export default function CopyMealSheet({
             onClick={() => setSourceDate(yesterday)}
             className={`min-h-[44px] px-4 rounded-lg border text-sm font-medium ${
               sourceDate === yesterday
-                ? "bg-emerald-600 text-white border-emerald-600"
-                : "bg-white text-gray-700 border-gray-200"
+                ? "bg-emerald-700 text-white border-emerald-700"
+                : "bg-white text-stone-700 border-stone-200"
             }`}
           >
             Yesterday
           </button>
           <div>
-            <label htmlFor="copy-date" className="block text-xs font-medium text-gray-600 mb-1">
+            <label htmlFor="copy-date" className="block text-xs font-medium text-stone-600 mb-1">
               Or pick a day
             </label>
             <input
@@ -126,7 +126,7 @@ export default function CopyMealSheet({
               max={yesterday}
               value={sourceDate}
               onChange={(e) => setSourceDate(e.target.value)}
-              className="min-h-[44px] px-3 rounded-lg border border-gray-300 bg-white text-base md:text-sm text-gray-900"
+              className="min-h-[44px] px-3 rounded-lg border border-stone-300 bg-white text-base md:text-sm text-stone-900"
             />
           </div>
         </div>
@@ -137,9 +137,9 @@ export default function CopyMealSheet({
             Copying needs a connection to read that day. You can still add foods one by one offline.
           </p>
         ) : !validDate ? (
-          <p className="text-sm text-gray-600">Pick a day before {formatShortDate(targetDate)}.</p>
+          <p className="text-sm text-stone-600">Pick a day before {formatShortDate(targetDate)}.</p>
         ) : load.state === "loading" ? (
-          <p className="flex items-center gap-2 text-sm text-gray-500">
+          <p className="flex items-center gap-2 text-sm text-stone-500">
             <Loader2 className="w-4 h-4 animate-spin" />
             Loading {dateText}…
           </p>
@@ -151,20 +151,20 @@ export default function CopyMealSheet({
             </button>
           </p>
         ) : rows.length === 0 ? (
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-stone-600">
             Nothing logged under {label} on {dateText}. Plan meals are not copied.
           </p>
         ) : (
-          <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
             {rows.map((e) => (
               <li key={e.id} className="flex items-center gap-3 px-4 py-2 min-h-[44px]">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm text-gray-900 truncate">{e.name}</span>
-                  <span className="block text-xs text-gray-500">
+                  <span className="block text-sm text-stone-900 truncate">{e.name}</span>
+                  <span className="block text-xs text-stone-500">
                     {e.source_kind === "quick" ? "Quick add" : formatEntryAmount(e.quantity, e.quantity_unit)}
                   </span>
                 </span>
-                <span className="text-sm text-gray-700 shrink-0">
+                <span className="text-sm text-stone-700 shrink-0">
                   {formatNumber(Math.round(e.calories ?? 0), 0)} kcal
                 </span>
               </li>
@@ -176,7 +176,7 @@ export default function CopyMealSheet({
           type="button"
           disabled={!online || !validDate || rows.length === 0}
           onClick={() => void copy()}
-          className="w-full min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-medium disabled:opacity-50"
+          className="w-full min-h-[48px] rounded-xl bg-emerald-700 text-white text-sm font-medium disabled:opacity-50"
         >
           {rows.length > 0 ? `Copy ${rows.length} ${rows.length === 1 ? "item" : "items"} to ${label}` : "Copy"}
         </button>

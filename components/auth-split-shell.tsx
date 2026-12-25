@@ -36,10 +36,10 @@ export function AuthSplitShell({ children }: { children: React.ReactNode }) {
       <main className="lg:col-span-7 flex items-center justify-center p-4 sm:p-8 min-h-dvh lg:min-h-0">
         <div className="w-full flex flex-col items-center">
           <div className="lg:hidden flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-emerald-700 rounded-lg flex items-center justify-center">
               <CookingPot className="w-5 h-5 text-white" aria-hidden="true" />
             </div>
-            <span className="text-xl font-bold text-gray-900">Meal Prep</span>
+            <span className="text-xl font-bold text-stone-900">Meal Prep</span>
           </div>
           {children}
         </div>

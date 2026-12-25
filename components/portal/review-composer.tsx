@@ -249,7 +249,7 @@ export default function ReviewComposer({
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-sm font-medium text-gray-900 mb-1">Your rating</p>
+        <p className="text-sm font-medium text-stone-900 mb-1">Your rating</p>
         <StarRating
           value={rating}
           onChange={(v) => {
@@ -264,7 +264,7 @@ export default function ReviewComposer({
       {tagsLoading ? (
         <div className="flex flex-wrap gap-2" aria-busy="true" aria-label="Loading tags">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-9 w-20 rounded-full bg-gray-100 animate-pulse" />
+            <div key={i} className="h-9 w-20 rounded-full bg-stone-100 animate-pulse" />
           ))}
         </div>
       ) : (
@@ -276,8 +276,8 @@ export default function ReviewComposer({
       )}
 
       <div>
-        <label htmlFor="review-comment" className="block text-sm font-medium text-gray-900 mb-1.5">
-          Comment <span className="text-gray-400 font-normal">(optional)</span>
+        <label htmlFor="review-comment" className="block text-sm font-medium text-stone-900 mb-1.5">
+          Comment <span className="text-stone-500 font-normal">(optional)</span>
         </label>
         <textarea
           id="review-comment"
@@ -289,12 +289,12 @@ export default function ReviewComposer({
           rows={3}
           maxLength={2000}
           placeholder="What stood out?"
-          className="w-full px-3 py-2 border rounded-lg text-base md:text-sm text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none resize-none"
+          className="w-full px-3 py-2 border rounded-lg text-base md:text-sm text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none resize-none"
         />
       </div>
 
       <div>
-        <p className="text-sm font-medium text-gray-900 mb-2">Photo (optional)</p>
+        <p className="text-sm font-medium text-stone-900 mb-2">Photo (optional)</p>
         <PhotoUpload
           existingPath={photoCleared ? null : existingReview?.photo_path ?? null}
           pendingFile={pendingFile}
@@ -313,10 +313,10 @@ export default function ReviewComposer({
           }}
         />
         {photoCleared && existingReview?.photo_path && (
-          <p className="text-xs text-gray-500 mt-1.5">The photo will be removed when you update.</p>
+          <p className="text-xs text-stone-500 mt-1.5">The photo will be removed when you update.</p>
         )}
         {uploading && (
-          <p className="flex items-center gap-2 text-sm text-gray-600 mt-2" role="status">
+          <p className="flex items-center gap-2 text-sm text-stone-600 mt-2" role="status">
             <Loader2 className="w-4 h-4 animate-spin" />
             Uploading photo…
           </p>
@@ -335,7 +335,7 @@ export default function ReviewComposer({
                 onClick={() =>
                   attachPhoto(photoRetry.clientId, photoRetry.reviewId, pendingFile, buildPayload())
                 }
-                className="min-h-[44px] px-4 rounded-lg bg-emerald-600 text-white font-medium hover:bg-emerald-700"
+                className="min-h-[44px] px-4 rounded-lg bg-emerald-700 text-white font-medium hover:bg-emerald-800"
               >
                 Retry photo
               </button>
@@ -361,7 +361,7 @@ export default function ReviewComposer({
       )}
 
       {existingReview && (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-stone-500">
           Submitted {formatDate(new Date(existingReview.created_at))}
           {existingReview.updated_at !== existingReview.created_at && " · edited"}
         </p>
@@ -372,7 +372,7 @@ export default function ReviewComposer({
           type="button"
           onClick={handleSubmit}
           disabled={busy}
-          className="w-full py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 disabled:opacity-50 min-h-[48px]"
+          className="w-full py-3 bg-emerald-700 text-white font-medium rounded-xl hover:bg-emerald-800 disabled:opacity-50 min-h-[48px]"
         >
           {saving
             ? "Saving..."

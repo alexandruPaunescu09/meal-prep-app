@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { invalidateClients, invalidateProfiles } from "@/lib/actions/revalidate";
 
 const ITEM_CLASS =
-  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white w-full transition-colors mb-1";
+  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-white/10 hover:text-white w-full transition-colors mb-1";
 
 /**
  * Admin sidebar item "My diary". Linked: opens the customer portal for the admin's own client
@@ -122,7 +122,7 @@ export default function MyDiaryLink({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="px-4 py-2 min-h-[44px] text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50"
+              className="px-4 py-2 min-h-[44px] text-sm rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50"
             >
               Cancel
             </button>
@@ -130,7 +130,7 @@ export default function MyDiaryLink({
               type="button"
               onClick={() => void link()}
               disabled={!selected || saving}
-              className="px-4 py-2 min-h-[44px] text-sm font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 inline-flex items-center gap-2"
+              className="px-4 py-2 min-h-[44px] text-sm font-medium rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 inline-flex items-center gap-2"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
               Link
@@ -141,17 +141,17 @@ export default function MyDiaryLink({
         {loadError ? (
           <p className="text-sm text-red-600">Could not load clients. Close and try again.</p>
         ) : clients === null ? (
-          <p className="text-sm text-gray-500">Loading...</p>
+          <p className="text-sm text-stone-500">Loading...</p>
         ) : (
           <>
-            <label htmlFor="self-client-select" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="self-client-select" className="block text-sm font-medium text-stone-700 mb-1">
               Client
             </label>
             <select
               id="self-client-select"
               value={selected}
               onChange={(e) => setSelected(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 min-h-[44px] text-base md:text-sm text-gray-900"
+              className="w-full border border-stone-300 rounded-lg px-3 py-2 min-h-[44px] text-base md:text-sm text-stone-900"
             >
               <option value="">Select a client</option>
               {clients.map((c) => (

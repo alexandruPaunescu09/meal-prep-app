@@ -13,7 +13,7 @@ export function calculateClientBalance(
   deliveries: (ContainerDelivery & { items: (ContainerDeliveryItem & { container_type: ContainerType })[] })[],
   containerTypes: ContainerType[]
 ): ClientContainerBalance {
-  const sorted = [...deliveries].sort((a, b) =>
+  const sorted = deliveries.toSorted((a, b) =>
     a.delivery_date.localeCompare(b.delivery_date)
   );
 

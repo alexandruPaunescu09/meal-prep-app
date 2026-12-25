@@ -32,7 +32,7 @@ export default function ClientDiaryDaySheet({ day, onClose }: { day: DayView | n
             isFuture={false}
           />
           {day.planMeals.length === 0 && day.logs.length === 0 && (
-            <p className="text-sm text-gray-500">Nothing planned or logged this day.</p>
+            <p className="text-sm text-stone-500">Nothing planned or logged this day.</p>
           )}
           {MEAL_TYPES.map((m) => {
             const meals = day.planMeals.filter((p) => p.mealType === m);
@@ -41,21 +41,21 @@ export default function ClientDiaryDaySheet({ day, onClose }: { day: DayView | n
             return (
               <DiarySection key={m} mealType={m} eatenKcal={day.diary.byMeal[m].calories} canAdd={false} onAdd={noop}>
                 {meals.length > 0 && (
-                  <ul className="divide-y divide-gray-100 bg-white rounded-2xl border border-gray-200">
+                  <ul className="divide-y divide-stone-100 bg-white rounded-2xl border border-stone-200">
                     {meals.map((p) => {
                       const factor = p.status === "eaten" ? (p.portionFactor ?? 1) : 1;
                       return (
                         <li key={p.entryId} className="flex items-center gap-3 px-4 py-3">
                           <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-medium text-gray-900 break-words">{p.title}</span>
-                            <span className="block text-xs text-gray-500">
+                            <span className="block text-sm font-medium text-stone-900 break-words">{p.title}</span>
+                            <span className="block text-xs text-stone-500">
                               Plan · P {formatNumber(Math.round(p.protein * factor), 0)} · C{" "}
                               {formatNumber(Math.round(p.carbs * factor), 0)} · F{" "}
                               {formatNumber(Math.round(p.fat * factor), 0)} g
                             </span>
                           </span>
                           <span className="flex flex-col items-end gap-1 shrink-0">
-                            <span className="text-sm font-medium text-gray-900">
+                            <span className="text-sm font-medium text-stone-900">
                               {formatNumber(Math.round(p.calories * factor), 0)} kcal
                             </span>
                             {p.status === "eaten" ? (
@@ -64,7 +64,7 @@ export default function ClientDiaryDaySheet({ day, onClose }: { day: DayView | n
                                 Eaten{p.portionFactor != null && p.portionFactor !== 1 ? ` ${formatFactor(p.portionFactor)}` : ""}
                               </span>
                             ) : p.status === "skipped" ? (
-                              <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-medium">
+                              <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-stone-200 text-stone-700 font-medium">
                                 <XIcon className="w-3 h-3" aria-hidden />
                                 Skipped
                               </span>

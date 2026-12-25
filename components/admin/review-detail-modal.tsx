@@ -11,7 +11,7 @@ import { formatDateTime, formatWeekRange } from "@/lib/format";
 import { ReviewTagChip } from "@/app/(authenticated)/reviews/tag-chip";
 
 const LINK_CLASS =
-  "inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-emerald-300";
+  "inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-50 hover:border-emerald-300";
 
 export default function ReviewDetailModal({
   review,
@@ -57,7 +57,7 @@ export default function ReviewDetailModal({
         type="button"
         onClick={toggleRead}
         disabled={busy}
-        className="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+        className="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50"
       >
         {isRead ? "Mark unread" : "Mark read"}
       </button>
@@ -99,14 +99,14 @@ export default function ReviewDetailModal({
       <div className="space-y-4">
         {review.comment && (
           <div>
-            <h3 className="text-xs uppercase tracking-wide text-gray-500 font-medium mb-1">Comment</h3>
-            <p className="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap">{review.comment}</p>
+            <h3 className="text-xs uppercase tracking-wide text-stone-500 font-medium mb-1">Comment</h3>
+            <p className="text-sm text-stone-800 leading-relaxed whitespace-pre-wrap">{review.comment}</p>
           </div>
         )}
 
         {tags.length > 0 && (
           <div>
-            <h3 className="text-xs uppercase tracking-wide text-gray-500 font-medium mb-1.5">Tags</h3>
+            <h3 className="text-xs uppercase tracking-wide text-stone-500 font-medium mb-1.5">Tags</h3>
             <div className="flex flex-wrap gap-1.5">
               {tags.map((t) => (
                 <ReviewTagChip key={t.id} tag={t} size="sm" />
@@ -117,13 +117,13 @@ export default function ReviewDetailModal({
 
         {review.photo_path && (
           <div>
-            <h3 className="text-xs uppercase tracking-wide text-gray-500 font-medium mb-1.5 flex items-center gap-1">
+            <h3 className="text-xs uppercase tracking-wide text-stone-500 font-medium mb-1.5 flex items-center gap-1">
               <Camera className="w-3 h-3" aria-hidden="true" /> Photo
             </h3>
             {photoUrl === undefined ? (
-              <div className="bg-gray-100 rounded-xl h-48 animate-pulse" aria-label="Loading photo" />
+              <div className="bg-stone-100 rounded-xl h-48 animate-pulse" aria-label="Loading photo" />
             ) : photoUrl === null ? (
-              <p className="text-sm text-gray-500">Photo unavailable.</p>
+              <p className="text-sm text-stone-500">Photo unavailable.</p>
             ) : (
               <a
                 href={photoUrl}
@@ -136,7 +136,7 @@ export default function ReviewDetailModal({
                 <img
                   src={photoUrl}
                   alt="Review photo"
-                  className="rounded-xl w-full max-h-96 object-contain bg-gray-50 border group-hover:opacity-90"
+                  className="rounded-xl w-full max-h-96 object-contain bg-stone-50 border group-hover:opacity-90"
                 />
                 <span className="mt-1 inline-flex items-center gap-1 text-xs text-emerald-700 group-hover:underline">
                   Open full size <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -147,13 +147,13 @@ export default function ReviewDetailModal({
         )}
 
         {review.client?.email && (
-          <div className="pt-3 border-t text-xs text-gray-500 space-y-1">
+          <div className="pt-3 border-t text-xs text-stone-500 space-y-1">
             <p>Email: {review.client.email}</p>
             {review.admin_read_at && <p>Marked read: {formatDateTime(review.admin_read_at)}</p>}
           </div>
         )}
         {!review.client?.email && review.admin_read_at && (
-          <div className="pt-3 border-t text-xs text-gray-500">
+          <div className="pt-3 border-t text-xs text-stone-500">
             <p>Marked read: {formatDateTime(review.admin_read_at)}</p>
           </div>
         )}

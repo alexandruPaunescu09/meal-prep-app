@@ -215,7 +215,7 @@ export default function AppShell({
                       ? "bg-emerald-700 text-white"
                       : active
                         ? "text-white"
-                        : "text-gray-300 hover:bg-white/10 hover:text-white"
+                        : "text-stone-300 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <item.icon className="w-5 h-5 shrink-0" />
@@ -226,7 +226,7 @@ export default function AppShell({
                     <span
                       className={`text-xs font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${
                         collapsed
-                          ? "lg:absolute lg:top-0.5 lg:right-1.5 lg:min-w-[1rem] lg:px-1 lg:py-0 lg:text-[10px]"
+                          ? "lg:absolute lg:top-0.5 lg:right-1 lg:min-w-[1.25rem] lg:px-1 lg:py-0 lg:text-xs"
                           : ""
                       }`}
                       aria-label={`${badge} unread`}
@@ -258,7 +258,7 @@ export default function AppShell({
                           className={`block px-3 py-1.5 rounded-lg text-sm transition-colors ${
                             cActive
                               ? "bg-emerald-700 text-white font-medium"
-                              : "text-gray-400 hover:bg-white/10 hover:text-white"
+                              : "text-stone-400 hover:bg-white/10 hover:text-white"
                           }`}
                         >
                           <span className="flex items-center justify-between gap-2">
@@ -286,7 +286,7 @@ export default function AppShell({
           <MyDiaryLink linked={diaryLinked} collapsed={collapsed} onNavigate={() => setSidebarOpen(false)} />
           {userEmail && (
             <p
-              className={`px-3 pb-2 text-xs text-gray-400 truncate ${
+              className={`px-3 pb-2 text-xs text-stone-400 truncate ${
                 collapsed ? "lg:hidden" : ""
               }`}
               title={userEmail}
@@ -299,7 +299,7 @@ export default function AppShell({
             onClick={toggleCollapsed}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className={`hidden lg:flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:bg-white/10 hover:text-white w-full transition-colors ${
+            className={`hidden lg:flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-stone-400 hover:bg-white/10 hover:text-white w-full transition-colors ${
               collapsed ? "lg:justify-center lg:px-0" : ""
             }`}
           >
@@ -316,7 +316,7 @@ export default function AppShell({
             disabled={signingOut}
             title="Sign out"
             aria-label={collapsed ? "Sign out" : undefined}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-400 hover:bg-white/10 hover:text-white w-full transition-colors disabled:opacity-60 ${
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-stone-400 hover:bg-white/10 hover:text-white w-full transition-colors disabled:opacity-60 ${
               collapsed ? "lg:justify-center lg:px-0" : ""
             }`}
           >
@@ -338,18 +338,18 @@ export default function AppShell({
         inert={sidebarOpen ? true : undefined}
       >
         {/* Mobile header */}
-        <header className="sticky top-0 z-30 h-16 shrink-0 flex items-center px-4 border-b border-gray-200 bg-white lg:hidden">
+        <header className="sticky top-0 z-30 h-16 shrink-0 flex items-center px-4 border-b border-stone-200 bg-white lg:hidden">
           <button
             ref={hamburgerRef}
             type="button"
             aria-label="Open navigation menu"
             aria-expanded={sidebarOpen}
-            className="p-2 -ml-2 rounded-lg hover:bg-gray-100"
+            className="p-2 -ml-2 rounded-lg hover:bg-stone-100"
             onClick={() => setSidebarOpen(true)}
           >
-            <Menu className="w-6 h-6 text-gray-700" />
+            <Menu className="w-6 h-6 text-stone-700" />
           </button>
-          <span className="ml-2 font-semibold text-gray-900">Meal Prep</span>
+          <span className="ml-2 font-semibold text-stone-900">Meal Prep</span>
         </header>
 
         <div className="flex-1 overflow-auto p-4 lg:p-6 bg-[#faf9f6]">

@@ -29,7 +29,7 @@ export default function FavoriteStar({
         e.stopPropagation();
         onToggle();
       }}
-      className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-gray-400 hover:text-amber-500 disabled:opacity-40"
+      className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-stone-500 hover:text-amber-500 disabled:opacity-40"
       data-testid="favorite-star"
     >
       <Star className={`w-5 h-5 ${on ? "fill-amber-400 text-amber-500" : ""}`} aria-hidden />

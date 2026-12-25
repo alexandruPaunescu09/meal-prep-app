@@ -123,31 +123,31 @@ export default function BarcodeLookup({ onPick }: { onPick: (item: CatalogItem) 
         type="button"
         onClick={() => setScanning(true)}
         disabled={!online || phase.kind === "loading"}
-        className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-50"
+        className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 disabled:opacity-50"
       >
         <ScanBarcode className="w-5 h-5" />
         {phase.kind === "failed" ? "Scan again" : "Scan a barcode"}
       </button>
 
       {phase.kind === "idle" && (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-stone-500">
           Scan the barcode on a packaged product, or type its number, to find its nutrition.
         </p>
       )}
 
       {phase.kind === "loading" && (
-        <p role="status" className="flex items-center gap-2 text-sm text-gray-600">
+        <p role="status" className="flex items-center gap-2 text-sm text-stone-600">
           <Loader2 className="w-4 h-4 animate-spin" />
           Looking up {phase.code}…
         </p>
       )}
 
       {phase.kind === "failed" && (
-        <div role="alert" className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-3">
-          <p className="text-sm text-gray-800" data-testid="barcode-error">
+        <div role="alert" className="space-y-3 rounded-lg border border-stone-200 bg-stone-50 p-3">
+          <p className="text-sm text-stone-800" data-testid="barcode-error">
             {phase.message}
             {phase.reason !== "rate_limited" && !canRetry && (
-              <span className="text-gray-500"> ({phase.code})</span>
+              <span className="text-stone-500"> ({phase.code})</span>
             )}
           </p>
           {canRetry && (
@@ -159,7 +159,7 @@ export default function BarcodeLookup({ onPick }: { onPick: (item: CatalogItem) 
             <button
               type="button"
               onClick={() => setLabelFlow({ barcode: phase.code })}
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white text-sm font-medium text-stone-700 hover:bg-stone-50"
             >
               <Camera className="w-4 h-4" />
               Photograph the label
@@ -172,7 +172,7 @@ export default function BarcodeLookup({ onPick }: { onPick: (item: CatalogItem) 
         <button
           type="button"
           onClick={() => setLabelFlow({ barcode: null })}
-          className="w-full text-center text-sm font-medium text-gray-600 underline"
+          className="w-full text-center text-sm font-medium text-stone-600 underline"
         >
           No barcode? Photograph the label
         </button>

@@ -42,7 +42,7 @@ export default function PortionFactorSheet({
           type="button"
           disabled={customValue == null || customInvalid}
           onClick={() => customValue != null && !customInvalid && pick(customValue)}
-          className="w-full min-h-[44px] rounded-xl bg-emerald-600 text-white text-sm font-medium disabled:opacity-50"
+          className="w-full min-h-[44px] rounded-xl bg-emerald-700 text-white text-sm font-medium disabled:opacity-50"
         >
           Use custom amount
         </button>
@@ -58,19 +58,19 @@ export default function PortionFactorSheet({
               onClick={() => pick(f)}
               className={`min-h-[56px] rounded-xl border text-sm font-medium flex flex-col items-center justify-center ${
                 active === f
-                  ? "bg-emerald-600 text-white border-emerald-600"
-                  : "bg-white text-gray-800 border-gray-200 hover:border-emerald-300"
+                  ? "bg-emerald-700 text-white border-emerald-700"
+                  : "bg-white text-stone-800 border-stone-200 hover:border-emerald-300"
               }`}
             >
               <span>{formatFactor(f)}</span>
-              <span className={`text-[11px] font-normal ${active === f ? "text-emerald-50" : "text-gray-500"}`}>
+              <span className={`text-xs font-normal ${active === f ? "text-emerald-50" : "text-stone-500"}`}>
                 {formatNumber(Math.round(plannedKcal * f), 0)} kcal
               </span>
             </button>
           ))}
         </div>
         <div>
-          <label htmlFor="portion-custom" className="block text-sm font-medium text-gray-900 mb-1">
+          <label htmlFor="portion-custom" className="block text-sm font-medium text-stone-900 mb-1">
             Custom amount (× the planned portion)
           </label>
           <input
@@ -80,7 +80,7 @@ export default function PortionFactorSheet({
             onChange={(e) => setCustom(e.target.value)}
             placeholder="e.g. 0,6"
             aria-invalid={customInvalid}
-            className="w-full min-h-[44px] px-3 rounded-lg border border-gray-300 text-base md:text-sm"
+            className="w-full min-h-[44px] px-3 rounded-lg border border-stone-300 text-base md:text-sm"
           />
           {customInvalid && <p className="text-xs text-red-600 mt-1">Enter a number between 0 and 5.</p>}
         </div>

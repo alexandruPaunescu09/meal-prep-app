@@ -42,7 +42,7 @@ export default function BottomTabs() {
               if (pathname === "/portal") window.dispatchEvent(new CustomEvent("portal:quick-add"));
               else router.push("/portal?add=1");
             }}
-            className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-white shadow-md ring-4 ring-[#faf9f6] hover:bg-emerald-800 active:scale-95 transition"
+            className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-white shadow-md ring-4 ring-white hover:bg-emerald-800 active:scale-95 transition"
           >
             <Plus className="w-5 h-5" aria-hidden="true" />
           </button>

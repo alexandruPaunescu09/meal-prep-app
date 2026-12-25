@@ -209,7 +209,7 @@ export default function DeliveryForm({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="flex-1 py-2 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -217,7 +217,7 @@ export default function DeliveryForm({
             type="submit"
             form="delivery-form"
             disabled={saving || loading}
-            className="flex-1 py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="flex-1 py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             {saving ? "Saving..." : "Log Delivery"}
           </button>
@@ -226,7 +226,7 @@ export default function DeliveryForm({
     >
       <form id="delivery-form" onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="delivery-date" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="delivery-date" className="block text-sm font-medium text-stone-700 mb-1">
             Delivery Date
           </label>
           <input
@@ -238,18 +238,18 @@ export default function DeliveryForm({
               setTouched(true);
               setDeliveryDate(e.target.value);
             }}
-            className="w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+            className="w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
           />
         </div>
 
         {loading && (
-          <p className="text-sm text-gray-400 text-center py-4">Loading containers...</p>
+          <p className="text-sm text-stone-500 text-center py-4">Loading containers...</p>
         )}
 
         {!loading && lines.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-semibold text-gray-700">Containers</h3>
+              <h3 className="text-sm font-semibold text-stone-700">Containers</h3>
               <button
                 type="button"
                 onClick={markAllReturned}
@@ -263,10 +263,10 @@ export default function DeliveryForm({
               {lines.map((line, idx) => {
                 const missing = line.expected_return - line.quantity_returned;
                 return (
-                  <div key={line.container_type_id} className="bg-gray-50 rounded-lg p-3">
+                  <div key={line.container_type_id} className="bg-stone-50 rounded-lg p-3">
                     <div className="flex items-baseline justify-between gap-2 mb-2">
-                      <p className="text-sm font-medium text-gray-900">{line.containerName}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-sm font-medium text-stone-900">{line.containerName}</p>
+                      <p className="text-xs text-stone-500">
                         Outstanding: {line.outstanding}
                       </p>
                     </div>
@@ -274,7 +274,7 @@ export default function DeliveryForm({
                       <div>
                         <label
                           htmlFor={`sent-${line.container_type_id}`}
-                          className="block text-xs text-gray-500 mb-0.5"
+                          className="block text-xs text-stone-500 mb-0.5"
                         >
                           Sending out
                         </label>
@@ -286,13 +286,13 @@ export default function DeliveryForm({
                           onChange={(e) =>
                             updateLine(idx, "quantity_sent", parseInt(e.target.value) || 0)
                           }
-                          className="w-full px-2 py-1.5 border rounded text-sm text-gray-900 focus:ring-1 focus:ring-emerald-500 outline-none"
+                          className="w-full px-2 py-1.5 border rounded text-sm text-stone-900 focus:ring-1 focus:ring-emerald-500 outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor={`returned-${line.container_type_id}`}
-                          className="block text-xs text-gray-500 mb-0.5"
+                          className="block text-xs text-stone-500 mb-0.5"
                         >
                           Returned{line.expected_return > 0 ? ` (expected: ${line.expected_return})` : ""}
                         </label>
@@ -304,7 +304,7 @@ export default function DeliveryForm({
                           onChange={(e) =>
                             updateLine(idx, "quantity_returned", parseInt(e.target.value) || 0)
                           }
-                          className="w-full px-2 py-1.5 border rounded text-sm text-gray-900 focus:ring-1 focus:ring-emerald-500 outline-none"
+                          className="w-full px-2 py-1.5 border rounded text-sm text-stone-900 focus:ring-1 focus:ring-emerald-500 outline-none"
                         />
                       </div>
                     </div>
@@ -321,13 +321,13 @@ export default function DeliveryForm({
         )}
 
         {!loading && lines.length === 0 && (
-          <p className="text-sm text-gray-400 text-center py-4">
+          <p className="text-sm text-stone-500 text-center py-4">
             No containers assigned to recipes in this plan. Assign container types to recipes first.
           </p>
         )}
 
         <div>
-          <label htmlFor="delivery-notes" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="delivery-notes" className="block text-sm font-medium text-stone-700 mb-1">
             Notes
           </label>
           <textarea
@@ -338,7 +338,7 @@ export default function DeliveryForm({
               setNotes(e.target.value);
             }}
             rows={2}
-            className="w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm resize-none"
+            className="w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm resize-none"
           />
         </div>
 

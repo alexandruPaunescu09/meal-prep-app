@@ -105,7 +105,7 @@ export default function PlanDetailClient({
     <div className="space-y-4">
       <Link
         href="/portal/plans"
-        className="inline-flex items-center gap-1 min-h-[44px] text-sm font-medium text-gray-600 hover:text-gray-900"
+        className="inline-flex items-center gap-1 min-h-[44px] text-sm font-medium text-stone-600 hover:text-stone-900"
       >
         <ChevronLeft className="w-4 h-4" aria-hidden="true" />
         Back to plans
@@ -113,14 +113,14 @@ export default function PlanDetailClient({
 
       <header className="space-y-1">
         <div className="flex items-center gap-2 flex-wrap">
-          <h1 className="text-xl font-bold text-gray-900">{plan.name}</h1>
+          <h1 className="text-xl font-bold text-stone-900">{plan.name}</h1>
           {isCurrent && (
-            <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-600 text-white font-medium">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-700 text-white font-medium">
               This week
             </span>
           )}
         </div>
-        <p className="text-sm text-gray-600">{formatWeekRange(plan.week_start)}</p>
+        <p className="text-sm text-stone-600">{formatWeekRange(plan.week_start)}</p>
       </header>
 
       <nav aria-label="Days" className="overflow-x-auto -mx-4 px-4">
@@ -149,8 +149,8 @@ export default function PlanDetailClient({
                   active
                     ? "bg-emerald-700 text-white border-emerald-700"
                     : isToday
-                    ? "bg-white text-gray-900 border-emerald-400 hover:bg-stone-50"
-                    : "bg-white text-gray-700 border-stone-200 hover:bg-stone-50"
+                    ? "bg-white text-stone-900 border-emerald-400 hover:bg-stone-50"
+                    : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
                 }`}
               >
                 <span>{label}</span>
@@ -158,7 +158,7 @@ export default function PlanDetailClient({
                   {parseInt(date.slice(8, 10), 10)}
                 </span>
                 {isToday && (
-                  <span className={`text-[10px] leading-tight ${active ? "text-white" : "text-emerald-700"}`}>
+                  <span className={`text-xs leading-tight ${active ? "text-white" : "text-emerald-700"}`}>
                     Today
                   </span>
                 )}

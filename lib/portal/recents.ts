@@ -61,7 +61,7 @@ export function rowRef(
  * whose item is gone are skipped.
  */
 export function dedupeRecents(rows: RecentLogRow[], limit = RECENT_CANDIDATE_LIMIT): RecentCandidate[] {
-  const sorted = [...rows].sort(
+  const sorted = rows.toSorted(
     (a, b) => b.log_date.localeCompare(a.log_date) || b.updated_at.localeCompare(a.updated_at)
   );
   const seen = new Set<string>();
@@ -164,7 +164,7 @@ export function mergeRecentChanges(
   for (const r of owned) if (r.catalogItem) catalog.set(refKey(r.catalogItem), r.catalogItem);
   const local: RecentItem[] = [];
   const replaced = new Set<string>();
-  for (const r of [...changes].reverse()) {
+  for (const r of changes.toReversed()) {
     if (r.settled && loadedOps.has(r.operationId ?? recordId(r))) continue;
     replaced.add(recordId(r));
     if (r.op === "delete") continue;

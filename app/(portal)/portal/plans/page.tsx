@@ -27,16 +27,16 @@ export default async function PortalPlansPage() {
   const currentMonday = mondayOfWeek(await portalToday());
 
   return (
-    <div className="space-y-4">
+    <div className="max-w-3xl mx-auto space-y-4">
       <header>
-        <h1 className="text-xl font-bold text-gray-900">Your plans</h1>
-        <p className="text-sm text-gray-500 mt-0.5">
+        <h1 className="text-xl font-bold text-stone-900">Your plans</h1>
+        <p className="text-sm text-stone-500 mt-0.5">
           {(plans?.length ?? 0)} plan{(plans?.length ?? 0) === 1 ? "" : "s"}
         </p>
       </header>
 
       {(!plans || plans.length === 0) && (
-        <div className="bg-white rounded-2xl border p-6 text-center text-sm text-gray-500">
+        <div className="bg-white rounded-2xl border p-6 text-center text-sm text-stone-500">
           No plans yet. Your trainer will share one soon.
         </div>
       )}
@@ -50,33 +50,33 @@ export default async function PortalPlansPage() {
             <li key={plan.id}>
               <Link
                 href={`/portal/plans/${plan.id}`}
-                className={`block rounded-2xl border p-4 transition-colors active:bg-gray-50 ${
+                className={`block rounded-2xl border p-4 transition-colors active:bg-stone-50 ${
                   isCurrent
                     ? "bg-emerald-50/40 border-emerald-300 hover:border-emerald-400"
-                    : "bg-white border-gray-200 hover:border-gray-300"
+                    : "bg-white border-stone-200 hover:border-stone-300"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-semibold text-gray-900">{plan.name}</h3>
+                      <h3 className="font-semibold text-stone-900">{plan.name}</h3>
                       {isCurrent && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-600 text-white font-medium">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-700 text-white font-medium">
                           This week
                         </span>
                       )}
                       {isFuture && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 font-medium">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-medium">
                           Upcoming
                         </span>
                       )}
                       {isPast && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 font-medium">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-medium">
                           Past
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-gray-600 mt-1">
+                    <p className="text-sm text-stone-600 mt-1">
                       {formatWeekRange(plan.week_start)}
                     </p>
                   </div>

@@ -82,15 +82,15 @@ function Chip({
   const base = "min-h-[36px] text-sm px-3 py-1.5 rounded-full border font-medium transition-colors";
   const styles = active
     ? tone === "emerald"
-      ? "bg-emerald-600 border-emerald-600 text-white"
+      ? "bg-emerald-700 border-emerald-700 text-white"
       : tone === "red"
       ? "bg-red-600 border-red-600 text-white"
-      : "bg-gray-700 border-gray-700 text-white"
+      : "bg-stone-700 border-stone-700 text-white"
     : tone === "emerald"
     ? "bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50"
     : tone === "red"
     ? "bg-white border-red-200 text-red-700 hover:bg-red-50"
-    : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50";
+    : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50";
   return (
     <button
       type="button"

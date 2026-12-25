@@ -306,7 +306,7 @@ export default function BarcodeScanner({ onDetected, onClose }: BarcodeScannerPr
           type="button"
           onClick={() => setManualOpen((o) => !o)}
           aria-expanded={showManual}
-          className="w-full flex items-center justify-between gap-1.5 px-1 py-1 text-sm font-medium text-gray-700"
+          className="w-full flex items-center justify-between gap-1.5 px-1 py-1 text-sm font-medium text-stone-700"
         >
           <span className="flex items-center gap-1.5">
             <Keyboard className="w-4 h-4" />
@@ -326,17 +326,17 @@ export default function BarcodeScanner({ onDetected, onClose }: BarcodeScannerPr
                 placeholder="e.g. 5449000000996"
                 aria-label="Barcode number"
                 autoFocus
-                className="flex-1 min-w-0 px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-base md:text-sm"
+                className="flex-1 min-w-0 px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-base md:text-sm"
               />
               <button
                 type="submit"
                 disabled={!manualValid}
-                className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+                className="px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
               >
                 Look up
               </button>
             </div>
-            <p className="text-xs text-gray-500">8 to 14 digits</p>
+            <p className="text-xs text-stone-500">8 to 14 digits</p>
           </form>
         )}
       </div>

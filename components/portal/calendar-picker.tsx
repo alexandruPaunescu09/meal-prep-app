@@ -106,19 +106,19 @@ export default function CalendarPicker({
           <button
             type="button"
             onClick={() => shiftMonth(-1)}
-            className="p-2 -m-2 rounded-lg hover:bg-gray-100"
+            className="p-2 -m-2 rounded-lg hover:bg-stone-100"
             aria-label="Previous month"
           >
-            <ChevronLeft className="w-5 h-5 text-gray-600" />
+            <ChevronLeft className="w-5 h-5 text-stone-600" />
           </button>
-          <p className="text-sm font-semibold text-gray-900">{monthLabel}</p>
+          <p className="text-sm font-semibold text-stone-900">{monthLabel}</p>
           <button
             type="button"
             onClick={() => shiftMonth(1)}
-            className="p-2 -m-2 rounded-lg hover:bg-gray-100"
+            className="p-2 -m-2 rounded-lg hover:bg-stone-100"
             aria-label="Next month"
           >
-            <ChevronRight className="w-5 h-5 text-gray-600" />
+            <ChevronRight className="w-5 h-5 text-stone-600" />
           </button>
         </div>
 
@@ -127,7 +127,7 @@ export default function CalendarPicker({
             {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
               <div
                 key={i}
-                className="text-[10px] uppercase text-gray-500 font-medium text-center py-1"
+                className="text-xs uppercase text-stone-500 font-medium text-center py-1"
               >
                 {d}
               </div>
@@ -141,12 +141,12 @@ export default function CalendarPicker({
               const base =
                 "h-10 rounded-lg text-sm flex items-center justify-center font-medium border";
               const stateClass = isSelected
-                ? "bg-emerald-600 text-white border-emerald-600"
+                ? "bg-emerald-700 text-white border-emerald-700"
                 : isToday
                 ? "bg-white text-emerald-700 border-emerald-400"
                 : hasPlan
-                ? "bg-white text-gray-900 border-gray-200 hover:border-gray-300"
-                : "bg-white text-gray-600 border-gray-100 hover:border-gray-200";
+                ? "bg-white text-stone-900 border-stone-200 hover:border-stone-300"
+                : "bg-white text-stone-600 border-stone-100 hover:border-stone-200";
               const dimMonth = c.inMonth ? "" : "opacity-40";
               return (
                 <button

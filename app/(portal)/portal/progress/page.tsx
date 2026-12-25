@@ -38,10 +38,10 @@ export default async function PortalProgressPage() {
   const target = clientRes.data?.target_weight_kg != null ? Number(clientRes.data.target_weight_kg) : null;
 
   return (
-    <div className="space-y-4">
+    <div className="max-w-3xl mx-auto space-y-4">
       <header>
-        <h1 className="text-xl font-bold text-gray-900">Your progress</h1>
-        <p className="text-sm text-gray-500 mt-0.5">Track your weight and see how far you&apos;ve come.</p>
+        <h1 className="text-xl font-bold text-stone-900">Your progress</h1>
+        <p className="text-sm text-stone-500 mt-0.5">Track your weight and see how far you&apos;ve come.</p>
       </header>
 
       <WeightSection initialLogs={logs} targetWeight={target} today={today} />

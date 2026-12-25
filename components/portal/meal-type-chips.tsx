@@ -20,8 +20,8 @@ export default function MealTypeChips({
           onClick={() => onChange(m)}
           className={`min-h-[40px] rounded-lg border text-xs font-medium ${
             value === m
-              ? "bg-emerald-600 text-white border-emerald-600"
-              : "bg-white text-gray-700 border-gray-200 hover:border-emerald-300"
+              ? "bg-emerald-700 text-white border-emerald-700"
+              : "bg-white text-stone-700 border-stone-200 hover:border-emerald-300"
           }`}
         >
           {MEAL_SECTION_LABEL[m]}

@@ -210,7 +210,7 @@ export default function LabelPhotoFlow({
 
   if (phase.kind === "working") {
     return (
-      <p role="status" className="flex items-center gap-2 text-sm text-gray-700 py-4">
+      <p role="status" className="flex items-center gap-2 text-sm text-stone-700 py-4">
         <Loader2 className="w-4 h-4 animate-spin" />
         {phase.step === "upload" ? "Uploading photos…" : "Reading the label… this can take a few seconds."}
       </p>
@@ -226,25 +226,25 @@ export default function LabelPhotoFlow({
         <div className="flex gap-3">
           {label && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={label.url} alt="Your label photo" className="w-20 h-20 object-cover rounded-lg border border-gray-200" />
+            <img src={label.url} alt="Your label photo" className="w-20 h-20 object-cover rounded-lg border border-stone-200" />
           )}
           <div className="min-w-0">
-            <p className="font-medium text-gray-900 break-words">{d.name}</p>
-            {d.brand && <p className="text-sm text-gray-500">{d.brand}</p>}
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="font-medium text-stone-900 break-words">{d.name}</p>
+            {d.brand && <p className="text-sm text-stone-500">{d.brand}</p>}
+            <p className="text-xs text-stone-500 mt-1">
               Per 100 {d.unit}
               {d.serving_size ? ` · serving ${formatNumber(d.serving_size)} ${d.unit}` : ""}
               {d.package_size ? ` · pack ${formatNumber(d.package_size)} ${d.unit}` : ""}
             </p>
           </div>
         </div>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm rounded-lg bg-gray-50 p-3">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm rounded-lg bg-stone-50 p-3">
           {MACRO_ROWS.map((row) => {
             const v = d[row.key] as number | null;
             return (
               <div key={row.key} className="flex justify-between gap-2">
-                <dt className="text-gray-600">{row.label}</dt>
-                <dd className="text-gray-900 tabular-nums">{v === null ? "—" : `${formatNumber(v)} ${row.unit}`}</dd>
+                <dt className="text-stone-600">{row.label}</dt>
+                <dd className="text-stone-900 tabular-nums">{v === null ? "—" : `${formatNumber(v)} ${row.unit}`}</dd>
               </div>
             );
           })}
@@ -252,13 +252,13 @@ export default function LabelPhotoFlow({
             const n = getNutrient(k);
             return (
               <div key={k} className="flex justify-between gap-2">
-                <dt className="text-gray-600">{n.label}</dt>
-                <dd className="text-gray-900 tabular-nums">{`${formatNumber(v)} ${n.unit}`}</dd>
+                <dt className="text-stone-600">{n.label}</dt>
+                <dd className="text-stone-900 tabular-nums">{`${formatNumber(v)} ${n.unit}`}</dd>
               </div>
             );
           })}
         </dl>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-stone-500">
           Read from your photo. If anything looks wrong, retake it. This product is visible only to you until it is checked.
         </p>
         {phase.kind === "review" && phase.error && (
@@ -271,7 +271,7 @@ export default function LabelPhotoFlow({
             type="button"
             onClick={() => setPhase({ kind: "capture" })}
             disabled={busy}
-            className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700 disabled:opacity-50"
+            className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white text-sm font-medium text-stone-700 disabled:opacity-50"
           >
             <RotateCcw className="w-4 h-4" />
             Retake
@@ -281,7 +281,7 @@ export default function LabelPhotoFlow({
             onClick={() => void confirm()}
             disabled={busy || !online}
             data-testid="label-confirm"
-            className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
           >
             {busy && <Loader2 className="w-4 h-4 animate-spin" />}
             Confirm
@@ -299,7 +299,7 @@ export default function LabelPhotoFlow({
           Reading a label needs a connection. You can still use Quick add offline.
         </p>
       )}
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-stone-600">
         {barcode ? `No nutrition found for ${barcode}. ` : ""}
         Photograph the nutrition table on the pack, flat and in good light. The front of the pack is optional.
       </p>
@@ -312,15 +312,15 @@ export default function LabelPhotoFlow({
               {cameraInput(kind)}
               <label
                 htmlFor={`label-photo-${kind}`}
-                className="flex min-h-[112px] cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border border-dashed border-gray-300 bg-white text-center text-sm text-gray-700 has-[:focus-visible]:ring-2"
+                className="flex min-h-[112px] cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border border-dashed border-stone-300 bg-white text-center text-sm text-stone-700 has-[:focus-visible]:ring-2"
               >
                 {picked ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={picked.url} alt={`${kind} photo`} className="h-28 w-full object-cover" />
                 ) : kind === "label" ? (
-                  <Camera className="w-6 h-6 text-gray-500" />
+                  <Camera className="w-6 h-6 text-stone-500" />
                 ) : (
-                  <ImagePlus className="w-6 h-6 text-gray-500" />
+                  <ImagePlus className="w-6 h-6 text-stone-500" />
                 )}
                 <span className="px-2 pb-1 font-medium">
                   {kind === "label" ? (picked ? "Retake label" : "Label photo") : picked ? "Retake front" : "Front (optional)"}
@@ -341,7 +341,7 @@ export default function LabelPhotoFlow({
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-[44px] flex-1 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700"
+          className="min-h-[44px] flex-1 rounded-lg border border-stone-300 bg-white text-sm font-medium text-stone-700"
         >
           Cancel
         </button>
@@ -350,7 +350,7 @@ export default function LabelPhotoFlow({
           onClick={() => void readLabel()}
           disabled={!label || !online}
           data-testid="label-read"
-          className="min-h-[44px] flex-1 rounded-lg bg-emerald-600 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="min-h-[44px] flex-1 rounded-lg bg-emerald-700 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
         >
           Read label
         </button>

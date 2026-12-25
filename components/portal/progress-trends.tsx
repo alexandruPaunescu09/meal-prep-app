@@ -18,7 +18,7 @@ const kcal = (n: number | null | undefined) => formatNumber(n, 0);
 function Card({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={`bg-white rounded-2xl border border-stone-200 p-4 ${className}`}>
-      <h2 className="text-sm font-semibold text-gray-900 mb-3">{title}</h2>
+      <h2 className="text-sm font-semibold text-stone-900 mb-3">{title}</h2>
       {children}
     </section>
   );
@@ -30,7 +30,7 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
   const H = 150;
   const top = 8;
   const bottom = 22;
-  const left = 36;
+  const left = 40;
   const plotH = H - top - bottom;
   const plotW = W - left - 4;
   const max = chartMax(bars.flatMap((b) => [b.kcal, b.target]));
@@ -48,7 +48,7 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
 
   return (
     <div>
-      <div className="h-5 text-xs text-gray-600 mb-1 tabular-nums" aria-live="polite">
+      <div className="h-5 text-xs text-stone-600 mb-1 tabular-nums" aria-live="polite">
         {hovered
           ? `${formatShortDate(hovered.date)}: ${kcal(hovered.kcal)} kcal${hovered.target != null ? ` of ${kcal(hovered.target)} target` : ""}`
           : "Tap a bar for details"}
@@ -56,8 +56,8 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary} className="w-full h-auto">
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
-            <line x1={left} x2={W - 4} y1={y(max * f)} y2={y(max * f)} className="stroke-gray-200" strokeWidth={1} />
-            <text x={left - 4} y={y(max * f) + 3} textAnchor="end" className="fill-gray-500" fontSize={11}>
+            <line x1={left} x2={W - 4} y1={y(max * f)} y2={y(max * f)} className="stroke-stone-200" strokeWidth={1} />
+            <text x={left - 4} y={y(max * f) + 4} textAnchor="end" className="fill-stone-500" fontSize={12}>
               {kcal(max * f)}
             </text>
           </g>
@@ -73,13 +73,13 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
                 width={barW}
                 height={h}
                 rx={Math.min(3, barW / 2)}
-                className={hover === i ? "fill-emerald-800" : "fill-emerald-600"}
+                className={hover === i ? "fill-emerald-900" : "fill-emerald-700"}
               />
               {b.target != null && (
-                <line x1={cx - barW / 2 - 1} x2={cx + barW / 2 + 1} y1={y(b.target)} y2={y(b.target)} className="stroke-gray-800" strokeWidth={2} />
+                <line x1={cx - barW / 2 - 1} x2={cx + barW / 2 + 1} y1={y(b.target)} y2={y(b.target)} className="stroke-stone-800" strokeWidth={2} />
               )}
               {i % labelEvery === 0 && (
-                <text x={cx} y={H - 8} textAnchor="middle" className="fill-gray-500" fontSize={11}>
+                <text x={cx} y={H - 7} textAnchor="middle" className="fill-stone-500" fontSize={12}>
                   {b.date.slice(8, 10)}
                 </text>
               )}
@@ -97,22 +97,22 @@ function KcalChart({ bars }: { bars: ProgressBar[] }) {
           );
         })}
       </svg>
-      <div className="flex items-center gap-4 text-xs text-gray-600 mt-1">
+      <div className="flex items-center gap-4 text-xs text-stone-600 mt-1">
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-emerald-600" /> Eaten
+          <span className="w-2.5 h-2.5 rounded-sm bg-emerald-700" /> Eaten
         </span>
         {withTarget > 0 && (
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-0.5 bg-gray-800" /> Target
+            <span className="w-3 h-0.5 bg-stone-800" /> Target
           </span>
         )}
       </div>
-      <details className="mt-2 text-xs text-gray-600">
+      <details className="mt-2 text-xs text-stone-600">
         <summary className="inline-flex items-center px-2.5 py-1 rounded-md bg-stone-100 hover:bg-stone-200 text-xs font-medium text-stone-700 cursor-pointer">View as table</summary>
         <table className="w-full mt-1 tabular-nums">
           <tbody>
             {bars.map((b) => (
-              <tr key={b.date} className="border-t border-gray-100">
+              <tr key={b.date} className="border-t border-stone-100">
                 <td className="py-0.5">{formatShortDate(b.date)}</td>
                 <td className="text-right">{kcal(b.kcal)} kcal</td>
                 <td className="text-right">{b.target != null ? `/ ${kcal(b.target)}` : ""}</td>
@@ -131,16 +131,16 @@ function MacroRow({ label, avg, target, unit, barClass }: { label: string; avg: 
   return (
     <div>
       <div className="flex justify-between text-sm">
-        <span className="text-gray-700">{label}</span>
-        <span className="text-gray-900 tabular-nums">
+        <span className="text-stone-700">{label}</span>
+        <span className="text-stone-900 tabular-nums">
           {formatNumber(avg, 0)}
           {target != null ? ` / ${formatNumber(target, 0)}` : ""} {unit}
-          {pct != null && <span className="text-gray-500"> ({pct}%)</span>}
+          {pct != null && <span className="text-stone-500"> ({pct}%)</span>}
         </span>
       </div>
-      <div className="relative h-2.5 rounded-full bg-gray-100 mt-1">
+      <div className="relative h-2.5 rounded-full bg-stone-100 mt-1">
         <div className={`h-full rounded-full ${barClass}`} style={{ width: `${(avg / scale) * 100}%` }} />
-        {target != null && <div className="absolute top-[-2px] h-[14px] w-0.5 bg-gray-800" style={{ left: `calc(${(target / scale) * 100}% - 1px)` }} />}
+        {target != null && <div className="absolute top-[-2px] h-[14px] w-0.5 bg-stone-800" style={{ left: `calc(${(target / scale) * 100}% - 1px)` }} />}
       </div>
     </div>
   );
@@ -154,7 +154,7 @@ export default function ProgressTrends({ view }: { view: ProgressView }) {
   if (!view.hasActivity) {
     return (
       <Card title="Trends">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-stone-600">
           Nothing to show yet. Mark a planned meal as eaten or log a food on the Today tab and your trends and streak will appear here.
         </p>
       </Card>
@@ -165,7 +165,7 @@ export default function ProgressTrends({ view }: { view: ProgressView }) {
   const split = percentSplit([adh.eaten, adh.skipped, adh.unmarked]);
   const adhRows = [
     { label: "Eaten", n: adh.eaten, p: split[0], cls: "bg-emerald-500" },
-    { label: "Skipped", n: adh.skipped, p: split[1], cls: "bg-gray-400" },
+    { label: "Skipped", n: adh.skipped, p: split[1], cls: "bg-stone-400" },
     { label: "Not marked", n: adh.unmarked, p: split[2], cls: "bg-amber-300" },
   ];
   const t = summary.averageTargets;
@@ -175,29 +175,29 @@ export default function ProgressTrends({ view }: { view: ProgressView }) {
     <>
       <Card title="Streak">
         <div className="flex items-center gap-4">
-          <Flame className={`w-8 h-8 ${view.streak.current > 0 ? "text-orange-500" : "text-gray-300"}`} aria-hidden />
+          <Flame className={`w-8 h-8 ${view.streak.current > 0 ? "text-orange-500" : "text-stone-300"}`} aria-hidden />
           <div className="flex gap-6">
             <div>
-              <div className="text-2xl font-bold text-gray-900 tabular-nums">{view.streak.current}</div>
-              <div className="text-xs text-gray-500">Current (days)</div>
+              <div className="text-2xl font-bold text-stone-900 tabular-nums">{view.streak.current}</div>
+              <div className="text-xs text-stone-500">Current (days)</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-gray-900 tabular-nums">{view.streak.best}</div>
-              <div className="text-xs text-gray-500">Best (days)</div>
+              <div className="text-2xl font-bold text-stone-900 tabular-nums">{view.streak.best}</div>
+              <div className="text-xs text-stone-500">Best (days)</div>
             </div>
           </div>
         </div>
-        <p className="text-sm text-gray-600 mt-2">{streakMessage(view.streak, view.todayActive)}</p>
+        <p className="text-sm text-stone-600 mt-2">{streakMessage(view.streak, view.todayActive)}</p>
       </Card>
 
-      <div role="group" aria-label="Time range" className="inline-flex rounded-lg border border-gray-200 bg-white p-0.5 text-sm">
+      <div role="group" aria-label="Time range" className="inline-flex rounded-lg border border-stone-200 bg-white p-0.5 text-sm">
         {([7, 30] as const).map((n) => (
           <button
             key={n}
             type="button"
             aria-pressed={range === n}
             onClick={() => setRange(n)}
-            className={`px-4 min-h-[40px] rounded-md ${range === n ? "bg-emerald-700 text-white font-medium" : "text-gray-700"}`}
+            className={`px-4 min-h-[40px] rounded-md ${range === n ? "bg-emerald-700 text-white font-medium" : "text-stone-700"}`}
           >
             {n} days
           </button>
@@ -211,16 +211,16 @@ export default function ProgressTrends({ view }: { view: ProgressView }) {
       <Card title="Average per logged day">
         {avg ? (
           <div className="space-y-3">
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-stone-500">
               Across {summary.activeDays} {summary.activeDays === 1 ? "day" : "days"} with food logged. The dark tick is your target.
             </p>
-            <MacroRow label="Calories" avg={avg.calories} target={t.calories} unit="kcal" barClass="bg-indigo-500" />
+            <MacroRow label="Calories" avg={avg.calories} target={t.calories} unit="kcal" barClass="bg-emerald-700" />
             <MacroRow label="Protein" avg={avg.protein} target={t.protein} unit="g" barClass={MACRO_BG.protein} />
             <MacroRow label="Carbs" avg={avg.carbs} target={t.carbs} unit="g" barClass={MACRO_BG.carbs} />
             <MacroRow label="Fat" avg={avg.fat} target={t.fat} unit="g" barClass={MACRO_BG.fat} />
           </div>
         ) : (
-          <p className="text-sm text-gray-600">No food logged in the last {range} days.</p>
+          <p className="text-sm text-stone-600">No food logged in the last {range} days.</p>
         )}
       </Card>
 
@@ -236,10 +236,10 @@ export default function ProgressTrends({ view }: { view: ProgressView }) {
           <ul className="mt-3 space-y-1 text-sm">
             {adhRows.map((r) => (
               <li key={r.label} className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-gray-700">
+                <span className="flex items-center gap-2 text-stone-700">
                   <span className={`w-2.5 h-2.5 rounded-sm ${r.cls}`} /> {r.label}
                 </span>
-                <span className="text-gray-900 tabular-nums">
+                <span className="text-stone-900 tabular-nums">
                   {r.n} ({r.p}%)
                 </span>
               </li>
@@ -251,11 +251,11 @@ export default function ProgressTrends({ view }: { view: ProgressView }) {
       <Card title="Off-plan share">
         {summary.offPlanKcalShare != null ? (
           <>
-            <div className="text-2xl font-bold text-gray-900 tabular-nums">{Math.round(summary.offPlanKcalShare * 100)}%</div>
-            <p className="text-sm text-gray-600">of the calories you ate came from foods you logged yourself.</p>
+            <div className="text-2xl font-bold text-stone-900 tabular-nums">{Math.round(summary.offPlanKcalShare * 100)}%</div>
+            <p className="text-sm text-stone-600">of the calories you ate came from foods you logged yourself.</p>
           </>
         ) : (
-          <p className="text-sm text-gray-600">No calories eaten in the last {range} days.</p>
+          <p className="text-sm text-stone-600">No calories eaten in the last {range} days.</p>
         )}
       </Card>
     </>

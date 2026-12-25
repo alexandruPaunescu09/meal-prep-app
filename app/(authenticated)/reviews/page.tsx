@@ -30,7 +30,7 @@ export default async function ReviewsInboxPage({
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Reviews</h1>
+        <h1 className="text-2xl font-bold text-stone-900">Reviews</h1>
         <Link
           href="/reviews/tags"
           className="text-sm text-emerald-700 hover:text-emerald-800 font-medium"

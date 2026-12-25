@@ -255,8 +255,8 @@ export default function ClientsClient({
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Clients</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-stone-900">Clients</h1>
+          <p className="text-sm text-stone-500 mt-1">
             {filtersActive
               ? `${filtered.length} of ${plural(clients.length, "client", "clients")}`
               : plural(clients.length, "client", "clients")}
@@ -264,7 +264,7 @@ export default function ClientsClient({
         </div>
         <button
           onClick={() => openCreate()}
-          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 text-sm"
+          className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 text-sm"
         >
           <Plus className="w-4 h-4" />
           Add Client
@@ -276,7 +276,7 @@ export default function ClientsClient({
           <label className="relative flex-1">
             <span className="sr-only">Search clients by name or email</span>
             <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -284,7 +284,7 @@ export default function ClientsClient({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name or email"
-              className="w-full pl-9 pr-3 py-2 border rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+              className="w-full pl-9 pr-3 py-2 border rounded-lg bg-white text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
             />
           </label>
           <label className="sm:w-56">
@@ -292,7 +292,7 @@ export default function ClientsClient({
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as "all" | PortalStatus)}
-              className="w-full px-3 py-2 border rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
+              className="w-full px-3 py-2 border rounded-lg bg-white text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm"
             >
               <option value="all">All portal statuses</option>
               {STATUS_OPTIONS.map((s) => (
@@ -307,7 +307,7 @@ export default function ClientsClient({
 
       {clients.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border">
-          <p className="text-gray-500">No clients yet.</p>
+          <p className="text-stone-500">No clients yet.</p>
           <button
             onClick={() => openCreate()}
             className="mt-3 text-sm text-emerald-600 hover:text-emerald-700 font-medium"
@@ -317,7 +317,7 @@ export default function ClientsClient({
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border">
-          <p className="text-gray-500">No clients match your search.</p>
+          <p className="text-stone-500">No clients match your search.</p>
           <button
             onClick={() => {
               setQuery("");
@@ -337,7 +337,7 @@ export default function ClientsClient({
               className="scroll-mt-20 bg-white rounded-xl border p-4 hover:shadow-sm transition-shadow [&:target]:ring-2 [&:target]:ring-emerald-500"
             >
               <div className="flex items-start justify-between mb-2 gap-2">
-                <h3 className="font-semibold text-gray-900 min-w-0 break-words">
+                <h3 className="font-semibold text-stone-900 min-w-0 break-words">
                   <Link href={`/clients/${client.id}`} className="hover:text-emerald-700 hover:underline">
                     {client.name}
                   </Link>
@@ -357,32 +357,32 @@ export default function ClientsClient({
                   Portal: {portalStatusLabel(client.portal_status)}
                 </span>
                 {selfBadge(client, myClientId) === "you" && (
-                  <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-600 text-white">
+                  <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-700 text-white">
                     You
                   </span>
                 )}
                 {selfBadge(client, myClientId) === "admin" && (
-                  <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-gray-200 text-gray-700">
+                  <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-stone-200 text-stone-700">
                     Admin
                   </span>
                 )}
               </div>
 
               {client.calorie_target && (
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-stone-600">
                   Target: {client.calorie_target} kcal/day
                 </p>
               )}
               {formatWeightProgress(client.weight_kg, client.target_weight_kg) && (
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-stone-600">
                   Weight: {formatWeightProgress(client.weight_kg, client.target_weight_kg)}
                 </p>
               )}
               {client.latest_weight && (
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-600">
                   <span>
                     Logged: {formatKg(client.latest_weight.weight_kg)} kg
-                    <span className="text-xs text-gray-500"> on {formatDate(client.latest_weight.log_date)}</span>
+                    <span className="text-xs text-stone-500"> on {formatDate(client.latest_weight.log_date)}</span>
                   </span>
                   {client.weight_kg !== client.latest_weight.weight_kg && (
                     <button
@@ -397,13 +397,13 @@ export default function ClientsClient({
                 </div>
               )}
               {(client.email || client.phone) && (
-                <div className="text-xs text-gray-500 mt-1 space-y-0.5">
+                <div className="text-xs text-stone-500 mt-1 space-y-0.5">
                   {client.email && <p>{client.email}</p>}
                   {client.phone && <p>{client.phone}</p>}
                 </div>
               )}
               {client.restrictions && (
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-stone-500 mt-1">
                   Restrictions: {client.restrictions}
                 </p>
               )}
@@ -416,12 +416,12 @@ export default function ClientsClient({
                 </div>
               )}
               {client.preferences && (
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-stone-500 mt-1">
                   Preferences: {client.preferences}
                 </p>
               )}
               {client.notes && (
-                <p className="text-xs text-gray-400 mt-2 italic">
+                <p className="text-xs text-stone-500 mt-2 italic">
                   {client.notes}
                 </p>
               )}
@@ -429,21 +429,21 @@ export default function ClientsClient({
               <div className="mt-3 pt-3 border-t flex flex-wrap gap-2">
                 <Link
                   href={`/meal-plans?client=${client.id}`}
-                  className="text-xs px-2.5 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 inline-flex items-center gap-1"
+                  className="text-xs px-2.5 py-1 rounded border border-stone-300 text-stone-700 hover:bg-stone-50 inline-flex items-center gap-1"
                 >
                   <ClipboardList className="w-3 h-3" aria-hidden="true" />
                   Plans
                 </Link>
                 <Link
                   href={`/meal-plans?new=1&client=${client.id}`}
-                  className="text-xs px-2.5 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 inline-flex items-center gap-1"
+                  className="text-xs px-2.5 py-1 rounded border border-stone-300 text-stone-700 hover:bg-stone-50 inline-flex items-center gap-1"
                 >
                   <CalendarPlus className="w-3 h-3" aria-hidden="true" />
                   New plan
                 </Link>
                 <Link
                   href={`/containers#client-${client.id}`}
-                  className="text-xs px-2.5 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 inline-flex items-center gap-1"
+                  className="text-xs px-2.5 py-1 rounded border border-stone-300 text-stone-700 hover:bg-stone-50 inline-flex items-center gap-1"
                 >
                   <Package className="w-3 h-3" aria-hidden="true" />
                   Containers
@@ -455,7 +455,7 @@ export default function ClientsClient({
                   <button
                     disabled={busyId === client.id}
                     onClick={() => void unlinkSelf(client)}
-                    className="text-xs px-2.5 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                    className="text-xs px-2.5 py-1 rounded border border-stone-300 text-stone-700 hover:bg-stone-50 disabled:opacity-60"
                   >
                     Unlink
                   </button>
@@ -471,7 +471,7 @@ export default function ClientsClient({
                       Invite to portal
                     </button>
                     {!client.email && (
-                      <span className="text-xs text-gray-500">Add an email first</span>
+                      <span className="text-xs text-stone-500">Add an email first</span>
                     )}
                   </>
                 )}
@@ -479,7 +479,7 @@ export default function ClientsClient({
                   <button
                     disabled={busyId === client.id}
                     onClick={() => invite(client, "resend")}
-                    className="text-xs px-2.5 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 flex items-center gap-1"
+                    className="text-xs px-2.5 py-1 rounded border border-stone-300 text-stone-700 hover:bg-stone-50 flex items-center gap-1"
                   >
                     <RefreshCw className="w-3 h-3" aria-hidden="true" />
                     Resend invite
@@ -622,8 +622,8 @@ function ClientForm({
   }
 
   const inputClass =
-    "w-full px-3 py-2 border rounded-lg text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
-  const labelClass = "block text-sm font-medium text-gray-700 mb-1";
+    "w-full px-3 py-2 border rounded-lg text-stone-900 focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none text-sm";
+  const labelClass = "block text-sm font-medium text-stone-700 mb-1";
 
   return (
     <Modal
@@ -638,7 +638,7 @@ function ClientForm({
           <button
             type="button"
             onClick={handleCancel}
-            className="flex-1 sm:flex-none py-2 px-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 text-sm"
+            className="flex-1 sm:flex-none py-2 px-4 border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-50 text-sm"
           >
             Cancel
           </button>
@@ -646,7 +646,7 @@ function ClientForm({
             type="submit"
             form="client-form"
             disabled={saving}
-            className="flex-1 sm:flex-none py-2 px-4 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 text-sm"
+            className="flex-1 sm:flex-none py-2 px-4 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800 disabled:opacity-50 text-sm"
           >
             {saving ? "Saving..." : client ? "Save changes" : "Add client"}
           </button>
@@ -654,7 +654,7 @@ function ClientForm({
       }
     >
       <form id="client-form" onSubmit={handleSubmit} className="space-y-4">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-stone-500">
           Weight and calorie target feed the macro targets on this client&apos;s
           meal plans. Protein and fat targets are set per kg on each plan and
           multiplied by the goal weight if set, otherwise the current weight.
@@ -687,7 +687,7 @@ function ClientForm({
               placeholder="client@example.com"
               className={inputClass}
             />
-            <p className="text-xs text-gray-500 mt-1">Needed to invite the client to the portal.</p>
+            <p className="text-xs text-stone-500 mt-1">Needed to invite the client to the portal.</p>
           </div>
           <div>
             <label htmlFor="client-phone" className={labelClass}>
@@ -758,7 +758,7 @@ function ClientForm({
               placeholder="e.g. 68,5"
               className={inputClass}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-stone-500 mt-1">
               Optional. When set, protein and fat targets use this instead of the current weight.
             </p>
           </div>
@@ -789,7 +789,7 @@ function ClientForm({
             placeholder="e.g. peanuts, shellfish"
             className={`${inputClass} border-rose-300 focus:ring-rose-500`}
           />
-          <p className="text-xs text-gray-500 mt-1">Shown in red on the client card.</p>
+          <p className="text-xs text-stone-500 mt-1">Shown in red on the client card.</p>
         </div>
         <div>
           <label htmlFor="client-preferences" className={labelClass}>

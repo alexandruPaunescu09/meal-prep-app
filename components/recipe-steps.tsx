@@ -30,7 +30,7 @@ export function RecipeSteps({
       <ol
         id={listId}
         hidden={!open}
-        className="mt-1 list-decimal space-y-1.5 pl-5 text-sm text-gray-700"
+        className="mt-1 list-decimal space-y-1.5 pl-5 text-sm text-stone-700"
       >
         {steps.map((s, i) => (
           <li key={i}>{s}</li>
